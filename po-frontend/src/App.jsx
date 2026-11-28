@@ -19,6 +19,7 @@ import AuditReportModal from './components/AuditReportModal';
 import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
 import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
+import { SATELLITE_YEARS } from './data/satelliteImagery';
 import {
   PIPELINE_TERMINALS,
   HOTSPOT_ZONES,
@@ -42,6 +43,9 @@ export default function App() {
 
   const [activeView, setActiveView] = useState('map'); // 'map' | 'alerts'
   const [basemap, setBasemap] = useState('cartographic');
+  const [satelliteYear, setSatelliteYear] = useState(2025);
+  const [satelliteBeforeYear, setSatelliteBeforeYear] = useState(2018);
+  const [compareSatellite, setCompareSatellite] = useState(false);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
@@ -947,6 +951,8 @@ export default function App() {
               selectedObstructionId={selectedObstructionId}
               onSelectObstruction={handleSelectObstruction}
               basemap={basemap}
+              satelliteLeftYear={compareSatellite ? satelliteBeforeYear : satelliteYear}
+              satelliteRightYear={compareSatellite ? satelliteYear : null}
               showCorridorBuffer={showCorridorBuffer}
               showHotspots={showHotspots}
               showTerminals={showTerminals}
@@ -955,14 +961,17 @@ export default function App() {
 
             {/* Crisp Daylight Floating Map Controls */}
             <div className="absolute top-3 left-3 right-3 z-[400] flex flex-wrap items-center gap-2 pointer-events-none">
-              <div className="pointer-events-auto flex items-center bg-white border border-[#E2E0D8] rounded-md p-0.5 shadow-sm">
+              <div className="pointer-events-auto flex flex-wrap items-center bg-white border border-[#E2E0D8] rounded-md p-0.5 shadow-sm">
                 {[
                   { id: 'cartographic', label: 'Cartographic' },
                   { id: 'orthophoto', label: 'Orthophoto' },
                   { id: 'topo', label: 'Topo' },
+                  { id: 'satellite', label: 'Sentinel-2' },
                 ].map((b) => (
                   <button
                     key={b.id}
+                    type="button"
+                    aria-pressed={basemap === b.id}
                     onClick={() => setBasemap(b.id)}
                     className={`px-2.5 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
                       basemap === b.id
@@ -1028,6 +1037,47 @@ export default function App() {
               >
                 Fit CZ Network
               </button>
+              {basemap === 'satellite' && (
+                <div className="basis-full">
+                  <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-auto">
+                    {compareSatellite && (
+                      <label className="flex items-center gap-1.5">
+                        Left year
+                        <select
+                          value={satelliteBeforeYear}
+                          onChange={(event) => setSatelliteBeforeYear(Number(event.target.value))}
+                          className="rounded border border-[#E2E0D8] px-1 py-0.5"
+                        >
+                          {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
+                        </select>
+                      </label>
+                    )}
+                    <label className="flex items-center gap-1.5">
+                      {compareSatellite ? 'Right year' : 'Imagery year'}
+                      <select
+                        value={satelliteYear}
+                        onChange={(event) => setSatelliteYear(Number(event.target.value))}
+                        className="rounded border border-[#E2E0D8] px-1 py-0.5"
+                      >
+                        {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
+                      </select>
+                    </label>
+                    <button
+                      type="button"
+                      aria-pressed={compareSatellite}
+                      onClick={() => setCompareSatellite((active) => !active)}
+                      className={`rounded border px-2 py-0.5 font-medium cursor-pointer ${
+                        compareSatellite ? 'border-[#1D4ED8] text-[#1D4ED8]' : 'border-[#E2E0D8] text-[#5A6472]'
+                      }`}
+                    >
+                      Compare years
+                    </button>
+                    <span className="text-[#5A6472]">
+                      {compareSatellite && satelliteBeforeYear === satelliteYear ? 'Choose two years to compare' : 'Annual mosaics'}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Clean 4-Step Color Scale + Action Ring Legend */}

@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes';
+import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
+import SatelliteSwipe from './SatelliteSwipe';
 
 const BASEMAPS = {
   cartographic: {
@@ -23,6 +25,30 @@ const BASEMAPS = {
     maxNativeZoom: 19,
   },
 };
+
+const SATELLITE_LEFT_PANE = 'satelliteLeft';
+const SATELLITE_RIGHT_PANE = 'satelliteRight';
+
+function addSatelliteLayer(map, year, pane, setTileError) {
+  const layer = L.tileLayer(satelliteTileUrl(year), {
+    pane,
+    maxNativeZoom: SATELLITE_NATIVE_ZOOM,
+    maxZoom: 18,
+  });
+  layer.on('loading', () => setTileError(false));
+  layer.on('tileerror', () => setTileError(true));
+  return layer.addTo(map);
+}
+
+function clipSatellitePanes(map, position) {
+  // Leaflet moves the panes during pans. The clip stays aligned to the viewport.
+  const { x: left, y: top } = map.containerPointToLayerPoint([0, 0]);
+  const { x: width, y: height } = map.getSize();
+  const divider = left + width * position / 100;
+  const bottom = top + height;
+  map.getPane(SATELLITE_LEFT_PANE).style.clip = `rect(${top}px, ${divider}px, ${bottom}px, ${left}px)`;
+  map.getPane(SATELLITE_RIGHT_PANE).style.clip = `rect(${top}px, ${left + width}px, ${bottom}px, ${divider}px)`;
+}
 
 function hasActionTaken(obs) {
   if (
@@ -118,6 +144,8 @@ export default function PipelineMap({
   selectedObstructionId,
   onSelectObstruction,
   basemap,
+  satelliteLeftYear,
+  satelliteRightYear,
   showCorridorBuffer,
   showHotspots,
   showTerminals,
@@ -125,12 +153,16 @@ export default function PipelineMap({
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
-  const baseLayerRef = useRef(null);
-  const labelsLayerRef = useRef(null);
   const pipelineLayerRef = useRef(null);
   const terminalLayerRef = useRef(null);
   const hotspotLayerRef = useRef(null);
   const markerLayerRef = useRef(null);
+  const [position, setPosition] = useState(50);
+  const positionRef = useRef(50);
+  const [leftTileError, setLeftTileError] = useState(false);
+  const [rightTileError, setRightTileError] = useState(false);
+  const leftYear = basemap === 'satellite' ? satelliteLeftYear : null;
+  const rightYear = leftYear && satelliteRightYear !== leftYear ? satelliteRightYear : null;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -142,6 +174,11 @@ export default function PipelineMap({
     });
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+    for (const pane of [SATELLITE_LEFT_PANE, SATELLITE_RIGHT_PANE]) {
+      const element = map.createPane(pane);
+      element.style.zIndex = '200';
+      element.style.pointerEvents = 'none';
+    }
 
     pipelineLayerRef.current = L.layerGroup().addTo(map);
     hotspotLayerRef.current = L.layerGroup().addTo(map);
@@ -149,8 +186,11 @@ export default function PipelineMap({
     markerLayerRef.current = L.layerGroup().addTo(map);
 
     mapRef.current = map;
+    const resizeObserver = new ResizeObserver(() => map.invalidateSize({ debounceMoveend: true }));
+    resizeObserver.observe(containerRef.current);
 
     return () => {
+      resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
     };
@@ -160,31 +200,60 @@ export default function PipelineMap({
     const map = mapRef.current;
     if (!map) return;
 
-    if (baseLayerRef.current) {
-      map.removeLayer(baseLayerRef.current);
-      baseLayerRef.current = null;
-    }
-    if (labelsLayerRef.current) {
-      map.removeLayer(labelsLayerRef.current);
-      labelsLayerRef.current = null;
+    setLeftTileError(false);
+    if (leftYear) {
+      const layer = addSatelliteLayer(map, leftYear, SATELLITE_LEFT_PANE, setLeftTileError);
+      return () => layer.remove();
     }
 
     const cfg = BASEMAPS[basemap] || BASEMAPS.cartographic;
-    baseLayerRef.current = L.tileLayer(cfg.url, {
+    const tiles = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
       maxNativeZoom: cfg.maxNativeZoom || 18,
       maxZoom: 18,
-    }).addTo(map);
-    baseLayerRef.current.bringToBack();
+    }).addTo(map).bringToBack();
+    const labels = cfg.labelsUrl ? L.tileLayer(cfg.labelsUrl, {
+      maxNativeZoom: cfg.maxNativeZoom || 18,
+      maxZoom: 18,
+      opacity: 0.85,
+    }).addTo(map) : null;
+    return () => {
+      tiles.remove();
+      labels?.remove();
+    };
+  }, [basemap, leftYear]);
 
-    if (cfg.labelsUrl) {
-      labelsLayerRef.current = L.tileLayer(cfg.labelsUrl, {
-        maxNativeZoom: cfg.maxNativeZoom || 18,
-        maxZoom: 18,
-        opacity: 0.85,
-      }).addTo(map);
-    }
-  }, [basemap]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !rightYear) return;
+    setRightTileError(false);
+    const layer = addSatelliteLayer(map, rightYear, SATELLITE_RIGHT_PANE, setRightTileError);
+    return () => layer.remove();
+  }, [rightYear]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !leftYear) return;
+    const attribution = satelliteAttribution(rightYear ? [leftYear, rightYear] : [leftYear]);
+    map.attributionControl.addAttribution(attribution);
+    return () => map.attributionControl.removeAttribution(attribution);
+  }, [leftYear, rightYear]);
+
+  const comparingSatellite = Boolean(rightYear);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !comparingSatellite) return;
+    const leftPane = map.getPane(SATELLITE_LEFT_PANE);
+    const rightPane = map.getPane(SATELLITE_RIGHT_PANE);
+    const update = () => clipSatellitePanes(map, positionRef.current);
+    update();
+    map.on('move zoom resize', update);
+    return () => {
+      map.off('move zoom resize', update);
+      leftPane.style.clip = '';
+      rightPane.style.clip = '';
+    };
+  }, [comparingSatellite]);
 
   useEffect(() => {
     const group = pipelineLayerRef.current;
@@ -403,5 +472,27 @@ export default function PipelineMap({
     }
   }, [flyToTarget]);
 
-  return <div ref={containerRef} className="h-full w-full" />;
+  const updatePosition = (value) => {
+    const next = Math.max(0, Math.min(100, value));
+    positionRef.current = next;
+    setPosition(next);
+    clipSatellitePanes(mapRef.current, next);
+  };
+
+  return (
+    <div className="relative h-full w-full">
+      <div ref={containerRef} className="isolate h-full w-full" />
+      {comparingSatellite && (
+        <SatelliteSwipe
+          leftYear={leftYear}
+          rightYear={rightYear}
+          position={position}
+          onPositionChange={updatePosition}
+        />
+      )}
+      {leftYear && (leftTileError || (rightYear && rightTileError)) && (
+        <p className="satellite-tile-status" role="status">Some Sentinel-2 tiles failed to load.</p>
+      )}
+    </div>
+  );
 }

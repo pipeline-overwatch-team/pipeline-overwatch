@@ -20,6 +20,12 @@ Monitors statutory pipeline protection corridors (**300 m** each side for pre-20
 - ČEPRO uses generalized corridors traced from [ÚÚR sheet 12.4](https://www.uur.cz/media/vz5fkn1j/12-technicka-infrastruktura-aktualizace-2026.pdf#page=23), which credits © ČEPRO for the 2024 route data. Enable this regional overview with the **ČEPRO** button on the map.
 - The published traces are approximate. The example buffers show distances from those traces. Demo alert distances are part of the scenario data.
 
+### Satellite imagery
+
+Select **Sentinel-2** on the map for an annual EOxCloudless mosaic. Available vintages are 2016 and 2018–2025. **Compare years** opens a swipe view with independently selectable left and right years. Drag the divider or focus it and use the arrow keys.
+
+The browser streams rendered optical tiles directly from EOX. The year identifies a mosaic vintage made from multiple observations. [EOxCloudless attribution and terms](https://cloudless.eox.at/license-non-commercial) list 2016 under CC BY 4.0 and the public 2018–2025 tiles under CC BY-NC-SA 4.0 for prototype use.
+
 ## Architecture
 
 ![Pipeline Overwatch architecture](docs/architecture.png)

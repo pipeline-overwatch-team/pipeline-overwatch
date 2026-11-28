@@ -68,6 +68,63 @@
   color: #1d4ed8 !important;
 }
 
+.satellite-swipe {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.satellite-swipe-line {
+  position: absolute;
+  inset: 0 auto 0 var(--swipe-position);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 1px #14181f90;
+}
+
+.satellite-swipe-handle {
+  position: absolute;
+  top: 50%;
+  left: clamp(22px, var(--swipe-position), calc(100% - 22px));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #14181f;
+  color: #fff;
+  box-shadow: 0 2px 7px #14181f70;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.satellite-swipe-handle:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.satellite-swipe-year,
+.satellite-tile-status {
+  position: absolute;
+  border-radius: 5px;
+  padding: 3px 7px;
+  background: #14181fed;
+  color: #fff;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.satellite-swipe-year { bottom: 100px; }
+.satellite-swipe-year-left { left: 12px; }
+.satellite-swipe-year-right { right: 12px; }
+.satellite-tile-status { bottom: 126px; left: 12px; z-index: 11; }
+
 /* Sharp Cartographic Obstruction Markers */
 .obstruction-marker-wrapper {
   background: transparent;
