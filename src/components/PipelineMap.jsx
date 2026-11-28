@@ -24,11 +24,13 @@ const BASEMAPS = {
 };
 
 function getMarkerTheme(obs) {
-  if (obs.status === 'cleared') {
+  if (obs.status === 'cleared' || obs.closure) {
     return {
-      core: '#15803D',
-      ring: 'rgba(21, 128, 61, 0.28)',
+      core: '#94A3B8', // Muted slate for closed/archived
+      border: '#E2E0D8',
+      ring: 'rgba(148, 163, 184, 0.15)',
       pulse: false,
+      closed: true,
     };
   }
   if (obs.status === 'dispatched' || obs.status === 'patrol') {
@@ -36,6 +38,7 @@ function getMarkerTheme(obs) {
       core: '#1D4ED8',
       ring: 'rgba(29, 78, 216, 0.3)',
       pulse: false,
+      closed: false,
     };
   }
   if (obs.severity === 'critical' || obs.status === 'escalated') {
@@ -43,6 +46,7 @@ function getMarkerTheme(obs) {
       core: '#DC2626',
       ring: 'rgba(220, 38, 38, 0.45)',
       pulse: true,
+      closed: false,
     };
   }
   if (obs.severity === 'warning') {
@@ -50,12 +54,14 @@ function getMarkerTheme(obs) {
       core: '#B45309',
       ring: 'rgba(180, 83, 9, 0.35)',
       pulse: true,
+      closed: false,
     };
   }
   return {
     core: '#D97706',
     ring: 'rgba(217, 119, 6, 0.28)',
     pulse: false,
+    closed: false,
   };
 }
 
@@ -293,10 +299,10 @@ export default function PipelineMap({
     obstructions.forEach((obs) => {
       const isSelected = obs.id === selectedObstructionId;
       const theme = getMarkerTheme(obs);
-      const size = isSelected ? 18 : 13;
+      const size = isSelected ? 18 : theme.closed ? 10 : 14;
 
       const html = `
-        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;">
+        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;opacity:${theme.closed && !isSelected ? 0.68 : 1};">
           ${
             theme.pulse || isSelected
               ? `<span class="obstruction-ring" style="background:${theme.ring};"></span>`
@@ -306,9 +312,9 @@ export default function PipelineMap({
             width:${size}px;
             height:${size}px;
             border-radius:9999px;
-            background:${theme.core};
-            border:2.5px solid #ffffff;
-            box-shadow:0 2px 6px rgba(20,24,31,0.35);
+            background:${theme.closed ? '#FFFFFF' : theme.core};
+            border:${theme.closed ? '2.5px solid #15803D' : '2.5px solid #ffffff'};
+            box-shadow:${theme.closed ? '0 1px 3px rgba(20,24,31,0.22)' : '0 2px 6px rgba(20,24,31,0.35)'};
             display:block;
           "></span>
         </div>
@@ -323,7 +329,7 @@ export default function PipelineMap({
 
       const marker = L.marker(obs.coordinates, {
         icon,
-        zIndexOffset: isSelected ? 1000 : 100,
+        zIndexOffset: isSelected ? 1000 : theme.closed ? 20 : 200,
       }).addTo(group);
 
       marker.bindTooltip(
@@ -331,7 +337,7 @@ export default function PipelineMap({
           <div class="flex items-center gap-1.5 font-semibold text-white">
             <span>${obs.id}</span>
             <span class="text-slate-400">·</span>
-            <span class="uppercase text-[10px] tracking-wider text-amber-300">${obs.severity}</span>
+            <span class="uppercase text-[10px] tracking-wider ${theme.closed ? 'text-emerald-300' : 'text-amber-300'}">${theme.closed ? 'CLOSED' : obs.severity}</span>
           </div>
           <div class="text-slate-200 mt-0.5">${obs.title}</div>
           <div class="text-slate-400 text-[11px] mt-0.5">${obs.distanceFromPipeMeters}m from centerline</div>

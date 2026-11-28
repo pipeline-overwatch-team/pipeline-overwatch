@@ -86,6 +86,122 @@ export default function WorkflowLogView({
     return o.tier.id === tierFilter;
   });
 
+  const openAlerts = filtered.filter((o) => o.status !== 'cleared' && !o.closure);
+  const closedAlerts = filtered.filter((o) => o.status === 'cleared' || Boolean(o.closure));
+
+  const renderAlertRow = (obs, isClosedRow) => {
+    const st = STAGE_STYLE[obs.status] || STAGE_STYLE.pending;
+    return (
+      <div
+        key={obs.id}
+        className={`p-4 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+          isClosedRow
+            ? 'bg-[#F7F6F2]/70 opacity-85 hover:opacity-100'
+            : 'bg-white hover:bg-[#F7F6F2]/70 border-l-4 ' +
+              (obs.tier.id === 'tier1' ? 'border-l-[#DC2626]' : obs.tier.id === 'tier2' ? 'border-l-[#B45309]' : 'border-l-[#1D4ED8]')
+        }`}
+      >
+        <div className="min-w-0 space-y-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className={`px-2 py-0.5 rounded font-mono text-[10px] font-semibold border ${obs.tier.cls}`}
+            >
+              {obs.tier.code}
+            </span>
+            <span className="font-mono text-xs font-semibold text-[#14181F]">
+              {obs.id}
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded text-[10px] font-medium border ${st.cls}`}
+            >
+              {st.label}
+            </span>
+          </div>
+
+          <div className={`text-sm font-medium ${isClosedRow ? 'text-[#5A6472]' : 'text-[#14181F]'}`}>
+            {obs.title}
+          </div>
+
+          <div className="text-xs text-[#5A6472] flex flex-wrap items-center gap-x-2">
+            <span>{obs.locality || obs.pipelineName}</span>
+            <span>·</span>
+            <span className="font-mono text-[11px]">{obs.distanceFromPipeMeters}m clearance</span>
+            <span>·</span>
+            <span className="font-mono text-[11px]">{obs.cadastralParcel}</span>
+          </div>
+
+          {isClosedRow && obs.closure ? (
+            <div className="text-[11px] text-[#15803D] font-medium">
+              Outcome: {obs.closure.outcome} ({obs.closure.closedAt})
+            </div>
+          ) : (
+            <div className="text-[11px] text-[#5A6472]">
+              Routing: <span className="text-[#14181F] font-medium">{obs.tier.route}</span> ({obs.tier.sla})
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          {(obs.status === 'pending' || obs.status === 'reviewing') && (
+            <button
+              onClick={() => onQuickDispatch(obs)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-medium cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>Dispatch</span>
+            </button>
+          )}
+          {obs.status === 'dispatched' && (
+            <button
+              onClick={() => onAdvanceStage(obs.id, 'patrol')}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
+            >
+              <Truck className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              <span>Assign Patrol</span>
+            </button>
+          )}
+          {(obs.status === 'dispatched' || obs.status === 'patrol') && (
+            <button
+              onClick={() => onAdvanceStage(obs.id, 'escalated')}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-[#DC2626] text-xs font-medium cursor-pointer"
+            >
+              <Siren className="w-3.5 h-3.5" />
+              <span>Police</span>
+            </button>
+          )}
+          {obs.status !== 'cleared' && (
+            <button
+              onClick={() => onOpenDeepDive(obs.id, 'close')}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-medium cursor-pointer"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Close & Document</span>
+            </button>
+          )}
+          <button
+            onClick={() => onOpenDeepDive(obs.id, 'comms')}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
+          >
+            <span>Comms ({(obs.caseLog || []).length})</span>
+          </button>
+          <button
+            onClick={() => onOpenDeepDive(obs.id, 'evidence')}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#1D4ED8] bg-blue-50/70 hover:bg-blue-100/70 text-[#1D4ED8] text-xs font-medium cursor-pointer"
+          >
+            <span>Deep Dive</span>
+          </button>
+          <button
+            onClick={() => onOpenOnMap(obs.id)}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
+          >
+            <span>Map</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="flex-1 h-full overflow-y-auto bg-[#F7F6F2] p-5 md:p-7">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -194,122 +310,57 @@ export default function WorkflowLogView({
           </button>
         </div>
 
-        {/* Two-column body: Tiered Alert Queue + Dispatch Log */}
+        {/* Two-column body: Open vs Closed Queues + Dispatch Log */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 rounded-md border border-[#E2E0D8] bg-white overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E2E0D8] bg-[#F7F6F2] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <BellRing className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#14181F]">
-                  Prioritized Alert Queue ({filtered.length})
-                </h3>
+          <div className="lg:col-span-2 space-y-4">
+            {/* Open / Active Queue */}
+            <div className="rounded-md border border-[#E2E0D8] bg-white overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E2E0D8] bg-[#F7F6F2] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <BellRing className="w-3.5 h-3.5 text-[#DC2626]" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#14181F]">
+                    Open Alerts Requiring Action ({openAlerts.length})
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#5A6472]">
+                  Active investigation & dispatch
+                </span>
               </div>
-              <span className="text-[11px] text-[#5A6472]">
-                Sorted by alert tier & workflow stage
-              </span>
+
+              <div className="divide-y divide-[#E2E0D8]">
+                {openAlerts.length > 0 ? (
+                  openAlerts.map((obs) => renderAlertRow(obs, false))
+                ) : (
+                  <div className="p-6 text-center text-xs text-[#5A6472]">
+                    No open alerts in this tier filter.
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="divide-y divide-[#E2E0D8]">
-              {filtered.map((obs) => {
-                const st = STAGE_STYLE[obs.status] || STAGE_STYLE.pending;
-                return (
-                  <div
-                    key={obs.id}
-                    className="p-4 hover:bg-[#F7F6F2]/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span
-                          className={`px-2 py-0.5 rounded font-mono text-[10px] font-semibold border ${obs.tier.cls}`}
-                        >
-                          {obs.tier.code}
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-[#14181F]">
-                          {obs.id}
-                        </span>
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-medium border ${st.cls}`}
-                        >
-                          {st.label}
-                        </span>
-                      </div>
+            {/* Closed / Documented Archive */}
+            <div className="rounded-md border border-[#E2E0D8] bg-white overflow-hidden">
+              <div className="px-4 py-2.5 border-b border-[#E2E0D8] bg-[#F7F6F2] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5A6472]">
+                    Closed & Documented Archive ({closedAlerts.length})
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#5A6472]">
+                  Resolved / Verified permits
+                </span>
+              </div>
 
-                      <div className="text-sm font-medium text-[#14181F]">
-                        {obs.title}
-                      </div>
-
-                      <div className="text-xs text-[#5A6472] flex flex-wrap items-center gap-x-2">
-                        <span>{obs.pipelineName}</span>
-                        <span>·</span>
-                        <span className="font-mono text-[11px]">{obs.distanceFromPipeMeters}m clearance</span>
-                        <span>·</span>
-                        <span className="font-mono text-[11px]">{obs.cadastralParcel}</span>
-                      </div>
-                      <div className="text-[11px] text-[#5A6472]">
-                        Routing: <span className="text-[#14181F] font-medium">{obs.tier.route}</span> ({obs.tier.sla})
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                      {(obs.status === 'pending' || obs.status === 'reviewing') && (
-                        <button
-                          onClick={() => onQuickDispatch(obs)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-medium cursor-pointer"
-                        >
-                          <Send className="w-3.5 h-3.5" />
-                          <span>Dispatch</span>
-                        </button>
-                      )}
-                      {obs.status === 'dispatched' && (
-                        <button
-                          onClick={() => onAdvanceStage(obs.id, 'patrol')}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
-                        >
-                          <Truck className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                          <span>Assign Patrol</span>
-                        </button>
-                      )}
-                      {(obs.status === 'dispatched' || obs.status === 'patrol') && (
-                        <button
-                          onClick={() => onAdvanceStage(obs.id, 'escalated')}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-[#DC2626] text-xs font-medium cursor-pointer"
-                        >
-                          <Siren className="w-3.5 h-3.5" />
-                          <span>Police</span>
-                        </button>
-                      )}
-                      {obs.status !== 'cleared' && (
-                        <button
-                          onClick={() => onOpenDeepDive(obs.id, 'close')}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-medium cursor-pointer"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Close & Document</span>
-                        </button>
-                      )}
-                      <button
-                        onClick={() => onOpenDeepDive(obs.id, 'comms')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
-                      >
-                        <span>Comms ({(obs.caseLog || []).length})</span>
-                      </button>
-                      <button
-                        onClick={() => onOpenDeepDive(obs.id, 'evidence')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#1D4ED8] bg-blue-50/70 hover:bg-blue-100/70 text-[#1D4ED8] text-xs font-medium cursor-pointer"
-                      >
-                        <span>Deep Dive</span>
-                      </button>
-                      <button
-                        onClick={() => onOpenOnMap(obs.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
-                      >
-                        <span>Map</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+              <div className="divide-y divide-[#E2E0D8]">
+                {closedAlerts.length > 0 ? (
+                  closedAlerts.map((obs) => renderAlertRow(obs, true))
+                ) : (
+                  <div className="p-5 text-center text-xs text-[#5A6472]">
+                    No closed alerts in this tier filter.
                   </div>
-                );
-              })}
+                )}
+              </div>
             </div>
           </div>
 

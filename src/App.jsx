@@ -47,6 +47,7 @@ export default function App() {
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
+  const [showClosedOnMap, setShowClosedOnMap] = useState(true);
   const [activeFamilies, setActiveFamilies] = useState(['ikl', 'druzba']);
   const [hotspotsOnly, setHotspotsOnly] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
@@ -781,70 +782,136 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Scrollable Feed */}
+              {/* Scrollable Feed: Separated Open vs Closed */}
               <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
-                <div>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472] mb-2">
-                    Detections ({filteredObstructions.length})
-                  </h2>
+                {(() => {
+                  const openList = filteredObstructions.filter(
+                    (o) => o.status !== 'cleared' && !o.closure
+                  );
+                  const closedList = filteredObstructions.filter(
+                    (o) => o.status === 'cleared' || Boolean(o.closure)
+                  );
 
-                  <div className="space-y-2">
-                    {filteredObstructions.map((obs) => {
-                      const active = obs.id === selectedObstructionId;
-                      const badge =
-                        obs.status === 'cleared'
-                          ? { text: 'Verified', cls: SEVERITY_BADGE.verified }
-                          : obs.status === 'dispatched' || obs.status === 'patrol'
-                          ? { text: 'Dispatched', cls: 'bg-blue-50 text-[#1D4ED8] border-blue-200' }
-                          : obs.severity === 'critical'
-                          ? { text: 'Critical', cls: SEVERITY_BADGE.critical }
-                          : obs.severity === 'warning'
-                          ? { text: 'Warning', cls: SEVERITY_BADGE.warning }
-                          : { text: 'Review', cls: SEVERITY_BADGE.review };
+                  const renderCard = (obs, isClosed) => {
+                    const active = obs.id === selectedObstructionId;
+                    const badge = isClosed
+                      ? { text: 'Closed', cls: SEVERITY_BADGE.verified }
+                      : obs.status === 'dispatched' || obs.status === 'patrol'
+                      ? { text: 'Dispatched', cls: 'bg-blue-50 text-[#1D4ED8] border-blue-200' }
+                      : obs.status === 'escalated'
+                      ? { text: 'Escalated', cls: 'bg-rose-50 text-[#DC2626] border-rose-200' }
+                      : obs.severity === 'critical'
+                      ? { text: 'Critical', cls: SEVERITY_BADGE.critical }
+                      : obs.severity === 'warning'
+                      ? { text: 'Warning', cls: SEVERITY_BADGE.warning }
+                      : { text: 'Review', cls: SEVERITY_BADGE.review };
 
-                      return (
-                        <button
-                          key={obs.id}
-                          onClick={() => handleSelectObstruction(obs.id)}
-                          className={`w-full text-left p-2.5 rounded-md border transition cursor-pointer ${
-                            active
-                              ? 'border-[#1D4ED8] bg-white ring-1 ring-[#1D4ED8]/20'
-                              : 'border-[#E2E0D8] bg-white hover:border-[#1D4ED8]/45'
+                    const accentBorder = isClosed
+                      ? 'border-l-[3px] border-l-[#15803D]/50'
+                      : obs.status === 'dispatched' || obs.status === 'patrol'
+                      ? 'border-l-[3px] border-l-[#1D4ED8]'
+                      : obs.severity === 'critical' || obs.status === 'escalated'
+                      ? 'border-l-[3px] border-l-[#DC2626]'
+                      : 'border-l-[3px] border-l-[#B45309]';
+
+                    return (
+                      <button
+                        key={obs.id}
+                        onClick={() => handleSelectObstruction(obs.id)}
+                        className={`w-full text-left p-2.5 rounded-md border transition cursor-pointer ${accentBorder} ${
+                          isClosed
+                            ? active
+                              ? 'border-[#15803D] bg-white ring-1 ring-[#15803D]/20'
+                              : 'border-[#E2E0D8] bg-[#ECEAE2]/65 text-[#5A6472] hover:bg-white'
+                            : active
+                            ? 'border-[#1D4ED8] bg-white ring-1 ring-[#1D4ED8]/20'
+                            : 'border-[#E2E0D8] bg-white hover:border-[#1D4ED8]/45'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`font-mono text-xs font-semibold ${
+                              isClosed ? 'text-[#5A6472]' : 'text-[#14181F]'
+                            }`}
+                          >
+                            {obs.id}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.cls}`}
+                          >
+                            {badge.text}
+                          </span>
+                        </div>
+                        <div
+                          className={`text-xs font-medium mt-1 truncate ${
+                            isClosed ? 'text-[#5A6472]' : 'text-[#14181F]'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#14181F]">
-                              {obs.id}
-                            </span>
-                            <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.cls}`}
-                            >
-                              {badge.text}
-                            </span>
-                          </div>
-                          <div className="text-xs font-medium text-[#14181F] mt-1 truncate">
-                            {obs.locality || obs.cadastralParcel}
-                          </div>
-                          <div className="text-[11px] text-[#5A6472] mt-0.5 truncate">
-                            {obs.signalHeadline || obs.title}
-                          </div>
-                          <div className="flex items-center justify-between text-[11px] text-[#5A6472] mt-1 pt-1 border-t border-[#E2E0D8]/70">
-                            <span className="truncate">{obs.pipelineName}</span>
-                            <span className="font-mono font-semibold text-[#14181F] shrink-0 ml-2">
-                              {obs.distanceFromPipeMeters}m
-                            </span>
-                          </div>
-                        </button>
-                      );
-                    })}
+                          {obs.locality || obs.cadastralParcel}
+                        </div>
+                        <div className="text-[11px] text-[#5A6472] mt-0.5 truncate">
+                          {isClosed && obs.closure
+                            ? obs.closure.outcome
+                            : obs.signalHeadline || obs.title}
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-[#5A6472] mt-1 pt-1 border-t border-[#E2E0D8]/70">
+                          <span className="truncate">{obs.pipelineName}</span>
+                          <span className="font-mono font-semibold text-[#14181F] shrink-0 ml-2">
+                            {obs.distanceFromPipeMeters}m
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  };
 
-                    {filteredObstructions.length === 0 && (
-                      <div className="text-xs text-[#5A6472] text-center py-6 border border-dashed border-[#E2E0D8] rounded-md bg-white">
-                        No detections match current filters.
-                      </div>
-                    )}
-                  </div>
-                </div>
+                  return (
+                    <>
+                      {statusFilter !== 'cleared' && (
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#14181F] flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                              <span>Open Alerts ({openList.length})</span>
+                            </h2>
+                          </div>
+                          <div className="space-y-2">
+                            {openList.map((obs) => renderCard(obs, false))}
+                            {openList.length === 0 && (
+                              <div className="text-xs text-[#5A6472] text-center py-5 border border-dashed border-[#E2E0D8] rounded-md bg-white">
+                                No open alerts match filters.
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {statusFilter !== 'action' && statusFilter !== 'dispatched' && (
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472] flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full border-2 border-[#15803D] bg-white" />
+                              <span>Closed / Archived ({closedList.length})</span>
+                            </h2>
+                            <button
+                              onClick={() => setShowClosedOnMap((v) => !v)}
+                              className="text-[10px] font-medium text-[#1D4ED8] hover:underline cursor-pointer"
+                            >
+                              {showClosedOnMap ? 'Hide on map' : 'Show on map'}
+                            </button>
+                          </div>
+                          <div className="space-y-2">
+                            {closedList.map((obs) => renderCard(obs, true))}
+                            {closedList.length === 0 && (
+                              <div className="text-[11px] text-[#5A6472] text-center py-4 border border-dashed border-[#E2E0D8] rounded-md">
+                                No closed alerts yet.
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
 
                 {/* Corridors List */}
                 <div>
@@ -887,7 +954,11 @@ export default function App() {
               pipelines={visiblePipelines}
               terminals={PIPELINE_TERMINALS}
               hotspots={HOTSPOT_ZONES}
-              obstructions={filteredObstructions}
+              obstructions={
+                showClosedOnMap
+                  ? filteredObstructions
+                  : filteredObstructions.filter((o) => o.status !== 'cleared' && !o.closure)
+              }
               selectedObstructionId={selectedObstructionId}
               onSelectObstruction={handleSelectObstruction}
               basemap={basemap}
@@ -962,20 +1033,27 @@ export default function App() {
               </button>
             </div>
 
-            {/* Clean Legend */}
+            {/* Clean Legend with Open vs Closed Visual Key */}
             <div className="absolute bottom-4 left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Critical
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Open Critical
               </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Warning
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Open Warning
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8]" /> Dispatched
               </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#15803D]" /> Verified
-              </span>
+              <button
+                onClick={() => setShowClosedOnMap((v) => !v)}
+                className={`flex items-center gap-1.5 pl-2 border-l border-[#E2E0D8] cursor-pointer ${
+                  showClosedOnMap ? 'text-[#5A6472]' : 'text-[#5A6472]/50 line-through'
+                }`}
+                title="Toggle closed alerts on map"
+              >
+                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#15803D] bg-white" />
+                <span>Closed</span>
+              </button>
             </div>
           </main>
 
