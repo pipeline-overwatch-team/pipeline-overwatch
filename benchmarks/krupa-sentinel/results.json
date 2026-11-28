@@ -1,0 +1,235 @@
+{
+  "weekly_bins": {
+    "insufficient clear label coverage": 113,
+    "selected": 34
+  },
+  "reference_bins": {
+    "insufficient clear label coverage": 83,
+    "selected": 21
+  },
+  "annual": [
+    {
+      "year": 2022,
+      "before": 2021,
+      "edge_references": [
+        2020,
+        2023
+      ],
+      "edge_evidence_vintage": 2023,
+      "rgb": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 194,
+          "components": 3,
+          "fraction": 0.7404580152671756,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      },
+      "edges": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 69,
+          "components": 7,
+          "fraction": 0.2633587786259542,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "before": 2021,
+      "edge_references": [
+        2020,
+        2024
+      ],
+      "edge_evidence_vintage": 2024,
+      "rgb": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 193,
+          "components": 3,
+          "fraction": 0.7366412213740458,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      },
+      "edges": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 84,
+          "components": 2,
+          "fraction": 0.32061068702290074,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "before": 2021,
+      "edge_references": [
+        2020,
+        2025
+      ],
+      "edge_evidence_vintage": 2025,
+      "rgb": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 46,
+          "components": 4,
+          "fraction": 0.17557251908396945,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      },
+      "edges": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 4,
+          "components": 1,
+          "fraction": 0.015267175572519083,
+          "alert": false
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "before": 2021,
+      "edge_references": [
+        2020,
+        2024
+      ],
+      "edge_evidence_vintage": 2025,
+      "rgb": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 88,
+          "components": 5,
+          "fraction": 0.33587786259541985,
+          "alert": true
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 6,
+          "components": 1,
+          "fraction": 0.025423728813559324,
+          "alert": false
+        }
+      },
+      "edges": {
+        "roadworks": {
+          "pixels": 262,
+          "flagged": 1,
+          "components": 1,
+          "fraction": 0.003816793893129771,
+          "alert": false
+        },
+        "control": {
+          "pixels": 236,
+          "flagged": 0,
+          "components": 0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "spectral": {
+      "first_target": "2022-03-09",
+      "days_from_project_start": 6,
+      "first_target_without_control_alert": "2022-04-23",
+      "days_from_project_start_without_control_alert": 51,
+      "target_scored": 31,
+      "target_alerts": 15,
+      "control_scored": 31,
+      "control_alerts": 9,
+      "control_components": 10,
+      "before_target_scored": 0,
+      "before_target_alerts": 0,
+      "after_target_scored": 4,
+      "after_target_alerts": 0
+    },
+    "repeat": {
+      "first_target": "2022-03-19",
+      "days_from_project_start": 16,
+      "first_target_without_control_alert": "2022-05-03",
+      "days_from_project_start_without_control_alert": 61,
+      "target_scored": 21,
+      "target_alerts": 11,
+      "control_scored": 21,
+      "control_alerts": 4,
+      "control_components": 4,
+      "before_target_scored": 0,
+      "before_target_alerts": 0,
+      "after_target_scored": 2,
+      "after_target_alerts": 0
+    },
+    "rgb": {
+      "first_target": 2022,
+      "first_target_evidence_vintage": 2022,
+      "first_target_without_control_alert": 2022,
+      "first_target_without_control_evidence_vintage": 2022,
+      "target_scored": 4,
+      "target_alerts": 4,
+      "control_scored": 4,
+      "control_alerts": 0,
+      "control_components": 1
+    },
+    "edges": {
+      "first_target": 2022,
+      "first_target_evidence_vintage": 2023,
+      "first_target_without_control_alert": 2022,
+      "first_target_without_control_evidence_vintage": 2023,
+      "target_scored": 4,
+      "target_alerts": 2,
+      "control_scored": 4,
+      "control_alerts": 0,
+      "control_components": 0
+    },
+    "shared_control": {
+      "scored": 21,
+      "spectral": 6,
+      "repeat": 4
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "orthophoto_credit": "? Zem?m??ick? ??ad / ??ZK",
+  "map_sheets": [
+    "RAKO53",
+    "RAKO63"
+  ],
+  "sources": [
+    {
+      "cache": "data-cache/aerial/2021-wide.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=13.72%2C50.164%2C13.753%2C50.179&WIDTH=1848&HEIGHT=1304&FORMAT=image%2Fjpeg",
+      "sha256": "12e4f639c69b2adb6bf6f83ae11f13e9a9800a3de0c04efce950432dde252a1b",
+      "capture_date": "2021-06-17"
+    },
+    {
+      "cache": "data-cache/aerial/2022-wide.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2022&STYLES=&SRS=EPSG%3A4326&BBOX=13.72%2C50.164%2C13.753%2C50.179&WIDTH=1848&HEIGHT=1304&FORMAT=image%2Fjpeg",
+      "sha256": "718bc9b8d41a97588dec44c5ad00c805df0d25c51267ddb3176cc7c7fd535e20",
+      "capture_date": null,
+      "notes": "Blank at this crop"
+    },
+    {
+      "cache": "data-cache/aerial/2023-wide.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=13.72%2C50.164%2C13.753%2C50.179&WIDTH=1848&HEIGHT=1304&FORMAT=image%2Fjpeg",
+      "sha256": "beeb3fd1f6cf9aece2b158df4b66189481a08552bb8477b695d727bfabece2bb",
+      "capture_date": "2023-07-15"
+    },
+    {
+      "cache": "data-cache/aerial/2025-wide.jpg",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=13.72%2C50.164%2C13.753%2C50.179&WIDTH=1848&HEIGHT=1304&FORMAT=image%2Fjpeg",
+      "sha256": "d99721e956fad5fea94b6393071febed6da3d7170c063d7ab438fcd0868aab4c",
+      "capture_date": "2025-06-12"
+    },
+    {
+      "cache": "data-cache/aerial/2021-house.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=13.73945%2C50.17515%2C13.7404%2C50.17578&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "0cb6c602f8e16cd54c1e63e0a87374e4fd9fcbbd393917efab83f5147bb92130",
+      "capture_date": "2021-06-17"
+    },
+    {
+      "cache": "data-cache/aerial/2023-house.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=13.73945%2C50.17515%2C13.7404%2C50.17578&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "f9731720e08a53e7dd166048c50726d1c22cb0f1cfba9968081f148f22780b9a",
+      "capture_date": "2023-07-15"
+    },
+    {
+      "cache": "data-cache/aerial/2025-house.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=13.73945%2C50.17515%2C13.7404%2C50.17578&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "1b459bb24be85b2d5cfc7fa96ba4190dc4d274ae7a74b8e7e33bee4b4ebfcf54",
+      "capture_date": "2025-06-12"
+    },
+    {
+      "cache": "data-cache/aerial/2021-compound.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=13.74515%2C50.1733%2C13.74585%2C50.1739&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "9b626b01094766fc31739ce47326cb00318dd479a38386de5a9318fd94d1f02a",
+      "capture_date": "2021-06-17"
+    },
+    {
+      "cache": "data-cache/aerial/2023-compound.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=13.74515%2C50.1733%2C13.74585%2C50.1739&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "cba8be25b8119a1816f5a4f4b5f1b76d7311bb9b5862d75e89b73f7473ae5a46",
+      "capture_date": "2023-07-15"
+    },
+    {
+      "cache": "data-cache/aerial/2025-compound.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=13.74515%2C50.1733%2C13.74585%2C50.1739&WIDTH=630&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "641c3141ee0a2f83053dee81f053d9cfcd7d7c7f115451012e69077777bb50d2",
+      "capture_date": "2025-06-12"
+    },
+    {
+      "cache": "data-cache/aerial/2021-roof.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=13.7398%2C50.1717%2C13.7518%2C50.1741&WIDTH=2100&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "742bd631e87668c97b3bd795352336b1c19f5bbfb793ca8fa0bd8c7717aff322",
+      "capture_date": "2021-06-17"
+    },
+    {
+      "cache": "data-cache/aerial/2023-roof.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=13.7398%2C50.1717%2C13.7518%2C50.1741&WIDTH=2100&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "e2232836154623db1def56bb987da8e224052924a43c7d8b30281b05393e5147",
+      "capture_date": "2023-07-15"
+    },
+    {
+      "cache": "data-cache/aerial/latest-roof.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=13.7398%2C50.1717%2C13.7518%2C50.1741&WIDTH=2100&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "9e5c9a85f9918941f64f569efad615c9923b84274bd53796f2e9b60c7dc3a6d9",
+      "capture_date": "2025-06-12"
+    },
+    {
+      "cache": "data-cache/aerial/capture-year-roof.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=TIME&STYLES=&SRS=EPSG%3A4326&BBOX=13.7398%2C50.1717%2C13.7518%2C50.1741&WIDTH=2100&HEIGHT=650&FORMAT=image%2Fpng",
+      "sha256": "e2232836154623db1def56bb987da8e224052924a43c7d8b30281b05393e5147",
+      "capture_date": null,
+      "notes": "Exploratory query returned the same bytes as the 2023 export"
+    },
+    {
+      "cache": "data-cache/aerial/Metadata-12.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/12/query?f=json&where=1%3D1&geometry=13.7368%2C50.166%2C13.7533%2C50.179&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "196e1cfa84e9d67ac30bacfcd7684a5d4dda5e9ea6d56f864126d9abfaded31d"
+    },
+    {
+      "cache": "data-cache/aerial/Metadata-13.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/13/query?f=json&where=1%3D1&geometry=13.7368%2C50.166%2C13.7533%2C50.179&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "2e0ca3e34966bedcc13e03fc5a9534fa463e1f500138c6b71f3844328eff266a"
+    },
+    {
+      "cache": "data-cache/aerial/RUIAN-3.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer/3/query?f=json&where=1%3D1&geometry=13.7368%2C50.166%2C13.7533%2C50.179&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "a0ffae0a3d958e30d4f81d827df2e210115cb45970b349508010241329563ba5"
+    }
+  ]
+}
