@@ -29,36 +29,36 @@ function getAlertTier(obs) {
       label: 'Routine / Cleared',
       cls: 'bg-emerald-50 text-[#15803D] border-emerald-200',
       sla: 'Weekly Digest',
-      route: 'Logged in quarterly audit report (no field page)',
+      route: 'Logged in statutory audit dossier (no field page)',
     };
   }
-  if (obs.severity === 'critical' || obs.distanceFromPipeMeters <= 10) {
+  if (obs.severity === 'critical' || obs.distanceFromPipeMeters <= 30) {
     return {
       id: 'tier1',
       code: 'TIER 1 · CRITICAL',
-      label: 'Immediate Response',
+      label: 'Immediate Core Zone (≤ 30 m)',
       cls: 'bg-[#DC2626] text-white border-[#DC2626]',
       sla: '< 6h Post-Pass',
-      route: 'Operator Dispatch + SMS + Patrol / Police Escalation',
+      route: 'MERO Dispatch + SMS + Patrol / Police Escalation',
     };
   }
-  if (obs.severity === 'warning' || obs.distanceFromPipeMeters <= 16) {
+  if (obs.severity === 'warning' || obs.distanceFromPipeMeters <= 150) {
     return {
       id: 'tier2',
       code: 'TIER 2 · ELEVATED',
-      label: 'Priority Verification',
+      label: 'Inner Statutory Zone (30–150 m)',
       cls: 'bg-amber-50 text-[#B45309] border-amber-200',
       sla: '24–48h SLA',
-      route: 'Regional Logistics Desk + Stavební úřad Notice',
+      route: 'Regional Safety Desk + Stavební úřad Notice',
     };
   }
   return {
     id: 'tier3',
     code: 'TIER 3 · MONITOR',
-    label: 'Low / Watchlist',
+    label: 'Outer Statutory Zone (150–300 m)',
     cls: 'bg-slate-100 text-[#5A6472] border-[#E2E0D8]',
     sla: 'Weekly Digest',
-    route: 'Automated re-check on next Sentinel-2 pass',
+    route: 'Automated re-check & MERO crossing consent verification',
   };
 }
 
@@ -66,6 +66,7 @@ export default function WorkflowLogView({
   obstructions,
   dispatchLog,
   onOpenOnMap,
+  onOpenDeepDive,
   onAdvanceStage,
   onQuickDispatch,
 }) {
@@ -134,7 +135,7 @@ export default function WorkflowLogView({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#DC2626]">
                 <ShieldAlert className="w-4 h-4" />
-                TIER 1 · CRITICAL (&le; 10m / No Permit)
+                TIER 1 · CRITICAL (&le; 30 m Core)
               </span>
               <span className="font-mono text-xl font-bold text-[#14181F]">{tier1Count}</span>
             </div>
@@ -157,7 +158,7 @@ export default function WorkflowLogView({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#B45309]">
                 <AlertTriangle className="w-4 h-4" />
-                TIER 2 · ELEVATED (10–18m Buffer)
+                TIER 2 · ELEVATED (30–150 m Zone)
               </span>
               <span className="font-mono text-xl font-bold text-[#14181F]">{tier2Count}</span>
             </div>
@@ -180,7 +181,7 @@ export default function WorkflowLogView({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#5A6472]">
                 <Info className="w-4 h-4 text-[#15803D]" />
-                TIER 3 · LOW / PERMITTED AUDIT
+                TIER 3 · OUTER (150–300 m / Permitted)
               </span>
               <span className="font-mono text-xl font-bold text-[#14181F]">{tier3Count}</span>
             </div>
@@ -279,13 +280,25 @@ export default function WorkflowLogView({
                       )}
                       {obs.status !== 'cleared' && (
                         <button
-                          onClick={() => onAdvanceStage(obs.id, 'cleared')}
+                          onClick={() => onOpenDeepDive(obs.id, 'close')}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-medium cursor-pointer"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Clear</span>
+                          <span>Close & Document</span>
                         </button>
                       )}
+                      <button
+                        onClick={() => onOpenDeepDive(obs.id, 'comms')}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"
+                      >
+                        <span>Comms ({(obs.caseLog || []).length})</span>
+                      </button>
+                      <button
+                        onClick={() => onOpenDeepDive(obs.id, 'evidence')}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#1D4ED8] bg-blue-50/70 hover:bg-blue-100/70 text-[#1D4ED8] text-xs font-medium cursor-pointer"
+                      >
+                        <span>Deep Dive</span>
+                      </button>
                       <button
                         onClick={() => onOpenOnMap(obs.id)}
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium cursor-pointer"

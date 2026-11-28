@@ -4,11 +4,13 @@ import {
   Send,
   Copy,
   Check,
-  FileCheck2,
   Truck,
   Siren,
   CheckCircle2,
-  PlusCircle,
+  Maximize2,
+  MapPin,
+  MessageSquare,
+  ClipboardCheck,
 } from 'lucide-react';
 import SignalFusionPanel from './SignalFusionPanel';
 import { RECIPIENT_PRESETS } from '../data/czechPipelines';
@@ -26,36 +28,22 @@ const STATUS_BADGE = {
   dispatched: { text: 'Dispatched', cls: 'bg-blue-50 text-[#1D4ED8] border-blue-200' },
   patrol: { text: 'Patrol En Route', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   escalated: { text: 'Escalated to Police', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
-  cleared: { text: 'Verified / Cleared', cls: 'bg-emerald-50 text-[#15803D] border-emerald-200' },
+  cleared: { text: 'Closed / Verified', cls: 'bg-emerald-50 text-[#15803D] border-emerald-200' },
 };
-
-const URGENCY_OPTIONS = [
-  'Immediate Patrol Dispatch (< 6h)',
-  '48h Municipal Audit Notice',
-  'Police / Critical Infrastructure Escalation',
-];
 
 export default function ObstructionInspector({
   obstruction,
   onClose,
+  onOpenDeepDive,
   onDispatchNotification,
-  onMarkCleared,
-  onAttachPermit,
   onAdvanceStage,
 }) {
   const [selectedRecipients, setSelectedRecipients] = useState(['mero-safety']);
-  const [urgency, setUrgency] = useState(URGENCY_OPTIONS[0]);
-  const [dispatchNote, setDispatchNote] = useState('');
   const [copiedCoords, setCopiedCoords] = useState(false);
-  const [showPermitForm, setShowPermitForm] = useState(false);
-  const [permitCode, setPermitCode] = useState('');
 
   useEffect(() => {
     if (!obstruction) return;
     setSelectedRecipients(['mero-safety']);
-    setDispatchNote('');
-    setShowPermitForm(false);
-    setPermitCode('');
   }, [obstruction?.id]);
 
   if (!obstruction) return null;
@@ -66,6 +54,7 @@ export default function ObstructionInspector({
     obstruction.permitStatus.includes('NO PERMIT') ||
     obstruction.permitStatus.includes('MISMATCH') ||
     obstruction.permitStatus.includes('NO OPERATOR');
+  const logCount = (obstruction.caseLog || []).length;
 
   const toggleRecipient = (id) => {
     setSelectedRecipients((prev) =>
@@ -87,23 +76,16 @@ export default function ObstructionInspector({
     onDispatchNotification(
       obstruction.id,
       recipientLabels.length ? recipientLabels : [RECIPIENT_PRESETS[0].label],
-      dispatchNote.trim(),
-      urgency
+      '',
+      obstruction.severity === 'critical'
+        ? 'Immediate Patrol Dispatch (< 6h)'
+        : '48h Municipal Audit Notice'
     );
   };
 
-  const handlePermitSubmit = (e) => {
-    e.preventDefault();
-    if (!permitCode.trim()) return;
-    onAttachPermit(obstruction.id, permitCode.trim());
-    setShowPermitForm(false);
-    setPermitCode('');
-  };
-
   return (
-    <aside className="absolute md:static right-0 top-0 bottom-0 w-[370px] xl:w-[410px] max-w-[94vw] shrink-0 h-full bg-white border-l border-[#E2E0D8] flex flex-col shadow-xl md:shadow-none z-30">
-      {/* Crisp Editorial Header */}
-      <div className="px-4 py-3 border-b border-[#E2E0D8] flex items-start justify-between gap-3">
+    <aside className="absolute md:static right-0 top-0 bottom-0 w-[360px] xl:w-[390px] max-w-[94vw] shrink-0 h-full bg-white border-l border-[#E2E0D8] flex flex-col shadow-xl md:shadow-none z-30">
+      <div className="px-4 py-3 border-b border-[#E2E0D8] flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="font-mono text-xs font-semibold text-[#14181F]">
@@ -125,6 +107,10 @@ export default function ObstructionInspector({
           <h2 className="font-display text-sm font-semibold text-[#14181F] mt-1.5 leading-snug">
             {obstruction.title}
           </h2>
+          <div className="flex items-center gap-1 text-[11px] text-[#5A6472] mt-0.5">
+            <MapPin className="w-3 h-3 text-[#1D4ED8] shrink-0" />
+            <span className="truncate">{obstruction.locality || obstruction.cadastralParcel}</span>
+          </div>
         </div>
 
         <button
@@ -136,56 +122,81 @@ export default function ObstructionInspector({
         </button>
       </div>
 
-      {/* Scrollable Inspector Body */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
         <SignalFusionPanel obstruction={obstruction} />
 
-        {/* Structured Key-Value Specification Table */}
+        {/* Deep Dive & Case Documentation Actions */}
+        <div className="space-y-1.5">
+          <button
+            onClick={() => onOpenDeepDive(obstruction.id, 'evidence')}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded border border-[#1D4ED8] bg-blue-50/70 hover:bg-blue-100/70 text-[#1D4ED8] text-xs font-semibold transition cursor-pointer"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+            <span>Open Signal Deep Dive & Baseline Comparison</span>
+          </button>
+
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              onClick={() => onOpenDeepDive(obstruction.id, 'comms')}
+              className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-[#F7F6F2] hover:bg-slate-200/60 text-[#14181F] text-[11px] font-medium cursor-pointer"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-[#B45309]" />
+              <span>Field Comms ({logCount})</span>
+            </button>
+
+            <button
+              onClick={() => onOpenDeepDive(obstruction.id, 'close')}
+              className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-[#F7F6F2] hover:bg-slate-200/60 text-[#14181F] text-[11px] font-medium cursor-pointer"
+            >
+              <ClipboardCheck className="w-3.5 h-3.5 text-[#15803D]" />
+              <span>{obstruction.closure ? 'Final Findings' : 'Close & Findings'}</span>
+            </button>
+          </div>
+        </div>
+
         <div className="rounded-md border border-[#E2E0D8] bg-white divide-y divide-[#E2E0D8] text-xs">
+          <div className="flex items-center justify-between px-3 py-2">
+            <span className="text-[#5A6472]">Corridor</span>
+            <span className="font-medium text-[#14181F]">{obstruction.pipelineName}</span>
+          </div>
+
           <div className="flex items-center justify-between px-3 py-2">
             <span className="text-[#5A6472]">Clearance</span>
             <span className="font-mono font-semibold text-[#14181F]">
               <span
                 className={
-                  obstruction.distanceFromPipeMeters < obstruction.protectionLimitMeters * 0.5
+                  obstruction.distanceFromPipeMeters <= 30
                     ? 'text-[#DC2626]'
-                    : 'text-[#B45309]'
+                    : obstruction.distanceFromPipeMeters <= 150
+                    ? 'text-[#B45309]'
+                    : 'text-[#14181F]'
                 }
               >
                 {obstruction.distanceFromPipeMeters} m
               </span>{' '}
               <span className="text-[#5A6472] font-normal">
-                / {obstruction.protectionLimitMeters} m limit
+                / {obstruction.protectionLimitMeters} m
               </span>
             </span>
           </div>
 
           <div className="flex items-center justify-between px-3 py-2 gap-2">
-            <span className="text-[#5A6472] shrink-0">Parcel (ČÚZK)</span>
-            <span className="font-mono text-[11px] text-[#14181F] text-right truncate">
+            <span className="text-[#5A6472]">Parcel</span>
+            <span className="font-mono text-[11px] text-[#14181F] truncate">
               {obstruction.cadastralParcel}
             </span>
           </div>
 
           <div className="flex items-center justify-between px-3 py-2 gap-2">
-            <span className="text-[#5A6472] shrink-0">Permit (RÚIAN)</span>
-            <div className="flex items-center gap-1.5">
-              <span
-                className={`font-mono text-[10px] font-semibold px-2 py-0.5 rounded border ${
-                  isPermitMissing
-                    ? 'bg-[#DC2626] text-white border-[#DC2626]'
-                    : 'bg-emerald-50 text-[#15803D] border-emerald-200'
-                }`}
-              >
-                {obstruction.permitStatus}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between px-3 py-2 gap-2">
-            <span className="text-[#5A6472]">Corridor</span>
-            <span className="text-[#14181F] font-medium text-right">
-              {obstruction.pipelineName}
+            <span className="text-[#5A6472]">Permit</span>
+            <span
+              className={`font-mono text-[10px] font-semibold px-2 py-0.5 rounded ${
+                isPermitMissing
+                  ? 'bg-[#DC2626] text-white'
+                  : 'bg-emerald-50 text-[#15803D] border border-emerald-200'
+              }`}
+            >
+              {obstruction.permitStatus}
             </span>
           </div>
 
@@ -194,7 +205,6 @@ export default function ObstructionInspector({
             <button
               onClick={handleCopyCoords}
               className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#14181F] hover:text-[#1D4ED8] cursor-pointer"
-              title="Copy coordinates"
             >
               <span>{coordString}</span>
               {copiedCoords ? (
@@ -204,118 +214,33 @@ export default function ObstructionInspector({
               )}
             </button>
           </div>
-
-          <div className="flex items-center justify-between px-3 py-2 gap-2">
-            <span className="text-[#5A6472]">Detected</span>
-            <span className="font-mono text-[11px] text-[#14181F]">
-              {obstruction.detectedAt}
-            </span>
-          </div>
         </div>
 
-        {/* Permit Detail & Manual Verification */}
-        <div className="rounded-md border border-[#E2E0D8] bg-[#F7F6F2] p-3 space-y-2">
-          <p className="text-[11px] leading-relaxed text-[#5A6472]">
-            {obstruction.permitDetail}
-          </p>
-
-          {obstruction.status !== 'cleared' && !showPermitForm && (
-            <button
-              onClick={() => setShowPermitForm(true)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1D4ED8] hover:underline cursor-pointer"
-            >
-              <PlusCircle className="w-3.5 h-3.5" />
-              <span>Attach / verify building permit ID</span>
-            </button>
-          )}
-
-          {showPermitForm && (
-            <form onSubmit={handlePermitSubmit} className="flex items-center gap-1.5 pt-1">
-              <input
-                type="text"
-                value={permitCode}
-                onChange={(e) => setPermitCode(e.target.value)}
-                placeholder="e.g. #SÚ-KL-2026/418"
-                className="flex-1 rounded border border-[#E2E0D8] bg-white px-2 py-1 font-mono text-[11px] text-[#14181F] focus:outline-none focus:border-[#1D4ED8]"
-              />
-              <button
-                type="submit"
-                className="px-2.5 py-1 rounded bg-[#15803D] text-white text-[11px] font-medium cursor-pointer"
-              >
-                Verify
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowPermitForm(false)}
-                className="px-2 py-1 rounded border border-[#E2E0D8] bg-white text-[11px] text-[#5A6472] cursor-pointer"
-              >
-                Cancel
-              </button>
-            </form>
-          )}
-        </div>
-
-        {/* Dispatch Notification & Operational Escalation */}
-        <div className="rounded-md border border-[#E2E0D8] bg-white p-3.5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-[#14181F] uppercase tracking-wider">
-              Dispatch & Escalation
-            </h3>
-            <span className="font-mono text-[10px] text-[#5A6472]">
-              SLA &lt; 6h post-pass
-            </span>
+        {/* Concise Dispatch Box */}
+        <div className="rounded-md border border-[#E2E0D8] bg-[#F7F6F2] p-3 space-y-2.5">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472]">
+            Quick Dispatch
           </div>
 
-          <select
-            value={urgency}
-            onChange={(e) => setUrgency(e.target.value)}
-            className="w-full rounded border border-[#E2E0D8] bg-[#F7F6F2] px-2.5 py-1.5 text-xs text-[#14181F] focus:outline-none focus:border-[#1D4ED8]"
-          >
-            {URGENCY_OPTIONS.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-
-          <div className="space-y-1.5">
-            {RECIPIENT_PRESETS.map((preset) => {
+          <div className="space-y-1">
+            {RECIPIENT_PRESETS.slice(0, 3).map((preset) => {
               const checked = selectedRecipients.includes(preset.id);
               return (
                 <label
                   key={preset.id}
-                  className={`flex items-start gap-2 p-2 rounded border cursor-pointer transition text-xs ${
-                    checked
-                      ? 'border-[#1D4ED8]/50 bg-blue-50/60 text-[#14181F]'
-                      : 'border-[#E2E0D8] bg-white text-[#5A6472] hover:bg-[#F7F6F2]'
-                  }`}
+                  className="flex items-center gap-2 px-2 py-1.5 rounded bg-white border border-[#E2E0D8] cursor-pointer text-[11px] text-[#14181F]"
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleRecipient(preset.id)}
-                    className="mt-0.5 accent-[#1D4ED8]"
+                    className="accent-[#1D4ED8]"
                   />
-                  <div className="min-w-0">
-                    <div className="font-medium leading-tight text-[#14181F]">
-                      {preset.label}
-                    </div>
-                    <div className="text-[10px] text-[#5A6472] mt-0.5">
-                      {preset.role} · {preset.channel}
-                    </div>
-                  </div>
+                  <span className="truncate font-medium">{preset.label}</span>
                 </label>
               );
             })}
           </div>
-
-          <textarea
-            value={dispatchNote}
-            onChange={(e) => setDispatchNote(e.target.value)}
-            rows={2}
-            placeholder="Optional note for field team (e.g. verify trench depth)..."
-            className="w-full rounded border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-xs text-[#14181F] placeholder:text-[#8E98A4] focus:outline-none focus:border-[#1D4ED8]"
-          />
 
           <div className="flex items-center gap-2">
             <button
@@ -325,52 +250,46 @@ export default function ObstructionInspector({
               <Send className="w-3.5 h-3.5" />
               <span>
                 {obstruction.status === 'dispatched'
-                  ? 'Re-Dispatch Notification'
+                  ? 'Re-Dispatch'
                   : 'Dispatch Notification'}
               </span>
             </button>
 
             {obstruction.status !== 'cleared' && (
               <button
-                onClick={() => onMarkCleared(obstruction.id)}
+                onClick={() => onOpenDeepDive(obstruction.id, 'close')}
                 className="px-3 py-2 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[#14181F] text-xs font-medium transition cursor-pointer"
               >
-                Ignore Alert
+                Close
               </button>
             )}
           </div>
 
-          {/* Post-Dispatch Next Actions */}
           {(obstruction.status === 'dispatched' || obstruction.status === 'patrol') && (
-            <div className="flex items-center gap-2 pt-1 border-t border-[#E2E0D8]">
+            <div className="flex items-center gap-2 pt-1">
               {obstruction.status === 'dispatched' && (
                 <button
                   onClick={() => onAdvanceStage(obstruction.id, 'patrol')}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded border border-[#E2E0D8] bg-[#F7F6F2] hover:bg-slate-200/70 text-[#14181F] text-[11px] font-medium cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded border border-[#E2E0D8] bg-white text-[#14181F] text-[11px] font-medium cursor-pointer"
                 >
                   <Truck className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                  <span>Assign Patrol</span>
+                  <span>Patrol</span>
                 </button>
               )}
               <button
                 onClick={() => onAdvanceStage(obstruction.id, 'escalated')}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded border border-red-200 bg-red-50 hover:bg-red-100 text-[#DC2626] text-[11px] font-medium cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded border border-red-200 bg-red-50 text-[#DC2626] text-[11px] font-medium cursor-pointer"
               >
                 <Siren className="w-3.5 h-3.5" />
-                <span>Escalate Police</span>
+                <span>Police</span>
               </button>
             </div>
           )}
 
           {obstruction.dispatchedAt && (
-            <div className="rounded bg-blue-50 border border-blue-200 px-2.5 py-2 text-[11px] text-[#1E3A8A]">
-              <div className="font-semibold flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                <span>Dispatched: {obstruction.dispatchedAt}</span>
-              </div>
-              <div className="text-[#1E3A8A]/80 mt-0.5">
-                {obstruction.dispatchedTo.join(', ')}
-              </div>
+            <div className="flex items-center gap-1.5 text-[11px] text-[#1D4ED8] font-medium">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              <span>Dispatched {obstruction.dispatchedAt}</span>
             </div>
           )}
         </div>

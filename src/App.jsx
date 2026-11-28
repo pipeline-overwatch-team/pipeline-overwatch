@@ -17,6 +17,7 @@ import PipelineMap from './components/PipelineMap';
 import ObstructionInspector from './components/ObstructionInspector';
 import ImportGisModal from './components/ImportGisModal';
 import AuditReportModal from './components/AuditReportModal';
+import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
 import CoverageEconomicsView from './components/CoverageEconomicsView';
 import {
@@ -56,6 +57,7 @@ export default function App() {
 
   const [importOpen, setImportOpen] = useState(false);
   const [auditOpen, setAuditOpen] = useState(false);
+  const [deepDiveState, setDeepDiveState] = useState({ id: null, tab: 'evidence' });
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -116,12 +118,21 @@ export default function App() {
     [obstructions, selectedObstructionId]
   );
 
+  const deepDiveObstruction = useMemo(
+    () => obstructions.find((o) => o.id === deepDiveState.id) || null,
+    [obstructions, deepDiveState.id]
+  );
+
+  const openDeepDive = useCallback((id, tab = 'evidence') => {
+    setDeepDiveState({ id, tab });
+  }, []);
+
   const tier1OpenCount = useMemo(
     () =>
       obstructions.filter(
         (o) =>
           o.status !== 'cleared' &&
-          (o.severity === 'critical' || o.distanceFromPipeMeters <= 10)
+          (o.severity === 'critical' || o.distanceFromPipeMeters <= 30)
       ).length,
     [obstructions]
   );
@@ -200,6 +211,17 @@ export default function App() {
                 dispatchedTo: recipients,
                 dispatchedAt: timestamp,
                 urgency,
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: 'Corridor Dispatch Desk',
+                    kind: 'dispatch',
+                    summary: `Dispatched notification (${urgency})`,
+                    details: `Recipients: ${recipients.join(', ')}${note ? ` · ${note}` : ''}`,
+                  },
+                ],
               }
             : obs
         )
@@ -213,9 +235,9 @@ export default function App() {
     (obs) => {
       const preset = RECIPIENT_PRESETS[0];
       const tierUrgency =
-        obs.severity === 'critical' || obs.distanceFromPipeMeters <= 10
-          ? 'Tier 1 · Immediate Patrol (< 6h)'
-          : 'Tier 2 · 48h Audit Notice';
+        obs.severity === 'critical' || obs.distanceFromPipeMeters <= 30
+          ? 'Tier 1 · Immediate Core Zone (< 6h)'
+          : 'Tier 2 · 48h Statutory Zone Notice';
       handleDispatchNotification(obs.id, [preset.label], '', tierUrgency);
     },
     [handleDispatchNotification]
@@ -224,16 +246,147 @@ export default function App() {
   const handleAdvanceStage = useCallback(
     (id, nextStage) => {
       const labels = {
-        patrol: ['Patrol Assigned', 'Field team dispatched for ground verification'],
-        escalated: ['Escalated to Policie ČR', 'Incident escalated to Critical Infrastructure Unit'],
-        cleared: ['Incident Resolved & Cleared', 'Closed after verification and logged for audit'],
+        patrol: ['Patrol Assigned', 'Field team dispatched for ground verification', 'field_update'],
+        escalated: ['Escalated to Policie ČR', 'Incident escalated to Critical Infrastructure Unit', 'authority'],
+        cleared: ['Incident Resolved & Cleared', 'Closed after verification and logged for audit', 'closure'],
       };
-      const [action, detail] = labels[nextStage] || ['Status Updated', nextStage];
-      appendLog(id, action, detail, nextStage === 'escalated' ? 'Tier 1 Escalation' : null);
+      const [action, detail, kind] = labels[nextStage] || ['Status Updated', nextStage, 'field_update'];
+      const timestamp = appendLog(
+        id,
+        action,
+        detail,
+        nextStage === 'escalated' ? 'Tier 1 Escalation' : null
+      );
       setObstructions((prev) =>
-        prev.map((obs) => (obs.id === id ? { ...obs, status: nextStage } : obs))
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                status: nextStage,
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: 'Corridor Handler',
+                    kind,
+                    summary: action,
+                    details: detail,
+                  },
+                ],
+              }
+            : obs
+        )
       );
       showToast(`${id}: ${action}`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleAddCaseNote = useCallback(
+    (id, note) => {
+      const timestamp = appendLog(
+        id,
+        `Case Note (${note.author})`,
+        note.summary,
+        null
+      );
+      setObstructions((prev) =>
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: note.author,
+                    kind: note.kind,
+                    summary: note.summary,
+                    details: note.details,
+                  },
+                ],
+              }
+            : obs
+        )
+      );
+      showToast(`Logged communication on ${id}`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleCloseAlert = useCallback(
+    (id, { outcome, closedBy, summary }) => {
+      const timestamp = appendLog(
+        id,
+        `Alert Closed — ${outcome}`,
+        summary,
+        'Case Documented'
+      );
+      setObstructions((prev) =>
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                status: 'cleared',
+                closure: {
+                  outcome,
+                  closedBy,
+                  summary,
+                  closedAt: timestamp,
+                },
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: closedBy,
+                    kind: 'closure',
+                    summary: `Closed: ${outcome}`,
+                    details: summary,
+                  },
+                ],
+              }
+            : obs
+        )
+      );
+      showToast(`${id} closed and documented`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleReopenAlert = useCallback(
+    (id) => {
+      const timestamp = appendLog(
+        id,
+        'Case Reopened for Investigation',
+        'Returned from closed archive to active review queue',
+        null
+      );
+      setObstructions((prev) =>
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                status: 'reviewing',
+                closure: null,
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: 'Corridor Handler',
+                    kind: 'field_update',
+                    summary: 'Investigation reopened',
+                    details: 'Returned to active audit queue.',
+                  },
+                ],
+              }
+            : obs
+        )
+      );
+      showToast(`${id} reopened`);
     },
     [appendLog, showToast]
   );
@@ -247,7 +400,7 @@ export default function App() {
 
   const handleAttachPermit = useCallback(
     (id, permitCode) => {
-      appendLog(
+      const timestamp = appendLog(
         id,
         `Permit Verified (${permitCode})`,
         'Manual permit cross-check passed — auto-cleared from active queue',
@@ -262,6 +415,23 @@ export default function App() {
                 severity: 'verified',
                 permitStatus: `PERMIT VERIFIED (${permitCode})`,
                 permitDetail: `Manually verified against municipal permit ${permitCode} with operator sign-off.`,
+                closure: {
+                  outcome: 'Permitted Work Verified (Permit Attached)',
+                  closedBy: 'Corridor Audit Handler',
+                  summary: `Verified municipal permit ${permitCode} and operator clearance; closed without field patrol.`,
+                  closedAt: timestamp,
+                },
+                caseLog: [
+                  ...(obs.caseLog || []),
+                  {
+                    id: `CL-${Date.now()}`,
+                    timestamp,
+                    author: 'Corridor Audit Handler',
+                    kind: 'closure',
+                    summary: `Verified permit ${permitCode} & closed alert`,
+                    details: 'Matched against municipal registry with operator consent.',
+                  },
+                ],
               }
             : obs
         )
@@ -285,26 +455,32 @@ export default function App() {
           const generatedObs = {
             id: newObsId,
             title: `Baseline Scan Anomaly on ${first.name.split('(')[0].trim()}`,
+            locality: 'Mělník Corridor, Central Bohemia',
+            signalHeadline: '~200 m² vegetation loss + SAR coherence drop',
             pipelineId: first.id,
-            pipelineName: `${first.name.split('(')[0].trim()} · ${first.diameter || 'DN 200'}`,
+            pipelineName: `${first.name.split('(')[0].trim()} · ${first.diameter || 'DN 500'}`,
             operator: first.operator,
             hotspotId: null,
             isHotspot: false,
             severity: 'warning',
-            category: 'Earthworks / Staging',
+            category: 'Ground Disturbance',
             status: 'pending',
             coordinates: coord,
-            distanceFromPipeMeters: Math.max(8, Math.round((first.protectionRadiusMeters || 25) * 0.45)),
-            protectionLimitMeters: first.protectionRadiusMeters || 25,
+            distanceFromPipeMeters: Math.max(25, Math.round((first.protectionRadiusMeters || 150) * 0.38)),
+            protectionLimitMeters: first.protectionRadiusMeters || 150,
             detectedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
-            baselineDate: '2025-07 (ČÚZK 12.5 cm)',
+            baselineDate: '2025-07 (ČÚZK 12.5 cm) + Oct 2026 S2',
             currentDate: '2026-11-28',
             satelliteSource: 'Sentinel-2 L2A (10m) + Sentinel-1 SAR',
             confidence: 91,
             ndviDelta: '-0.31',
+            controlNdviDelta: '-0.04',
             bsiDelta: '+0.34',
+            ndbiDelta: '+0.10',
             sarCoherenceDrop: '-0.50',
+            sarBackscatterDelta: '+1.9 dB',
             pixelCluster: '2 × 10m cells (~200 m²)',
+            landUseClass: 'Arable Land (Orná půda · ČÚZK)',
             passHistory: [
               { date: '11-05', score: 0.12 },
               { date: '11-10', score: 0.18 },
@@ -313,11 +489,23 @@ export default function App() {
               { date: '11-24', score: 0.85 },
               { date: '11-28', score: 0.91 },
             ],
+            passLog: [
+              { date: '2026-11-05', sensor: 'Sentinel-2 L2A', cloud: '8%', ndvi: '0.53', bsi: '-0.11', sar: '0.78', note: 'Clean pre-onboarding baseline' },
+              { date: '2026-11-15', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.42', note: 'Coherence drop inside buffer' },
+              { date: '2026-11-28', sensor: 'Sentinel-2 L2A', cloud: '6%', ndvi: '0.22', bsi: '+0.23', sar: '0.28', note: '2 × 10m cells flagged vs control' },
+            ],
             gridCells: [
               [1, 1],
               [1, 2],
             ],
-            cadastralParcel: 'KU Horoměřice 418/9 (LV 214)',
+            knownFromSpace: [
+              '200 m² localized vegetation drop (-0.31 NDVI) vs stable control field (-0.04 NDVI).',
+              'Zero active permits found in RÚIAN upon corridor onboarding.',
+            ],
+            unknownLimits: [
+              '10 m optical resolution cannot identify exact machinery or excavation depth.',
+            ],
+            cadastralParcel: 'KU Mělník – Chloumek 418/9 (LV 214)',
             permitStatus: 'NO PERMIT FOUND',
             permitDetail: 'Automated RÚIAN lookup upon GIS onboarding found no active permit inside corridor buffer.',
             areaSqMeters: 200,
@@ -326,6 +514,17 @@ export default function App() {
             dispatchedTo: [],
             dispatchedAt: null,
             urgency: null,
+            caseLog: [
+              {
+                id: `CL-${Date.now()}`,
+                timestamp: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+                author: 'Pipeline Overwatch Engine',
+                kind: 'detection',
+                summary: `Initial onboarding scan flagged anomaly (${newObsId})`,
+                details: '2 × 10m Sentinel-2 cells exceeded control field delta inside buffer.',
+              },
+            ],
+            closure: null,
           };
           setObstructions((prev) => [generatedObs, ...prev]);
           setSelectedObstructionId(newObsId);
@@ -477,6 +676,7 @@ export default function App() {
           obstructions={obstructions}
           dispatchLog={dispatchLog}
           onOpenOnMap={handleSelectObstruction}
+          onOpenDeepDive={openDeepDive}
           onAdvanceStage={handleAdvanceStage}
           onQuickDispatch={handleQuickDispatch}
         />
@@ -622,14 +822,17 @@ export default function App() {
                               {badge.text}
                             </span>
                           </div>
-                          <div className="text-xs text-[#5A6472] mt-1">
-                            Clearance:{' '}
-                            <span className="font-mono font-medium text-[#14181F]">
+                          <div className="text-xs font-medium text-[#14181F] mt-1 truncate">
+                            {obs.locality || obs.cadastralParcel}
+                          </div>
+                          <div className="text-[11px] text-[#5A6472] mt-0.5 truncate">
+                            {obs.signalHeadline || obs.title}
+                          </div>
+                          <div className="flex items-center justify-between text-[11px] text-[#5A6472] mt-1 pt-1 border-t border-[#E2E0D8]/70">
+                            <span className="truncate">{obs.pipelineName}</span>
+                            <span className="font-mono font-semibold text-[#14181F] shrink-0 ml-2">
                               {obs.distanceFromPipeMeters}m
                             </span>
-                          </div>
-                          <div className="text-[11px] font-mono text-[#5A6472] mt-0.5 truncate">
-                            Parcel: {obs.cadastralParcel}
                           </div>
                         </button>
                       );
@@ -781,14 +984,25 @@ export default function App() {
             <ObstructionInspector
               obstruction={selectedObstruction}
               onClose={() => setSelectedObstructionId(null)}
+              onOpenDeepDive={openDeepDive}
               onDispatchNotification={handleDispatchNotification}
-              onMarkCleared={handleMarkCleared}
-              onAttachPermit={handleAttachPermit}
               onAdvanceStage={handleAdvanceStage}
             />
           )}
         </div>
       )}
+
+      <AlertDeepDiveModal
+        obstruction={deepDiveObstruction}
+        initialTab={deepDiveState.tab}
+        onClose={() => setDeepDiveState({ id: null, tab: 'evidence' })}
+        onDispatchNotification={handleDispatchNotification}
+        onAdvanceStage={handleAdvanceStage}
+        onAttachPermit={handleAttachPermit}
+        onAddCaseNote={handleAddCaseNote}
+        onCloseAlert={handleCloseAlert}
+        onReopenAlert={handleReopenAlert}
+      />
 
       <ImportGisModal
         isOpen={importOpen}

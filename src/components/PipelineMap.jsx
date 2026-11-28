@@ -5,18 +5,21 @@ const BASEMAPS = {
   cartographic: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    maxNativeZoom: 15,
     labelsUrl:
       'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
   },
   orthophoto: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics',
+    maxNativeZoom: 17,
     labelsUrl:
       'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
   },
   topo: {
     url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
+    maxNativeZoom: 19,
   },
 };
 
@@ -54,6 +57,37 @@ function getMarkerTheme(obs) {
     ring: 'rgba(217, 119, 6, 0.28)',
     pulse: false,
   };
+}
+
+// Compute a true-meter bilateral corridor polygon around a polyline (e.g. 300 m each side = 600 m wide)
+function buildCorridorBufferPolygon(coords, radiusMeters) {
+  if (!coords || coords.length < 2 || !radiusMeters) return null;
+  const leftSide = [];
+  const rightSide = [];
+  const metersPerDegLat = 111320;
+
+  for (let i = 0; i < coords.length; i++) {
+    const [lat, lng] = coords[i];
+    const cosLat = Math.cos((lat * Math.PI) / 180);
+    const metersPerDegLng = metersPerDegLat * Math.max(0.2, cosLat);
+
+    const prev = coords[Math.max(0, i - 1)];
+    const next = coords[Math.min(coords.length - 1, i + 1)];
+    const dx = (next[1] - prev[1]) * metersPerDegLng;
+    const dy = (next[0] - prev[0]) * metersPerDegLat;
+    const len = Math.hypot(dx, dy) || 1;
+
+    const nx = -dy / len;
+    const ny = dx / len;
+
+    const dLat = (ny * radiusMeters) / metersPerDegLat;
+    const dLng = (nx * radiusMeters) / metersPerDegLng;
+
+    leftSide.push([lat + dLat, lng + dLng]);
+    rightSide.push([lat - dLat, lng - dLng]);
+  }
+
+  return [...leftSide, ...rightSide.reverse()];
 }
 
 export default function PipelineMap({
@@ -118,13 +152,15 @@ export default function PipelineMap({
     const cfg = BASEMAPS[basemap] || BASEMAPS.cartographic;
     baseLayerRef.current = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
-      maxZoom: 19,
+      maxNativeZoom: cfg.maxNativeZoom || 18,
+      maxZoom: 18,
     }).addTo(map);
     baseLayerRef.current.bringToBack();
 
     if (cfg.labelsUrl) {
       labelsLayerRef.current = L.tileLayer(cfg.labelsUrl, {
-        maxZoom: 19,
+        maxNativeZoom: cfg.maxNativeZoom || 18,
+        maxZoom: 18,
         opacity: 0.85,
       }).addTo(map);
     }
@@ -139,10 +175,28 @@ export default function PipelineMap({
       if (!pipe.coordinates || pipe.coordinates.length < 2) return;
 
       if (showCorridorBuffer) {
+        // Real-meter statutory protection zone polygon (300m pre-2013 / 150m post-2013 each side)
+        const bufferPoly = buildCorridorBufferPolygon(
+          pipe.coordinates,
+          pipe.protectionRadiusMeters || 300
+        );
+        if (bufferPoly) {
+          L.polygon(bufferPoly, {
+            color: pipe.color || '#1D4ED8',
+            weight: 1,
+            opacity: 0.45,
+            dashArray: '4 3',
+            fillColor: pipe.color || '#1D4ED8',
+            fillOpacity: 0.13,
+            interactive: false,
+          }).addTo(group);
+        }
+
+        // Subtle screen-space corridor halo so the zone remains legible at national zoom
         L.polyline(pipe.coordinates, {
           color: pipe.color || '#1D4ED8',
-          weight: 16,
-          opacity: 0.14,
+          weight: 12,
+          opacity: 0.1,
           lineCap: 'round',
           lineJoin: 'round',
           interactive: false,

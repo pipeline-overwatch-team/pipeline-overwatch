@@ -21,7 +21,7 @@ function extractLinesFromGeoJson(rawText, overrides) {
     const protectionRadiusMeters =
       Number(overrides.protectionRadiusMeters) ||
       Number(props.protectionRadiusMeters) ||
-      30;
+      150;
 
     if (feature.geometry.type === 'LineString') {
       const coords = feature.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
@@ -69,7 +69,7 @@ export default function ImportGisModal({ isOpen, onClose, onImportPipelines }) {
   const [geoJsonText, setGeoJsonText] = useState('');
   const [operator, setOperator] = useState('MERO ČR, a.s.');
   const [lineFamily, setLineFamily] = useState('druzba');
-  const [bufferMeters, setBufferMeters] = useState(30);
+  const [bufferMeters, setBufferMeters] = useState(150);
   const [runInitialScan, setRunInitialScan] = useState(true);
   const [error, setError] = useState('');
 
@@ -90,7 +90,7 @@ export default function ImportGisModal({ isOpen, onClose, onImportPipelines }) {
     setGeoJsonText(JSON.stringify(SAMPLE_IMPORT_GEOJSON, null, 2));
     setOperator('MERO ČR, a.s.');
     setLineFamily('druzba');
-    setBufferMeters(30);
+    setBufferMeters(150);
     setError('');
   };
 
@@ -159,17 +159,16 @@ export default function ImportGisModal({ isOpen, onClose, onImportPipelines }) {
             </label>
 
             <label className="block text-xs">
-              <span className="text-[#5A6472] block mb-1">Buffer (m)</span>
+              <span className="text-[#5A6472] block mb-1">Statutory Zone (§ 3)</span>
               <select
                 value={bufferMeters}
                 onChange={(e) => setBufferMeters(Number(e.target.value))}
                 className="w-full rounded border border-[#E2E0D8] bg-white px-2.5 py-1.5 font-mono text-xs text-[#14181F] focus:outline-none focus:border-[#1D4ED8]"
               >
-                <option value={15}>15 m</option>
-                <option value={20}>20 m</option>
-                <option value={25}>25 m</option>
-                <option value={30}>30 m</option>
-                <option value={50}>50 m</option>
+                <option value={150}>150 m (Post-2013)</option>
+                <option value={300}>300 m (Pre-2013)</option>
+                <option value={100}>100 m (Inner Zone)</option>
+                <option value={50}>50 m (Custom)</option>
               </select>
             </label>
           </div>
