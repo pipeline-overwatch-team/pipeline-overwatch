@@ -20,15 +20,42 @@ Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Regenerate t
 
 | Component | Directory | Status | Responsibility |
 | --- | --- | --- | --- |
-| `po-frontend` | `po-frontend/` | Prototype | Web UI for the operator (the oil company client). Talks to `po-api` in both directions. |
-| `po-api` | — | Planned | Receives requests from the frontend and dispatches tasks to the right worker. |
-| `calculation-worker` | — | Planned | Satellite acquisition, detection, geospatial comparison and post-processing. |
-| `gis-ingestion-worker` (name TBD) | — | Planned | Validates and parses GIS pipeline data. |
-| SQLite | — | Planned | Stores pipeline positional data, obstruction data and obstruction issue data. |
+| `po-frontend` | `po-frontend/` | Prototype | Web UI for the operator (the oil company client). nginx serves the app and forwards `/api/*` to `po-api`. |
+| `po-api` | `po-api/` | Stub | FastAPI service. Receives requests from the frontend, publishes tasks to RabbitMQ and reports their status from Redis. Creates the SQLite tables on startup. |
+| `calculation-worker` | `calculation-worker/` | Stub | Celery worker on the `calculation` queue: satellite acquisition, detection, geospatial comparison and post-processing. |
+| `gis-ingestion-worker` | `gis-ingestion-worker/` | Stub | Celery worker on the `gis_ingestion` queue: validates and parses GIS pipeline data. |
+| RabbitMQ | — | Running | Task queue between `po-api` and the workers. Tasks wait here until a worker is free, and survive worker restarts. |
+| Redis | — | Running | Task status and results only (expire after 24 h). |
+| SQLite | — | Placeholder tables | Pipeline positional data, obstruction data and obstruction issue data. Shared by `po-api` and both workers through a Docker volume. |
+
+### Task flow
+
+1. The frontend calls `POST /api/tasks/calculation` or `POST /api/tasks/gis-ingestion` with a JSON body. `po-api` replies `202` with a `task_id`.
+2. The worker for that queue picks the task up and runs its stages.
+3. The frontend polls `GET /api/tasks/{task_id}` until `state` is `SUCCESS` or `FAILURE`.
+
+## Running the stack
+
+Requires Docker with Compose.
+
+```bash
+docker compose up --build
+```
+
+| URL | What |
+| --- | --- |
+| `http://localhost:8080/` | Frontend |
+| `http://localhost:8080/api/health` | API through the frontend's proxy |
+| `http://localhost:8000/docs` | API docs (direct, for debugging) |
+| `http://localhost:15672/` | RabbitMQ dashboard (log in with the values from your `.env`) |
+
+The RabbitMQ login is a dev-only default. Override it with `RABBITMQ_USER` and `RABBITMQ_PASSWORD` in a `.env` file at the repo root.
+
+Stop the stack with `docker compose down`. Add `-v` to also delete the database, queues and task results.
 
 ## Local Development
 
-The frontend lives in `po-frontend/`.
+### Frontend
 
 ```bash
 cd po-frontend
@@ -36,18 +63,22 @@ pnpm install
 pnpm run dev
 ```
 
-Open `http://localhost:5173/` in your browser.
+Open `http://localhost:5173/` in your browser. The Vite dev server has no `/api` proxy yet; use the Compose stack to test the frontend against the API.
 
-## Docker
+### Python services
 
-The frontend image builds the app with Node and serves the static files with nginx.
+`po-api` and the workers use [uv](https://docs.astral.sh/uv/). Each service is its own uv project with a committed `uv.lock`. Add dependencies with `uv add <package>` inside the service folder.
+
+To run one outside Docker, start RabbitMQ and Redis with Compose and expose their ports, or point `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND` at your own instances. Then:
 
 ```bash
-docker build -t po-frontend po-frontend
+cd po-api
+uv run uvicorn app.main:app --reload
 ```
 
 ```bash
-docker run --rm -p 8080:80 po-frontend
+cd calculation-worker
+uv run celery -A app.worker worker -Q calculation --loglevel=info
 ```
 
-Open `http://localhost:8080/` in your browser.
+Outside Docker, each service defaults to `data/overwatch.db` inside its own folder. Set `DATABASE_PATH` to the same absolute path for all of them so they share one database.

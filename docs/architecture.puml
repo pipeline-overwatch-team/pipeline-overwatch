@@ -8,14 +8,20 @@ skinparam ArrowColor #555555
 actor "Operator" as operator
 component "po-frontend" as frontend
 component "po-api" as api
+queue "RabbitMQ" as mq
 component "calculation-worker" as calc
 component "gis-ingestion-worker" as gis
+database "Redis" as redis
 database "SQLite" as db
 
 operator --> frontend
 frontend <--> api
-api --> calc
-api --> gis
+api --> mq : tasks
+mq --> calc
+mq --> gis
+calc --> redis : status
+gis --> redis : status
+api ..> redis : status
 calc --> db
 gis --> db
 api --> db
