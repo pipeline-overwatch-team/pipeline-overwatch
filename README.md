@@ -12,6 +12,24 @@ Monitors protection corridors using open Copernicus Sentinel-2 (10 m optical) an
 - **Economics:** Interactive aerial patrol vs. satellite audit cost calculator and hotspot risk overview.
 - **Client Onboarding & Audit Export:** Import GeoJSON corridors with initial scan simulation, and export violation dossiers (`Print / PDF`, `CSV`, `JSON`).
 
+## Architecture
+
+Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Render it with `plantuml docs/architecture.puml`.
+
+```text
+Operator ──> po-frontend <──> po-api ──┬──> calculation-worker ──┐
+                                       ├──> gis-ingestion-worker ─┼──> SQLite
+                                       └──────────────────────────┘
+```
+
+| Component | Directory | Status | Responsibility |
+| --- | --- | --- | --- |
+| `po-frontend` | `po-frontend/` | Prototype | Web UI for the operator (the oil company client). Talks to `po-api` in both directions. |
+| `po-api` | — | Planned | Receives requests from the frontend and dispatches tasks to the right worker. |
+| `calculation-worker` | — | Planned | Satellite acquisition, detection, geospatial comparison and post-processing. |
+| `gis-ingestion-worker` (name TBD) | — | Planned | Validates and parses GIS pipeline data. |
+| SQLite | — | Planned | Stores pipeline positional data, obstruction data and obstruction issue data. |
+
 ## Local Development
 
 The frontend lives in `po-frontend/`.
