@@ -30,7 +30,8 @@ pipeline-overwatch/
 ├── po-api/                     # new: FastAPI + Celery client, owns the DB schema
 │   ├── Dockerfile
 │   ├── .dockerignore
-│   ├── requirements.txt
+│   ├── pyproject.toml
+│   ├── uv.lock
 │   └── app/
 │       ├── __init__.py
 │       ├── main.py             # HTTP endpoints
@@ -39,7 +40,8 @@ pipeline-overwatch/
 ├── calculation-worker/         # new: Celery worker
 │   ├── Dockerfile
 │   ├── .dockerignore
-│   ├── requirements.txt
+│   ├── pyproject.toml
+│   ├── uv.lock
 │   └── app/
 │       ├── __init__.py
 │       ├── worker.py           # Celery app + the "calculation.run" task
@@ -50,7 +52,8 @@ pipeline-overwatch/
 └── gis-ingestion-worker/       # new (name TBD): Celery worker
     ├── Dockerfile
     ├── .dockerignore
-    ├── requirements.txt
+    ├── pyproject.toml
+    ├── uv.lock
     └── app/
         ├── __init__.py
         ├── worker.py           # Celery app + the "gis_ingestion.run" task
@@ -66,7 +69,7 @@ pipeline-overwatch/
 | --- | --- | --- |
 | Python version | 3.12 | Current stable, well supported by geospatial libraries. |
 | Base image | `python:3.12-slim` | Small, but still has glibc for wheels like `shapely` / `rasterio` later. |
-| Dependencies | `requirements.txt` + `pip` per service | Simplest option; can switch to `uv` / `pyproject.toml` later without changing the layout. |
+| Dependencies | `uv`, with a `pyproject.toml` and committed `uv.lock` per service | Fast installs and a lockfile, so local runs and Docker builds get exactly the same versions. Each service is its own uv project (not a shared workspace), so each Dockerfile only needs its own folder. |
 | API framework | FastAPI + Uvicorn in `po-api` | Async, typed request bodies, built-in OpenAPI docs at `/docs`. |
 | Task framework | Celery 5 | Supports RabbitMQ as broker and Redis as result backend out of the box. |
 | Broker | RabbitMQ (`rabbitmq:3.13-management-alpine`) | Durable queues and acknowledgements, so long satellite jobs aren't lost if a worker dies. The management image adds a web UI for watching queues. |
@@ -78,6 +81,16 @@ pipeline-overwatch/
 | Frontend → API | nginx in `po-frontend` proxies `/api/` to `po-api` | Browser talks to one origin, so no CORS setup needed. |
 
 ## Steps
+
+### 0. Create the uv projects
+
+For each of `po-api`, `calculation-worker` and `gis-ingestion-worker`:
+
+- `uv init --app --python 3.12` in the service folder, which creates `pyproject.toml` and `.python-version`.
+- `uv add <dependencies>` (listed per service below), which writes `uv.lock`.
+- Commit `pyproject.toml`, `uv.lock` and `.python-version`; never commit `.venv/`.
+
+Running a service locally outside Docker: `uv run uvicorn app.main:app --reload` in `po-api`, or `uv run celery -A app.worker worker -Q <queue>` in a worker (needs RabbitMQ and Redis from Compose).
 
 ### 1. Shared configuration (environment variables)
 
@@ -100,28 +113,30 @@ The RabbitMQ credentials are dev-only defaults set in `docker-compose.yml`; move
   - `POST /tasks/calculation` → `send_task("calculation.run", kwargs=body, queue="calculation")`, returns `202 {"task_id": ...}`.
   - `POST /tasks/gis-ingestion` → same with `"gis_ingestion.run"` on queue `gis_ingestion`.
   - `GET /tasks/{task_id}` → reads `AsyncResult(task_id)` from Redis, returns `{"task_id", "state", "result"}`.
-- `requirements.txt`: `fastapi`, `uvicorn[standard]`, `celery`, `redis` (pinned versions).
+- Dependencies (`uv add`): `fastapi`, `uvicorn[standard]`, `celery`, `redis`.
 
 ### 3. `calculation-worker`
 
 - `app/worker.py`: Celery app from the env vars, with the long-task settings from the decisions table, and one task:
   - `@app.task(name="calculation.run")` → calls the four stub stages in order (acquisition → detection → comparison → post-processing) and returns a placeholder result.
 - Each stage module exposes one function that logs its name and returns its input unchanged, with a `TODO` describing what goes there.
-- `requirements.txt`: `celery`, `redis`.
+- Dependencies (`uv add`): `celery`, `redis`.
 
 ### 4. `gis-ingestion-worker`
 
 - Same shape: `app/worker.py` with `@app.task(name="gis_ingestion.run")` → validation → parsing stubs.
-- `requirements.txt`: `celery`, `redis`.
+- Dependencies (`uv add`): `celery`, `redis`.
 
 ### 5. Dockerfiles for the Python services
 
 Common to all three:
 
 - `FROM python:3.12-slim`
-- Set `PYTHONDONTWRITEBYTECODE=1` and `PYTHONUNBUFFERED=1`.
-- Copy `requirements.txt` and install it first, so dependencies are cached between code changes.
+- Copy the `uv` binary from the official image: `COPY --from=ghcr.io/astral-sh/uv:<pinned version> /uv /uvx /bin/`.
+- Set `PYTHONDONTWRITEBYTECODE=1`, `PYTHONUNBUFFERED=1`, `UV_COMPILE_BYTECODE=1`, `UV_LINK_MODE=copy` and `UV_PYTHON_DOWNLOADS=never` (use the image's Python, don't download another).
+- Copy `pyproject.toml` and `uv.lock` first and run `uv sync --locked --no-dev --no-install-project`, so dependencies are cached between code changes. `--locked` fails the build if `uv.lock` doesn't match `pyproject.toml` instead of silently re-resolving.
 - Copy `app/`.
+- Put the virtual environment on the path (`ENV PATH="/app/.venv/bin:$PATH"`), so `uvicorn` and `celery` run directly without `uv run`.
 - Run as a non-root user.
 - `.dockerignore`: `__pycache__`, `*.pyc`, `.venv`, `.env`, `.env.*`.
 
