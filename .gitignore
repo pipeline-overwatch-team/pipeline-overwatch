@@ -5,3 +5,13 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local SQLite databases
+*.db
+*.db-wal
+*.db-shm

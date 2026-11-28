@@ -1,0 +1,10 @@
+[project]
+name = "po-api"
+version = "0.1.0"
+description = "Pipeline Overwatch API: receives requests and dispatches tasks to the workers"
+requires-python = ">=3.12"
+dependencies = [
+    "celery[redis]>=5.7.0",
+    "fastapi>=0.165.0",
+    "uvicorn[standard]>=0.55.0",
+]

@@ -1,0 +1,8 @@
+[project]
+name = "calculation-worker"
+version = "0.1.0"
+description = "Pipeline Overwatch calculation worker: satellite acquisition, detection, geospatial comparison, post-processing"
+requires-python = ">=3.12"
+dependencies = [
+    "celery[redis]>=5.7.0",
+]

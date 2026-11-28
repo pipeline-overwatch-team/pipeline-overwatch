@@ -1,0 +1,129 @@
+# Pipeline Overwatch: full local stack.
+#
+#   docker compose up --build
+#
+# Frontend:         http://localhost:8080
+# API (debugging):  http://localhost:8000/docs
+# RabbitMQ UI:      http://localhost:15672
+#
+# Credentials come from a .env file next to this one (gitignored). Create it
+# from the template first:
+#
+#   cp .env.example .env    # then fill in the values
+#
+# Compose refuses to start if RABBITMQ_USER or RABBITMQ_PASSWORD is unset.
+
+name: pipeline-overwatch
+
+x-celery-env: &celery-env
+  CELERY_BROKER_URL: amqp://${RABBITMQ_USER:?set RABBITMQ_USER in .env}:${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}@rabbitmq:5672//
+  CELERY_RESULT_BACKEND: redis://redis:6379/0
+  DATABASE_PATH: /data/overwatch.db
+
+x-depends-on-infra: &depends-on-infra
+  rabbitmq:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+
+# Celery workers report healthy once they answer a ping over the broker.
+# app/healthcheck.py closes its RabbitMQ connection properly; `celery inspect
+# ping` doesn't, which makes RabbitMQ log a warning on every check.
+x-worker-healthcheck: &worker-healthcheck
+  test: ["CMD", "python", "-m", "app.healthcheck"]
+  interval: 30s
+  timeout: 15s
+  retries: 3
+  start_period: 20s
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    # Fixed hostname: RabbitMQ stores its data under the node name
+    # (rabbit@<hostname>), so it must stay the same when the container is
+    # recreated, or the queues in rabbitmq-data are lost.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?set RABBITMQ_USER in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}
+    ports:
+      - "15672:15672" # management UI
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      # Run as the rabbitmq user, not root: if the check runs before
+      # RabbitMQ has written its .erlang.cookie, running it as root creates
+      # that file owned by root and RabbitMQ then crashes reading it.
+      test: ["CMD", "su-exec", "rabbitmq", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  po-api:
+    build: ./po-api
+    environment: *celery-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite-data:/data
+    depends_on: *depends-on-infra
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  calculation-worker:
+    build: ./calculation-worker
+    environment: *celery-env
+    volumes:
+      - sqlite-data:/data
+    depends_on:
+      <<: *depends-on-infra
+      # po-api creates the database tables on startup.
+      po-api:
+        condition: service_healthy
+    healthcheck: *worker-healthcheck
+    restart: unless-stopped
+
+  gis-ingestion-worker:
+    build: ./gis-ingestion-worker
+    environment: *celery-env
+    volumes:
+      - sqlite-data:/data
+    depends_on:
+      <<: *depends-on-infra
+      # po-api creates the database tables on startup.
+      po-api:
+        condition: service_healthy
+    healthcheck: *worker-healthcheck
+    restart: unless-stopped
+
+  po-frontend:
+    build: ./po-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      po-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+  rabbitmq-data:
+  redis-data:
