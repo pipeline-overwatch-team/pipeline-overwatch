@@ -1,5 +1,6 @@
 // Pipeline Overwatch — Czech Republic Crude Oil Pipeline Network (MERO ČR: IKL & Družba)
-// Corridors connect real-world terminals, pump stations & border crossings across Bohemia, Vysočina & Moravia.
+// Realistic open-data telemetry: Copernicus Sentinel-2 (10m optical), Sentinel-1 (5x20m SAR),
+// ČÚZK Ortofoto ČR (12.5cm biennial baseline), ČÚZK Cadastre & RÚIAN permits.
 
 export const PIPELINE_CORRIDORS = [
   {
@@ -9,23 +10,24 @@ export const PIPELINE_CORRIDORS = [
     lineFamily: 'ikl',
     diameter: 'DN 700',
     product: 'Crude Oil (168 km CZ)',
-    protectionRadiusMeters: 30,
+    protectionRadiusMeters: 300,
+    statutoryBasis: '§ 3 Act 189/1999 Sb. (Pre-2013: 300 m each side)',
     auditCadence: '2–3 days (Sentinel-2 + SAR)',
-    color: '#1D4ED8', // Industrial Cobalt
+    color: '#1D4ED8',
     coordinates: [
-      [49.6712, 12.5488], // Rozvadov / Waidhaus border
+      [49.6712, 12.5488],
       [49.7085, 12.8240],
       [49.7420, 13.1415],
-      [49.7845, 13.4280], // Plzeň / Ejpovice
+      [49.7845, 13.4280],
       [49.8980, 13.6850],
-      [50.0985, 13.8410], // Rakovník area
+      [50.0985, 13.8410],
       [50.1940, 14.0850],
-      [50.2518, 14.3025], // Nelahozeves Central Tank Farm
-      [50.2420, 14.3240], // Kralupy nad Vltavou Refinery
+      [50.2518, 14.3025],
+      [50.2420, 14.3240],
       [50.2518, 14.3025],
       [50.3410, 14.1240],
       [50.4580, 13.8620],
-      [50.5795, 13.6210], // Litvínov Chempark
+      [50.5795, 13.6210],
     ],
   },
   {
@@ -35,25 +37,26 @@ export const PIPELINE_CORRIDORS = [
     lineFamily: 'druzba',
     diameter: 'DN 500',
     product: 'Crude Oil Trunkline',
-    protectionRadiusMeters: 30,
+    protectionRadiusMeters: 300,
+    statutoryBasis: '§ 3 Act 189/1999 Sb. (Pre-2013: 300 m each side)',
     auditCadence: '2–3 days (Sentinel-2 + SAR)',
-    color: '#B45309', // Brass Ochre
+    color: '#334155', // Charcoal Slate (distinct from warm alert dots)
     coordinates: [
-      [48.8750, 17.1680], // Hodonín / Slovak border
-      [48.9950, 16.8580], // Klobouky u Brna pump station
+      [48.8750, 17.1680],
+      [48.9950, 16.8580],
       [49.1850, 16.4100],
-      [49.3550, 16.0120], // Velké Meziříčí
-      [49.4750, 15.8620], // Radostín nad Oslavou
-      [49.6070, 15.5800], // Havlíčkův Brod / Bartoušov
+      [49.3550, 16.0120],
+      [49.4750, 15.8620],
+      [49.6070, 15.5800],
       [49.7950, 15.4120],
-      [49.9480, 15.2680], // Kutná Hora / Čáslav
-      [50.0215, 15.2065], // Kolín
+      [49.9480, 15.2680],
+      [50.0215, 15.2065],
       [50.1280, 14.9520],
       [50.1920, 14.6610],
-      [50.2518, 14.3025], // Nelahozeves Central Tank Farm
+      [50.2518, 14.3025],
       [50.3580, 14.0950],
       [50.4750, 13.8450],
-      [50.5795, 13.6210], // Litvínov Chempark
+      [50.5795, 13.6210],
     ],
   },
   {
@@ -63,13 +66,14 @@ export const PIPELINE_CORRIDORS = [
     lineFamily: 'druzba',
     diameter: 'DN 350',
     product: 'Crude Oil Spur',
-    protectionRadiusMeters: 30,
+    protectionRadiusMeters: 300,
+    statutoryBasis: '§ 3 Act 189/1999 Sb. (Pre-2013: 300 m each side)',
     auditCadence: 'Weekly (Sentinel-2 Optical)',
-    color: '#D97706',
+    color: '#64748B', // Cool Slate Spur
     coordinates: [
-      [49.9480, 15.2680], // Čáslav / Kutná Hora junction
-      [50.0150, 15.5450], // Přelouč
-      [50.0310, 15.7490], // Pardubice Paramo
+      [49.9480, 15.2680],
+      [50.0150, 15.5450],
+      [50.0310, 15.7490],
     ],
   },
 ];
@@ -119,30 +123,54 @@ export const HOTSPOT_ZONES = [
   },
 ];
 
+// Compute exact [lat, lng] at fraction t along segment p1->p2, offset perpendicularly by offsetMeters
+function pointAtDistance(p1, p2, t, offsetMeters) {
+  const lat = p1[0] + (p2[0] - p1[0]) * t;
+  const lng = p1[1] + (p2[1] - p1[1]) * t;
+  const metersPerDegLat = 111320;
+  const metersPerDegLng = metersPerDegLat * Math.cos((lat * Math.PI) / 180);
+  const dx = (p2[1] - p1[1]) * metersPerDegLng;
+  const dy = (p2[0] - p1[0]) * metersPerDegLat;
+  const len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len;
+  const ny = dx / len;
+  return [
+    Number((lat + (ny * offsetMeters) / metersPerDegLat).toFixed(5)),
+    Number((lng + (nx * offsetMeters) / metersPerDegLng).toFixed(5)),
+  ];
+}
+
 export const INITIAL_OBSTRUCTIONS = [
   {
     id: 'OBS-CZ-014',
-    title: 'Unpermitted Foundation & Earthworks Cluster',
+    title: 'Localized Bare-Earth & Radar Disturbance',
+    locality: 'Nelahozeves, Central Bohemia',
+    signalHeadline: '~300 m² vegetation loss + SAR coherence drop',
     pipelineId: 'ikl-crude',
     pipelineName: 'IKL Crude — DN 700',
     operator: 'MERO ČR, a.s.',
     hotspotId: 'hs-kralupy',
     isHotspot: true,
     severity: 'critical',
-    category: 'Excavation / Earthworks',
+    category: 'Ground Disturbance',
     status: 'pending',
-    coordinates: [50.2395, 14.2742],
+    // IKL segment 6->7 ([50.1940,14.0850] -> [50.2518,14.3025]) at 6.4m offset
+    coordinates: pointAtDistance([50.1940, 14.0850], [50.2518, 14.3025], 0.82, -6.4),
     distanceFromPipeMeters: 6.4,
-    protectionLimitMeters: 30,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-27 09:42 UTC',
-    baselineDate: '2025-07 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-07 (ČÚZK 12.5 cm) + Oct 2026 S2 Baseline',
     currentDate: '2026-11-27',
     satelliteSource: 'Sentinel-2 L2A (10m) + Sentinel-1 SAR (5×20m)',
     confidence: 96,
     ndviDelta: '-0.41',
+    controlNdviDelta: '-0.04',
     bsiDelta: '+0.38',
+    ndbiDelta: '+0.12',
     sarCoherenceDrop: '-0.62',
+    sarBackscatterDelta: '+2.1 dB',
     pixelCluster: '3 × 10m cells (~300 m²)',
+    landUseClass: 'Arable Land (Orná půda · ČÚZK)',
     passHistory: [
       { date: '11-05', score: 0.08 },
       { date: '11-10', score: 0.11 },
@@ -151,44 +179,80 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-24', score: 0.84 },
       { date: '11-27', score: 0.96 },
     ],
+    passLog: [
+      { date: '2026-11-05', sensor: 'Sentinel-2 L2A', cloud: '8%', ndvi: '0.58', bsi: '-0.12', sar: '0.79', note: 'Matches baseline vegetation' },
+      { date: '2026-11-10', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.76', note: 'No surface geometry change' },
+      { date: '2026-11-15', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.41', note: 'Coherence drop begins (-0.35)' },
+      { date: '2026-11-20', sensor: 'Sentinel-2 L2A', cloud: '14%', ndvi: '0.24', bsi: '+0.19', sar: '—', note: 'Localized 10m bare-soil shift' },
+      { date: '2026-11-24', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.21', note: 'Persistent disturbance confirmed' },
+      { date: '2026-11-27', sensor: 'Sentinel-2 L2A', cloud: '5%', ndvi: '0.17', bsi: '+0.26', sar: '0.17', note: 'Alert triggered (3 × 10m cells)' },
+    ],
     gridCells: [
       [1, 1], [1, 2], [2, 1],
+    ],
+    knownFromSpace: [
+      'A ~300 m² cluster (3 Sentinel-2 10 m pixels) dropped -0.41 NDVI and gained +0.38 Bare Soil Index vs. October baseline.',
+      'Adjacent control cells outside the 300 m corridor stayed stable (-0.04 NDVI), ruling out normal seasonal crop harvest.',
+      'Sentinel-1 SAR coherence dropped -0.62 across 3 consecutive passes (Nov 15–27), confirming real physical ground change.',
+      'Zero building or excavation permits exist on parcel KU Nelahozeves 842/19 in RÚIAN (inside core ≤10 m work zone).',
+    ],
+    unknownLimits: [
+      '10 m optical pixels cannot resolve individual machinery, exact trench depth, or whether pipe casing is exposed.',
+      'Requires ground patrol or targeted high-res verification to identify the contractor and object.',
     ],
     cadastralParcel: 'KU Nelahozeves 842/19 (LV 412)',
     permitStatus: 'NO PERMIT FOUND',
     permitDetail: 'Cross-check with RÚIAN & Stavební úřad Kralupy returned 0 active excavation or building permits on parcel 842/19.',
     areaSqMeters: 300,
     summary:
-      'Persistent 300 m² vegetation loss and bare-soil + SAR coherence anomaly detected inside the 30 m IKL corridor.',
+      'Persistent 300 m² vegetation loss and SAR coherence drop just 6.4 m from IKL centerline inside the 300 m statutory protection zone.',
     recommendedAction:
-      'Dispatch field inspection patrol or task 30 cm verification pass; issue stop-work notice via Stavební úřad Kralupy.',
+      'Dispatch field inspection patrol to parcel 842/19 and notify Stavební úřad Kralupy.',
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-014-1',
+        timestamp: '2026-11-27 09:42 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Tier 1 anomaly flagged (3 × 10m cells, ΔNDVI -0.41, SAR Δγ -0.62)',
+        details: 'Cross-checked RÚIAN for KU Nelahozeves 842/19 — 0 active permits found.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-031',
-    title: 'Multi-Pass Soil Disturbance Near Družba Approach',
+    title: 'Cross-Border Buffer Radar & Soil Anomaly',
+    locality: 'Klobouky u Brna, South Moravia',
+    signalHeadline: '~200 m² SAR coherence loss + bare soil rise',
     pipelineId: 'druzba-main',
     pipelineName: 'Družba Crude — DN 500',
     operator: 'MERO ČR, a.s.',
     hotspotId: 'hs-klobouky',
     isHotspot: true,
     severity: 'critical',
-    category: 'Excavation / Earthworks',
+    category: 'Ground Disturbance',
     status: 'pending',
-    coordinates: [48.9610, 16.9340],
+    // Druzba segment 0->1 ([48.8750,17.1680] -> [48.9950,16.8580]) at 7.8m offset
+    coordinates: pointAtDistance([48.8750, 17.1680], [48.9950, 16.8580], 0.72, 7.8),
     distanceFromPipeMeters: 7.8,
-    protectionLimitMeters: 30,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-27 08:10 UTC',
-    baselineDate: '2025-06 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-06 (ČÚZK 12.5 cm) + Oct 2026 S1/S2',
     currentDate: '2026-11-27',
     satelliteSource: 'Sentinel-1 SAR Coherence + Sentinel-2 L2A',
     confidence: 94,
     ndviDelta: '-0.35',
+    controlNdviDelta: '-0.05',
     bsiDelta: '+0.42',
+    ndbiDelta: '+0.09',
     sarCoherenceDrop: '-0.59',
+    sarBackscatterDelta: '+1.6 dB',
     pixelCluster: '2 × 10m cells (~200 m²)',
+    landUseClass: 'Permanent Grassland / Buffer (ČÚZK)',
     passHistory: [
       { date: '11-05', score: 0.05 },
       { date: '11-10', score: 0.09 },
@@ -197,44 +261,78 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-24', score: 0.81 },
       { date: '11-27', score: 0.94 },
     ],
+    passLog: [
+      { date: '2026-11-05', sensor: 'Sentinel-2 L2A', cloud: '12%', ndvi: '0.52', bsi: '-0.18', sar: '0.81', note: 'Intact grass cover' },
+      { date: '2026-11-15', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.74', note: 'Stable radar coherence' },
+      { date: '2026-11-20', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.33', note: 'Sharp SAR coherence loss (-0.41)' },
+      { date: '2026-11-24', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.24', note: 'Anomaly remains localized' },
+      { date: '2026-11-27', sensor: 'Sentinel-2 L2A', cloud: '9%', ndvi: '0.17', bsi: '+0.24', sar: '0.22', note: 'Optical BSI rise confirms exposed soil' },
+    ],
     gridCells: [
       [1, 2], [2, 2],
+    ],
+    knownFromSpace: [
+      'Sentinel-1 SAR first flagged surface disruption on Nov 20 under overcast skies before cloud-free optical confirmation on Nov 27.',
+      '200 m² localized bare-soil spike (+0.42 BSI) inside a permanent grassland corridor where surrounding control cells only shifted -0.05 NDVI.',
+      'Located 7.8 m from Družba centerline in a flagged South Moravian risk belt with 0 RÚIAN permits.',
+    ],
+    unknownLimits: [
+      'Cannot distinguish from 10 m/20 m pixels whether disturbance is unauthorized agricultural grading, trenching, or vehicle tracks.',
+      'Requires ground patrol check alongside internal pipeline pressure/flow telemetry.',
     ],
     cadastralParcel: 'KU Klobouky u Brna 1218/4 (LV 618)',
     permitStatus: 'NO PERMIT FOUND',
     permitDetail: 'Unregistered bare-soil & radar coherence anomaly 7.8 m off Družba centerline south of Klobouky pumping station.',
     areaSqMeters: 200,
     summary:
-      'Sudden 200 m² radar phase-coherence drop in historical South Moravian risk corridor with no registered municipal permit.',
+      '200 m² radar coherence loss + bare-soil shift in historical South Moravian risk corridor with no municipal permit.',
     recommendedAction:
-      'Dispatch Hodonín / Klobouky patrol and cross-check against line pressure telemetry.',
+      'Dispatch Klobouky patrol and cross-check against line pressure telemetry.',
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-031-1',
+        timestamp: '2026-11-27 08:10 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Tier 1 anomaly flagged (SAR Δγ -0.59, BSI +0.42)',
+        details: 'Located 7.8 m from Družba centerline in Klobouky hotspot zone; 0 permits in RÚIAN.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-019',
-    title: 'New Metallic Backscatter & Built-Up Cluster',
+    title: 'Built-Up & High Radar Backscatter Shift',
+    locality: 'Kolín IV, Central Bohemia',
+    signalHeadline: '+6.4 dB SAR spike + NDBI built-up shift',
     pipelineId: 'druzba-main',
     pipelineName: 'Družba Crude — DN 500',
     operator: 'MERO ČR, a.s.',
     hotspotId: 'hs-kolin',
     isHotspot: true,
     severity: 'warning',
-    category: 'New Structure',
+    category: 'Built-Up / Structural Change',
     status: 'pending',
-    coordinates: [50.0342, 15.1745],
-    distanceFromPipeMeters: 11.2,
-    protectionLimitMeters: 30,
+    // Druzba segment 8->9 ([50.0215,15.2065] -> [50.1280,14.9520]) at 42.0m offset
+    coordinates: pointAtDistance([50.0215, 15.2065], [50.1280, 14.9520], 0.14, 42.0),
+    distanceFromPipeMeters: 42.0,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-26 11:15 UTC',
-    baselineDate: '2025-08 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-08 (ČÚZK 12.5 cm) + Oct 2026 S1/S2',
     currentDate: '2026-11-26',
     satelliteSource: 'Sentinel-1 SAR Backscatter (+6.4 dB) + Sentinel-2 NDBI',
     confidence: 92,
     ndviDelta: '-0.29',
+    controlNdviDelta: '-0.03',
     bsiDelta: '+0.19',
+    ndbiDelta: '+0.34',
     sarCoherenceDrop: '-0.71',
+    sarBackscatterDelta: '+6.4 dB',
     pixelCluster: '2 × 10m cells (~200 m²)',
+    landUseClass: 'Agricultural Buffer (ČÚZK)',
     passHistory: [
       { date: '11-04', score: 0.12 },
       { date: '11-09', score: 0.41 },
@@ -243,44 +341,77 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-23', score: 0.91 },
       { date: '11-26', score: 0.92 },
     ],
+    passLog: [
+      { date: '2026-11-04', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.78', note: 'Baseline backscatter (-11.2 dB)' },
+      { date: '2026-11-09', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.45', note: 'Backscatter jump (+4.1 dB)' },
+      { date: '2026-11-14', sensor: 'Sentinel-2 L2A', cloud: '18%', ndvi: '0.26', bsi: '+0.11', sar: '—', note: 'NDBI built-up index rises (+0.29)' },
+      { date: '2026-11-19', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.19', note: 'Sustained +6.4 dB corner reflection' },
+      { date: '2026-11-26', sensor: 'Sentinel-2 L2A', cloud: '6%', ndvi: '0.21', bsi: '+0.08', sar: '0.17', note: 'High-confidence structural anomaly' },
+    ],
     gridCells: [
       [1, 1], [1, 2],
     ],
+    knownFromSpace: [
+      'A +6.4 dB Sentinel-1 radar backscatter jump paired with +0.34 Sentinel-2 NDBI (Built-Up Index) indicates a rigid, high-reflectance surface (likely metal roof, shipping container, or concrete pad).',
+      'ČÚZK 2025 orthophoto baseline shows empty agricultural land on parcel 1904/7; RÚIAN shows 0 building permits.',
+    ],
+    unknownLimits: [
+      '20 m SWIR / 10 m RGB bands cannot tell whether the object is a temporary container, parked trailer, or permanent shed.',
+      'Exact height and anchoring require on-site visual inspection.',
+    ],
     cadastralParcel: 'KU Kolín IV 1904/7 (LV 1185)',
     permitStatus: 'NO PERMIT FOUND',
-    permitDetail: 'Strong double-bounce radar reflection & NDBI built-up spike over agricultural buffer; 0 permits in RÚIAN.',
+    permitDetail: 'Strong double-bounce radar reflection & NDBI built-up spike 42 m from pipe (inside 100 m no-building zone); 0 permits in RÚIAN.',
     areaSqMeters: 200,
     summary:
-      'Persistent built-up / metallic roof signature detected 11.2 m from Družba trunkline inside statutory 30 m zone.',
+      'Persistent +6.4 dB radar corner-reflection and NDBI spike detected 42.0 m from Družba centerline inside the 300 m protection zone.',
     recommendedAction:
-      'Notify MERO Safety & Dispatch Desk and request cadastral owner inspection via Kolín Building Authority.',
+      'Notify MERO Safety Desk and check parcel 1904/7 with Kolín Building Authority.',
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-019-1',
+        timestamp: '2026-11-26 11:15 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Tier 2 structural anomaly (+6.4 dB SAR, +0.34 NDBI)',
+        details: 'RÚIAN lookup on KU Kolín IV 1904/7 returned no building permit.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-021',
-    title: 'Aggregate Compaction & Yard Expansion',
+    title: 'Surface Albedo & Gravel Compaction Shift',
+    locality: 'Ejpovice / Plzeň, West Bohemia',
+    signalHeadline: '~400 m² bright surface albedo shift across parcel line',
     pipelineId: 'ikl-crude',
     pipelineName: 'IKL Crude — DN 700',
     operator: 'MERO ČR, a.s.',
     hotspotId: 'hs-plzen',
     isHotspot: true,
     severity: 'warning',
-    category: 'Heavy Staging / Pad',
+    category: 'Surface Compaction / Staging',
     status: 'reviewing',
-    coordinates: [49.7662, 13.4420],
-    distanceFromPipeMeters: 14.5,
-    protectionLimitMeters: 30,
+    // IKL segment 2->3 ([49.7420,13.1415] -> [49.7845,13.4280]) at 85.0m offset
+    coordinates: pointAtDistance([49.7420, 13.1415], [49.7845, 13.4280], 0.92, -85.0),
+    distanceFromPipeMeters: 85.0,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-25 14:08 UTC',
-    baselineDate: '2025-05 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-05 (ČÚZK 12.5 cm) + Oct 2026 S2',
     currentDate: '2026-11-25',
     satelliteSource: 'Sentinel-2 Albedo Shift + Sentinel-1 SAR',
     confidence: 89,
     ndviDelta: '-0.33',
+    controlNdviDelta: '-0.06',
     bsiDelta: '+0.45',
+    ndbiDelta: '+0.21',
     sarCoherenceDrop: '-0.48',
+    sarBackscatterDelta: '+3.2 dB',
     pixelCluster: '4 × 10m cells (~400 m²)',
+    landUseClass: 'Other Area / Industrial Fringe (ČÚZK)',
     passHistory: [
       { date: '11-02', score: 0.18 },
       { date: '11-07', score: 0.31 },
@@ -289,44 +420,83 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-21', score: 0.85 },
       { date: '11-25', score: 0.89 },
     ],
+    passLog: [
+      { date: '2026-11-02', sensor: 'Sentinel-2 L2A', cloud: '10%', ndvi: '0.47', bsi: '-0.08', sar: '0.71', note: 'Activity confined to parcel 312/3' },
+      { date: '2026-11-12', sensor: 'Sentinel-2 L2A', cloud: '7%', ndvi: '0.25', bsi: '+0.22', sar: '0.45', note: 'Bright mineral surface crosses into 312/4' },
+      { date: '2026-11-17', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.29', note: 'Coherence drop inside 300m IKL zone' },
+      { date: '2026-11-25', sensor: 'Sentinel-2 L2A', cloud: '4%', ndvi: '0.14', bsi: '+0.37', sar: '0.23', note: '4 × 10m cells exceed permit boundary' },
+    ],
     gridCells: [
       [0, 1], [0, 2], [1, 1], [1, 2],
+    ],
+    knownFromSpace: [
+      'A 400 m² bright mineral/bare-earth reflectance expansion crossed from permitted parcel 312/3 onto protected corridor parcel 312/4 (85 m from centerline).',
+      'Permit #SÚ-PJ-2026/089 in RÚIAN explicitly excludes parcel 312/4.',
+    ],
+    unknownLimits: [
+      'Satellite bands cannot measure axle loads or verify whether heavy vehicles are actively driving over the pipe.',
     ],
     cadastralParcel: 'KU Ejpovice 312/4 (LV 209)',
     permitStatus: 'PERMIT BOUNDARY MISMATCH',
     permitDetail: 'Permit #SÚ-PJ-2026/089 covers adjacent parcel 312/3 only; albedo & soil index shift spills onto corridor parcel 312/4.',
     areaSqMeters: 400,
     summary:
-      '400 m² surface-albedo shift indicating compacted gravel staging spilling over from permitted adjacent construction site.',
+      '400 m² surface-albedo shift spilling over from adjacent permitted construction site into the 300 m IKL statutory zone.',
     recommendedAction:
-      'Send formal boundary-encroachment warning to adjacent contractor.',
+      'Send formal boundary-encroachment notice to adjacent contractor.',
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-021-1',
+        timestamp: '2026-11-25 14:08 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Permit boundary mismatch flagged (4 × 10m cells)',
+        details: 'Activity spilled from permitted parcel 312/3 onto corridor parcel 312/4.',
+      },
+      {
+        id: 'CL-021-2',
+        timestamp: '2026-11-25 16:40 UTC',
+        author: 'Ing. Marek Horák (MERO Audit)',
+        kind: 'field_update',
+        summary: 'Reviewed parcel map; preparing contractor boundary notice',
+        details: 'Confirmed #SÚ-PJ-2026/089 does not authorize heavy vehicle staging on 312/4.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-028',
-    title: 'Spoil Heap & Access Track Obstruction Near Přelouč',
+    title: 'Bare-Soil Cluster Along Spur Access Track',
+    locality: 'Přelouč, Pardubice Region',
+    signalHeadline: '~200 m² bare-earth shift on service track',
     pipelineId: 'druzba-paramo',
     pipelineName: 'Družba Spur — DN 350',
     operator: 'MERO ČR, a.s.',
     hotspotId: null,
     isHotspot: false,
     severity: 'review',
-    category: 'Soil Dumping / Obstruction',
+    category: 'Soil Disturbance',
     status: 'pending',
-    coordinates: [50.0205, 15.5880],
-    distanceFromPipeMeters: 16.5,
-    protectionLimitMeters: 30,
+    // Druzba Spur segment 1->2 ([50.0150,15.5450] -> [50.0310,15.7490]) at 118.0m offset
+    coordinates: pointAtDistance([50.0150, 15.5450], [50.0310, 15.7490], 0.35, -118.0),
+    distanceFromPipeMeters: 118.0,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-24 10:30 UTC',
-    baselineDate: '2025-07 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-07 (ČÚZK 12.5 cm) + Oct 2026 S2',
     currentDate: '2026-11-24',
     satelliteSource: 'Sentinel-2 Multi-spectral Change',
     confidence: 85,
     ndviDelta: '-0.27',
+    controlNdviDelta: '-0.05',
     bsiDelta: '+0.33',
+    ndbiDelta: '+0.06',
     sarCoherenceDrop: '-0.39',
+    sarBackscatterDelta: '+1.2 dB',
     pixelCluster: '2 × 10m cells (~200 m²)',
+    landUseClass: 'Permanent Grassland / Track (ČÚZK)',
     passHistory: [
       { date: '11-01', score: 0.10 },
       { date: '11-06', score: 0.22 },
@@ -335,8 +505,20 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-20', score: 0.79 },
       { date: '11-24', score: 0.85 },
     ],
+    passLog: [
+      { date: '2026-11-01', sensor: 'Sentinel-2 L2A', cloud: '9%', ndvi: '0.49', bsi: '-0.11', sar: '0.75', note: 'Baseline grassy verge' },
+      { date: '2026-11-11', sensor: 'Sentinel-2 L2A', cloud: '15%', ndvi: '0.32', bsi: '+0.14', sar: '0.52', note: 'Soil exposure emerging' },
+      { date: '2026-11-24', sensor: 'Sentinel-2 L2A', cloud: '6%', ndvi: '0.22', bsi: '+0.22', sar: '0.36', note: '2 × 10m bare-soil cells confirmed' },
+    ],
     gridCells: [
       [1, 2], [2, 2],
+    ],
+    knownFromSpace: [
+      '200 m² localized bare-soil anomaly along the Družba–Paramo spur access strip.',
+      'No earth-moving permit registered on parcel 614/5 in RÚIAN.',
+    ],
+    unknownLimits: [
+      'Optical 10 m data cannot confirm mound height or distinguish dumped spoil from surface scraping.',
     ],
     cadastralParcel: 'KU Přelouč 614/5 (LV 192)',
     permitStatus: 'NO PERMIT FOUND',
@@ -345,34 +527,52 @@ export const INITIAL_OBSTRUCTIONS = [
     summary:
       '200 m² bare-soil anomaly along crude spur corridor approaching Pardubice Paramo.',
     recommendedAction:
-      'Alert MERO Pardubice Corridor Supervisor to verify emergency vehicle access.',
+      'Notify MERO Pardubice supervisor during next routine route check.',
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-028-1',
+        timestamp: '2026-11-24 10:30 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Tier 2 bare-soil shift flagged (BSI +0.33)',
+        details: 'No active permit on KU Přelouč 614/5; queued for routine check.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-026',
-    title: 'Corridor Crossing Without Operator Sign-Off',
+    title: 'Unapproved Utility Corridor Crossing',
+    locality: 'Záluží u Litvínova, Ústí Region',
+    signalHeadline: '~200 m² linear disturbance · missing MERO sign-off',
     pipelineId: 'ikl-crude',
     pipelineName: 'IKL Crude — DN 700',
     operator: 'MERO ČR, a.s.',
     hotspotId: null,
     isHotspot: false,
     severity: 'review',
-    category: 'Utility Trenching',
+    category: 'Utility Corridor Crossing',
     status: 'dispatched',
-    coordinates: [50.5310, 13.7180],
-    distanceFromPipeMeters: 19.8,
-    protectionLimitMeters: 30,
+    // IKL segment 11->12 ([50.4580,13.8620] -> [50.5795,13.6210]) at 195.0m offset
+    coordinates: pointAtDistance([50.4580, 13.8620], [50.5795, 13.6210], 0.60, 195.0),
+    distanceFromPipeMeters: 195.0,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-22 08:50 UTC',
-    baselineDate: '2025-08 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-08 (ČÚZK 12.5 cm) + Oct 2026 S2',
     currentDate: '2026-11-22',
     satelliteSource: 'Sentinel-2 L2A (10m) + SAR',
     confidence: 91,
     ndviDelta: '-0.30',
+    controlNdviDelta: '-0.04',
     bsiDelta: '+0.31',
+    ndbiDelta: '+0.08',
     sarCoherenceDrop: '-0.47',
+    sarBackscatterDelta: '+1.8 dB',
     pixelCluster: '2 × 10m cells (~200 m²)',
+    landUseClass: 'Suburban Utility Verge (ČÚZK)',
     passHistory: [
       { date: '10-29', score: 0.15 },
       { date: '11-03', score: 0.38 },
@@ -381,8 +581,20 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-18', score: 0.88 },
       { date: '11-22', score: 0.91 },
     ],
+    passLog: [
+      { date: '2026-10-29', sensor: 'Sentinel-2 L2A', cloud: '11%', ndvi: '0.51', bsi: '-0.09', sar: '0.73', note: 'Baseline verge intact' },
+      { date: '2026-11-08', sensor: 'Sentinel-1 SAR', cloud: 'All-weather', ndvi: '—', bsi: '—', sar: '0.41', note: 'Coherence drop detected' },
+      { date: '2026-11-22', sensor: 'Sentinel-2 L2A', cloud: '7%', ndvi: '0.21', bsi: '+0.22', sar: '0.26', note: 'Dispatched to Litvínov patrol' },
+    ],
     gridCells: [
       [1, 1], [1, 2],
+    ],
+    knownFromSpace: [
+      '200 m² disturbance cluster at 195 m inside the outer 300 m IKL statutory protection zone.',
+      'Municipal permit #MO-2026/514 exists in registry, but lacks mandatory MERO crossing consent.',
+    ],
+    unknownLimits: [
+      '10 m imagery cannot verify trench depth or hand-digging vs. mechanical excavation compliance.',
     ],
     cadastralParcel: 'KU Záluží u Litvínova 118/3',
     permitStatus: 'NO OPERATOR SIGN-OFF',
@@ -395,10 +607,39 @@ export const INITIAL_OBSTRUCTIONS = [
     dispatchedTo: ['MERO ČR — Corridor Safety & Dispatch Desk'],
     dispatchedAt: '2026-11-22 10:12 UTC',
     urgency: 'Priority Patrol Dispatch',
+    caseLog: [
+      {
+        id: 'CL-026-1',
+        timestamp: '2026-11-22 08:50 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: 'Utility crossing flagged without MERO sign-off',
+        details: 'Municipal permit #MO-2026/514 present, missing MERO corridor consent.',
+      },
+      {
+        id: 'CL-026-2',
+        timestamp: '2026-11-22 10:12 UTC',
+        author: 'Ing. Marek Horák (MERO Audit)',
+        kind: 'dispatch',
+        summary: 'Dispatched alert to MERO Corridor Safety & Litvínov Patrol',
+        details: 'Requested verification of hand-digging compliance at 19.8 m buffer edge.',
+      },
+      {
+        id: 'CL-026-3',
+        timestamp: '2026-11-22 14:25 UTC',
+        author: 'Patrol Unit North — K. Dvořák',
+        kind: 'field_update',
+        summary: 'Site contacted; awaiting contractor crossing protocol signature',
+        details: 'Fiber crew paused trenching 20 m from centerline; MERO safety supervisor scheduled sign-off.',
+      },
+    ],
+    closure: null,
   },
   {
     id: 'OBS-CZ-011',
-    title: 'Authorized Agricultural Drainage Maintenance',
+    title: 'Verified Agricultural Drainage Maintenance',
+    locality: 'Sadská, Central Bohemia',
+    signalHeadline: 'Permitted soil work matched to #SÚ-NB-2026/302',
     pipelineId: 'druzba-main',
     pipelineName: 'Družba Crude — DN 500',
     operator: 'MERO ČR, a.s.',
@@ -407,18 +648,23 @@ export const INITIAL_OBSTRUCTIONS = [
     severity: 'verified',
     category: 'Verified Permitted Work',
     status: 'cleared',
-    coordinates: [50.1415, 14.9120],
-    distanceFromPipeMeters: 24.1,
-    protectionLimitMeters: 30,
+    // Druzba segment 9->10 ([50.1280,14.9520] -> [50.1920,14.6610]) at 240.0m offset
+    coordinates: pointAtDistance([50.1280, 14.9520], [50.1920, 14.6610], 0.25, -240.0),
+    distanceFromPipeMeters: 240.0,
+    protectionLimitMeters: 300,
     detectedAt: '2026-11-19 10:15 UTC',
-    baselineDate: '2025-07 (ČÚZK 12.5 cm)',
+    baselineDate: '2025-07 (ČÚZK 12.5 cm) + Oct 2026 S2',
     currentDate: '2026-11-19',
     satelliteSource: 'Sentinel-2 L2A Soil Moisture & Disturbance Index',
     confidence: 88,
     ndviDelta: '-0.18',
+    controlNdviDelta: '-0.04',
     bsiDelta: '+0.21',
+    ndbiDelta: '+0.02',
     sarCoherenceDrop: '-0.29',
+    sarBackscatterDelta: '+0.4 dB',
     pixelCluster: '2 × 10m cells (~200 m²)',
+    landUseClass: 'Arable Land (Orná půda · ČÚZK)',
     passHistory: [
       { date: '10-26', score: 0.12 },
       { date: '10-31', score: 0.44 },
@@ -427,8 +673,19 @@ export const INITIAL_OBSTRUCTIONS = [
       { date: '11-15', score: 0.88 },
       { date: '11-19', score: 0.88 },
     ],
+    passLog: [
+      { date: '2026-10-26', sensor: 'Sentinel-2 L2A', cloud: '6%', ndvi: '0.54', bsi: '-0.10', sar: '0.79', note: 'Pre-work baseline' },
+      { date: '2026-11-05', sensor: 'Sentinel-2 L2A', cloud: '10%', ndvi: '0.36', bsi: '+0.11', sar: '0.50', note: 'Auto-matched to permit #SÚ-NB-2026/302' },
+      { date: '2026-11-19', sensor: 'Sentinel-2 L2A', cloud: '8%', ndvi: '0.36', bsi: '+0.11', sar: '0.50', note: 'Cleared without field dispatch' },
+    ],
     gridCells: [
       [1, 2], [2, 2],
+    ],
+    knownFromSpace: [
+      '10 m Sentinel disturbance matched automatically to approved drainage repair permit #SÚ-NB-2026/302 on parcel 671/11.',
+    ],
+    unknownLimits: [
+      'No patrol needed; archived for quarterly regulatory audit.',
     ],
     cadastralParcel: 'KU Sadská 671/11 (LV 334)',
     permitStatus: 'PERMIT VERIFIED (#SÚ-NB-2026/302)',
@@ -440,6 +697,22 @@ export const INITIAL_OBSTRUCTIONS = [
     dispatchedTo: [],
     dispatchedAt: null,
     urgency: null,
+    caseLog: [
+      {
+        id: 'CL-011-1',
+        timestamp: '2026-11-19 10:15 UTC',
+        author: 'Pipeline Overwatch Engine',
+        kind: 'detection',
+        summary: '10m soil disturbance matched automatically to #SÚ-NB-2026/302',
+        details: 'Verified valid Nymburk drainage permit with MERO written consent on file.',
+      },
+    ],
+    closure: {
+      outcome: 'Permitted Work Verified (Permit Attached)',
+      summary: 'Automated cross-check matched KU Sadská 671/11 disturbance to approved drainage repair #SÚ-NB-2026/302; closed with zero field cost.',
+      closedBy: 'Automated RÚIAN Audit',
+      closedAt: '2026-11-19 10:20 UTC',
+    },
   },
 ];
 
@@ -499,8 +772,8 @@ export const SAMPLE_IMPORT_GEOJSON = {
         operator: 'MERO ČR, a.s.',
         lineFamily: 'druzba',
         diameter: 'DN 500',
-        product: 'Crude Oil Interconnector',
-        protectionRadiusMeters: 30,
+        product: 'Crude Oil Interconnector (Post-2013)',
+        protectionRadiusMeters: 150,
       },
       geometry: {
         type: 'LineString',

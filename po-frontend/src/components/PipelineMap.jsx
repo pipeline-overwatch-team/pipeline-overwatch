@@ -5,55 +5,108 @@ const BASEMAPS = {
   cartographic: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    maxNativeZoom: 15,
     labelsUrl:
       'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
   },
   orthophoto: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics',
+    maxNativeZoom: 17,
     labelsUrl:
       'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
   },
   topo: {
     url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
+    maxNativeZoom: 19,
   },
 };
 
+function hasActionTaken(obs) {
+  if (
+    obs.status === 'dispatched' ||
+    obs.status === 'patrol' ||
+    obs.status === 'escalated'
+  ) {
+    return true;
+  }
+  return (obs.caseLog || []).some((entry) => entry.kind !== 'detection');
+}
+
 function getMarkerTheme(obs) {
-  if (obs.status === 'cleared') {
+  if (obs.status === 'cleared' || obs.closure) {
     return {
-      core: '#15803D',
-      ring: 'rgba(21, 128, 61, 0.28)',
+      core: '#FFFFFF',
+      ring: 'rgba(21, 128, 61, 0.2)',
       pulse: false,
+      closed: true,
+      actionTaken: false,
     };
   }
-  if (obs.status === 'dispatched' || obs.status === 'patrol') {
+
+  const actionTaken = hasActionTaken(obs);
+
+  if (
+    obs.severity === 'critical' ||
+    obs.status === 'escalated' ||
+    obs.distanceFromPipeMeters <= 30
+  ) {
     return {
-      core: '#1D4ED8',
-      ring: 'rgba(29, 78, 216, 0.3)',
-      pulse: false,
+      core: '#DC2626', // Tier 1 Red
+      ring: 'rgba(220, 38, 38, 0.42)',
+      pulse: !actionTaken,
+      closed: false,
+      actionTaken,
     };
   }
-  if (obs.severity === 'critical' || obs.status === 'escalated') {
+  if (obs.severity === 'warning' || obs.distanceFromPipeMeters <= 150) {
     return {
-      core: '#DC2626',
-      ring: 'rgba(220, 38, 38, 0.45)',
-      pulse: true,
-    };
-  }
-  if (obs.severity === 'warning') {
-    return {
-      core: '#B45309',
-      ring: 'rgba(180, 83, 9, 0.35)',
-      pulse: true,
+      core: '#EA580C', // Tier 2 Orange
+      ring: 'rgba(234, 88, 12, 0.35)',
+      pulse: !actionTaken,
+      closed: false,
+      actionTaken,
     };
   }
   return {
-    core: '#D97706',
-    ring: 'rgba(217, 119, 6, 0.28)',
+    core: '#EAB308', // Tier 3 Yellow
+    ring: 'rgba(234, 179, 8, 0.28)',
     pulse: false,
+    closed: false,
+    actionTaken,
   };
+}
+
+// Compute a true-meter bilateral corridor polygon around a polyline (e.g. 300 m each side = 600 m wide)
+function buildCorridorBufferPolygon(coords, radiusMeters) {
+  if (!coords || coords.length < 2 || !radiusMeters) return null;
+  const leftSide = [];
+  const rightSide = [];
+  const metersPerDegLat = 111320;
+
+  for (let i = 0; i < coords.length; i++) {
+    const [lat, lng] = coords[i];
+    const cosLat = Math.cos((lat * Math.PI) / 180);
+    const metersPerDegLng = metersPerDegLat * Math.max(0.2, cosLat);
+
+    const prev = coords[Math.max(0, i - 1)];
+    const next = coords[Math.min(coords.length - 1, i + 1)];
+    const dx = (next[1] - prev[1]) * metersPerDegLng;
+    const dy = (next[0] - prev[0]) * metersPerDegLat;
+    const len = Math.hypot(dx, dy) || 1;
+
+    const nx = -dy / len;
+    const ny = dx / len;
+
+    const dLat = (ny * radiusMeters) / metersPerDegLat;
+    const dLng = (nx * radiusMeters) / metersPerDegLng;
+
+    leftSide.push([lat + dLat, lng + dLng]);
+    rightSide.push([lat - dLat, lng - dLng]);
+  }
+
+  return [...leftSide, ...rightSide.reverse()];
 }
 
 export default function PipelineMap({
@@ -118,13 +171,15 @@ export default function PipelineMap({
     const cfg = BASEMAPS[basemap] || BASEMAPS.cartographic;
     baseLayerRef.current = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
-      maxZoom: 19,
+      maxNativeZoom: cfg.maxNativeZoom || 18,
+      maxZoom: 18,
     }).addTo(map);
     baseLayerRef.current.bringToBack();
 
     if (cfg.labelsUrl) {
       labelsLayerRef.current = L.tileLayer(cfg.labelsUrl, {
-        maxZoom: 19,
+        maxNativeZoom: cfg.maxNativeZoom || 18,
+        maxZoom: 18,
         opacity: 0.85,
       }).addTo(map);
     }
@@ -139,10 +194,28 @@ export default function PipelineMap({
       if (!pipe.coordinates || pipe.coordinates.length < 2) return;
 
       if (showCorridorBuffer) {
+        // Real-meter statutory protection zone polygon (300m pre-2013 / 150m post-2013 each side)
+        const bufferPoly = buildCorridorBufferPolygon(
+          pipe.coordinates,
+          pipe.protectionRadiusMeters || 300
+        );
+        if (bufferPoly) {
+          L.polygon(bufferPoly, {
+            color: pipe.color || '#1D4ED8',
+            weight: 1,
+            opacity: 0.45,
+            dashArray: '4 3',
+            fillColor: pipe.color || '#1D4ED8',
+            fillOpacity: 0.13,
+            interactive: false,
+          }).addTo(group);
+        }
+
+        // Subtle screen-space corridor halo so the zone remains legible at national zoom
         L.polyline(pipe.coordinates, {
           color: pipe.color || '#1D4ED8',
-          weight: 16,
-          opacity: 0.14,
+          weight: 12,
+          opacity: 0.1,
           lineCap: 'round',
           lineJoin: 'round',
           interactive: false,
@@ -239,10 +312,10 @@ export default function PipelineMap({
     obstructions.forEach((obs) => {
       const isSelected = obs.id === selectedObstructionId;
       const theme = getMarkerTheme(obs);
-      const size = isSelected ? 18 : 13;
+      const size = isSelected ? 18 : theme.closed ? 10 : 14;
 
       const html = `
-        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;">
+        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;opacity:${theme.closed && !isSelected ? 0.72 : 1};">
           ${
             theme.pulse || isSelected
               ? `<span class="obstruction-ring" style="background:${theme.ring};"></span>`
@@ -253,8 +326,14 @@ export default function PipelineMap({
             height:${size}px;
             border-radius:9999px;
             background:${theme.core};
-            border:2.5px solid #ffffff;
-            box-shadow:0 2px 6px rgba(20,24,31,0.35);
+            border:${theme.closed ? '2.5px solid #15803D' : '2.5px solid #ffffff'};
+            box-shadow:${
+              theme.closed
+                ? '0 1px 3px rgba(20,24,31,0.22)'
+                : theme.actionTaken
+                ? '0 0 0 2.5px #1D4ED8, 0 2px 8px rgba(29,78,216,0.4)'
+                : '0 2px 6px rgba(20,24,31,0.35)'
+            };
             display:block;
           "></span>
         </div>
@@ -269,7 +348,7 @@ export default function PipelineMap({
 
       const marker = L.marker(obs.coordinates, {
         icon,
-        zIndexOffset: isSelected ? 1000 : 100,
+        zIndexOffset: isSelected ? 1000 : theme.closed ? 20 : 200,
       }).addTo(group);
 
       marker.bindTooltip(
@@ -277,7 +356,19 @@ export default function PipelineMap({
           <div class="flex items-center gap-1.5 font-semibold text-white">
             <span>${obs.id}</span>
             <span class="text-slate-400">·</span>
-            <span class="uppercase text-[10px] tracking-wider text-amber-300">${obs.severity}</span>
+            <span class="uppercase text-[10px] tracking-wider ${
+              theme.closed
+                ? 'text-emerald-300'
+                : theme.actionTaken
+                ? 'text-sky-300'
+                : 'text-amber-300'
+            }">${
+          theme.closed
+            ? 'CLOSED'
+            : theme.actionTaken
+            ? `${obs.severity} · ACTION TAKEN`
+            : obs.severity
+        }</span>
           </div>
           <div class="text-slate-200 mt-0.5">${obs.title}</div>
           <div class="text-slate-400 text-[11px] mt-0.5">${obs.distanceFromPipeMeters}m from centerline</div>
