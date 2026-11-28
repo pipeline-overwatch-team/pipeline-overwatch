@@ -1,0 +1,8 @@
+[project]
+name = "gis-ingestion-worker"
+version = "0.1.0"
+description = "Pipeline Overwatch GIS ingestion worker: validates and parses GIS pipeline data"
+requires-python = ">=3.12"
+dependencies = [
+    "celery[redis]>=5.7.0",
+]
