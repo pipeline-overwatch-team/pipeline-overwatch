@@ -1,0 +1,23 @@
+@startuml architecture
+title Pipeline Overwatch — System Architecture
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #555555
+
+actor "Operator" as operator
+component "po-frontend" as frontend
+component "po-api" as api
+component "calculation-worker" as calc
+component "gis-ingestion-worker" as gis
+database "SQLite" as db
+
+operator --> frontend
+frontend <--> api
+api --> calc
+api --> gis
+calc --> db
+gis --> db
+api --> db
+
+@enduml
