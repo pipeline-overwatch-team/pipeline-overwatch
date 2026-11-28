@@ -77,7 +77,7 @@ export default function App() {
   const [deepDiveState, setDeepDiveState] = useState({ id: null, tab: 'evidence' });
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [toast, setToast] = useState(null);
-  const { pins, savePin, removePin } = useSavedPins();
+  const { pins, loading: pinsLoading, loadError: pinsLoadError, refresh: refreshPins, savePin, removePin, browserPins, shareBrowserPins } = useSavedPins();
   const [placeView, setPlaceView] = useState({ kind: 'closed' });
   const placesButton = useRef(null);
   const dropPinButton = useRef(null);
@@ -131,7 +131,10 @@ export default function App() {
   }, [activeView, placesOpen, droppingPin, importOpen, auditOpen, deepDiveState.id, closePlaces]);
 
   const handlePlaceSelect = useCallback((kind, id) => setPlaceView({ kind, id }), []);
-  const handlePinDrop = useCallback((coordinates) => setPlaceView({ kind: 'draft', coordinates }), []);
+  const handlePinDrop = useCallback((coordinates) => {
+    const id = globalThis.crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) => value.toString(16).padStart(8, '0')).join('');
+    setPlaceView({ kind: 'draft', id, coordinates });
+  }, []);
 
   function handleFocusPlace(place, kind) {
     handlePlaceSelect(kind, place.id);
@@ -147,17 +150,16 @@ export default function App() {
     setChangeMode('radar');
   }
 
-  function handlePinSave(pin) {
-    const id = pin.id ?? (globalThis.crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
-    const saved = savePin({ ...pin, id });
-    setPlaceView({ kind: 'list' });
-    return saved ? 'Pin saved in this browser.' : 'Browser storage is unavailable. This pin is saved for this session only.';
+  async function handlePinSave(pin) {
+    await savePin({ ...pin, id: pin.id ?? placeView.id }, !pin.id);
+    setPlaceView((current) => current === placeView ? { kind: 'list' } : current);
+    return 'Pin saved to the shared map.';
   }
 
-  function handlePinDelete(id) {
-    const removed = removePin(id);
-    setPlaceView({ kind: 'list' });
-    return removed ? 'Pin deleted.' : 'Pin removed for this session. Browser storage could not be updated.';
+  async function handlePinDelete(id) {
+    await removePin(id);
+    setPlaceView((current) => current === placeView ? { kind: 'list' } : current);
+    return 'Pin deleted from the shared map.';
   }
 
   useEffect(() => {
@@ -1258,6 +1260,11 @@ export default function App() {
                   <MapPlacesPanel
                     view={placeView}
                     pins={pins}
+                    loading={pinsLoading}
+                    loadError={pinsLoadError}
+                    onRefreshPins={refreshPins}
+                    browserPinCount={browserPins.length}
+                    onShareBrowserPins={shareBrowserPins}
                     onClose={closePlaces}
                     onBack={() => setPlaceView({ kind: 'list' })}
                     onFocusPlace={handleFocusPlace}

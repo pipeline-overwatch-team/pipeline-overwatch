@@ -12,7 +12,7 @@ Monitors statutory pipeline protection corridors (**300 m** each side for pre-20
 - **Alerts & Tiers Dashboard:** Zone-aligned notification routing (**Tier 1 Critical `≤ 30 m`**, **Tier 2 Elevated `30–150 m`**, **Tier 3 Outer `150–300 m` / Permitted**) with quick dispatch, patrol/Policie ČR escalation, and live audit trail.
 - **Corridor Onboarding & Audit Export:** GeoJSON corridor onboarding with `150 m / 300 m` statutory zone presets and documented violation dossier export (`Print / PDF`, `CSV`, `JSON`).
 
-> The frontend prototype bundles the public route overlays and uses sample alerts and workflow data from `po-frontend/src/data/czechPipelines.js`. The backend services below run independently as stubs.
+> The frontend prototype bundles the public route overlays and uses sample alerts and workflow data from `po-frontend/src/data/czechPipelines.js`. The API persists shared pins and the analysis workers run as stubs.
 
 ### Map data
 
@@ -32,9 +32,9 @@ Under **Compare years**, choose **Change detection** and zoom in with **Corridor
 
 ### Areas of interest and pins
 
-Teal markers show the five study sites. Open **Areas & pins** to jump to one and read its benchmark notes. Církvice, Krupá, and Kobylí potok link directly to the matching radar replay.
+Teal markers show the Církvice and Krupá bypass sites inside the mapped 300 m pipeline buffers. Open **Areas & pins** to jump to either site and open the matching radar replay.
 
-Select **Drop pin**, choose a spot on the map, and give it a name. Saved pins appear as purple map markers. Open a pin from the map or the list to rename or delete it. Pins are stored locally in the current browser profile for this site.
+Select **Drop pin**, choose a spot, and name it. The API stores shared pins in SQLite, and everyone using the same Pipeline Overwatch instance can view, rename, and delete them. The map refreshes pins automatically. To move pins saved in an earlier version, open **Areas & pins** in the same browser and select **Share browser pins**.
 
 ## Architecture
 
@@ -44,17 +44,17 @@ Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Regenerate t
 
 | Component | Directory | Status | Responsibility |
 | --- | --- | --- | --- |
-| `po-frontend` | `po-frontend/` | Prototype (sample data) | Web UI for the operator (the oil company client). nginx serves the app and forwards `/api/*` to `po-api`, though the app doesn't call it yet. |
-| `po-api` | `po-api/` | Stub | FastAPI service. Receives requests from the frontend, publishes tasks to RabbitMQ and reports their status from Redis. Creates the SQLite tables on startup. |
+| `po-frontend` | `po-frontend/` | Prototype (sample data) | Web UI for the operator (the oil company client). nginx serves the app and forwards `/api/*` to `po-api` for shared map pins. |
+| `po-api` | `po-api/` | Map pins and task dispatch | FastAPI service. Stores shared pins, publishes tasks to RabbitMQ, and reports task status from Redis. Creates the SQLite tables on startup. |
 | `calculation-worker` | `calculation-worker/` | Stub | Celery worker on the `calculation` queue: satellite acquisition, detection, geospatial comparison and post-processing. |
 | `gis-ingestion-worker` | `gis-ingestion-worker/` | Stub | Celery worker on the `gis_ingestion` queue: validates and parses GIS pipeline data. |
 | RabbitMQ | — | Configured | Task queue between `po-api` and the workers. Tasks wait here until a worker is free, and survive both worker and RabbitMQ restarts. |
 | Redis | — | Configured | Task status and results only (expire after 24 h). |
-| SQLite | — | Placeholder tables | Pipeline positional data, obstruction data and obstruction issue data. Shared by `po-api` and both workers through a Docker volume. |
+| SQLite | — | Configured | Stores shared pins and contains placeholder tables for pipelines and obstructions. Shared by `po-api` and both workers through a Docker volume. |
 
 ### Task flow
 
-How the API handles work. The frontend will use it once it's connected; for now you can call it directly (see `http://localhost:8000/docs`).
+The task endpoints are available directly at `http://localhost:8000/docs`.
 
 1. A client calls `POST /api/tasks/calculation` or `POST /api/tasks/gis-ingestion` with a JSON body. `po-api` replies `202` with a `task_id`.
 2. The worker for that queue picks the task up and runs its stages. The stages are placeholders that pass their input through.

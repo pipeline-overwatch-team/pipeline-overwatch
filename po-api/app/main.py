@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from app import celery_client
 from app.db import init_db
+from app.pins import router as pins_router
 
 
 @asynccontextmanager
@@ -17,6 +18,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="po-api", lifespan=lifespan)
+app.include_router(pins_router)
 
 
 class TaskSubmitted(BaseModel):
