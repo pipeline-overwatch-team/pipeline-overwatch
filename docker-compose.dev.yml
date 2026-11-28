@@ -1,0 +1,15 @@
+# Publishes RabbitMQ and Redis on localhost, so po-api and the workers can
+# run on your machine with `uv run` instead of in Docker:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d rabbitmq redis
+#
+# Bound to 127.0.0.1 so they aren't reachable from other machines.
+
+services:
+  rabbitmq:
+    ports:
+      - "127.0.0.1:5672:5672"
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
