@@ -127,6 +127,49 @@
 
 .change-mask { image-rendering: pixelated; }
 
+.map-study-site {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #0f766e;
+  box-shadow: 0 1px 4px #14181f80;
+}
+
+.map-study-site::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+.map-saved-pin::before {
+  content: '';
+  position: absolute;
+  inset: 3px 3px auto;
+  aspect-ratio: 1;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  background: #7c3aed;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 4px #14181f80;
+}
+
+.map-saved-pin::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+
+.pin-placement-active,
+.pin-placement-active .leaflet-interactive { cursor: crosshair; }
+
 /* Sharp Cartographic Obstruction Markers */
 .obstruction-marker-wrapper {
   background: transparent;

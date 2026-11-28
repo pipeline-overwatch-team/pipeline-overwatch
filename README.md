@@ -30,6 +30,12 @@ Under **Compare years**, choose **Change detection** and zoom in with **Corridor
 
 **Narrow radar (test scenes)** replays eight precomputed Sentinel-1 comparisons at Církvice, Krupá, and Kobylí potok. The pink mask covers the chosen benchmark scene, including areas outside the pipeline buffers. Click a detection to see its estimated span and matching radar dates. The radar results use modified Copernicus Sentinel-1 data via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc) and remain independent of the demo alert workflow.
 
+### Areas of interest and pins
+
+Teal markers show the five study sites. Open **Areas & pins** to jump to one and read its benchmark notes. Církvice, Krupá, and Kobylí potok link directly to the matching radar replay.
+
+Select **Drop pin**, choose a spot on the map, and give it a name. Saved pins appear as purple map markers. Open a pin from the map or the list to rename or delete it. Pins are stored locally in the current browser profile for this site.
+
 ## Architecture
 
 ![Pipeline Overwatch architecture](docs/architecture.png)

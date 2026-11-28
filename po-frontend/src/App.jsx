@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback, useEffect } from 'react';
+import React, { useMemo, useState, useCallback, useEffect, useRef } from 'react';
 import {
   Upload,
   FileText,
@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Search,
   Map as MapIcon,
+  MapPin,
   BellRing,
 } from 'lucide-react';
 import PipelineMap from './components/PipelineMap';
@@ -18,10 +19,12 @@ import ImportGisModal from './components/ImportGisModal';
 import AuditReportModal from './components/AuditReportModal';
 import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
+import MapPlacesPanel from './components/MapPlacesPanel';
 import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
 import { SATELLITE_YEARS } from './data/satelliteImagery';
 import { referenceYears } from './map/opticalChange';
 import { radarBounds } from './map/radarChange';
+import useSavedPins from './map/useSavedPins';
 import {
   PIPELINE_TERMINALS,
   HOTSPOT_ZONES,
@@ -38,6 +41,7 @@ const SEVERITY_BADGE = {
 };
 
 const MAP_CONTROL = 'rounded border border-[#E2E0D8] px-1 py-0.5';
+const PLACE_BUTTON = 'pointer-events-auto inline-flex items-center gap-1.5 rounded-md border bg-white px-2.5 py-1.5 text-[11px] font-medium shadow-sm cursor-pointer';
 
 export default function App() {
   const [pipelines, setPipelines] = useState(PIPELINE_CORRIDORS);
@@ -73,6 +77,12 @@ export default function App() {
   const [deepDiveState, setDeepDiveState] = useState({ id: null, tab: 'evidence' });
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [toast, setToast] = useState(null);
+  const { pins, savePin, removePin } = useSavedPins();
+  const [placeView, setPlaceView] = useState({ kind: 'closed' });
+  const placesButton = useRef(null);
+  const dropPinButton = useRef(null);
+  const droppingPin = placeView.kind === 'drop';
+  const placesOpen = placeView.kind !== 'closed' && !droppingPin;
 
   const activeChangeMode = basemap === 'satellite' && compareSatellite ? changeMode : 'off';
   const radarMode = activeChangeMode === 'radar';
@@ -98,6 +108,57 @@ export default function App() {
     });
     return () => { cancelled = true; };
   }, [radarMode, radarExamples]);
+
+  const closePlaces = useCallback(() => {
+    setPlaceView({ kind: 'closed' });
+    placesButton.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (activeView !== 'map' || !(placesOpen || droppingPin) || importOpen || auditOpen || deepDiveState.id) return;
+    function handleEscape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      if (droppingPin) {
+        setPlaceView({ kind: 'closed' });
+        dropPinButton.current?.focus();
+      } else {
+        closePlaces();
+      }
+    }
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [activeView, placesOpen, droppingPin, importOpen, auditOpen, deepDiveState.id, closePlaces]);
+
+  const handlePlaceSelect = useCallback((kind, id) => setPlaceView({ kind, id }), []);
+  const handlePinDrop = useCallback((coordinates) => setPlaceView({ kind: 'draft', coordinates }), []);
+
+  function handleFocusPlace(place, kind) {
+    handlePlaceSelect(kind, place.id);
+    setFlyToTarget({ center: place.coordinates, zoom: 15 });
+  }
+
+  function openStudyRadar(sceneId) {
+    closePlaces();
+    if (radarScene?.id === sceneId) setFlyToTarget({ bounds: radarBounds(radarScene), maxZoom: 15 });
+    setRadarSceneId(sceneId);
+    setBasemap('satellite');
+    setCompareSatellite(true);
+    setChangeMode('radar');
+  }
+
+  function handlePinSave(pin) {
+    const id = pin.id ?? (globalThis.crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
+    const saved = savePin({ ...pin, id });
+    setPlaceView({ kind: 'list' });
+    return saved ? 'Pin saved in this browser.' : 'Browser storage is unavailable. This pin is saved for this session only.';
+  }
+
+  function handlePinDelete(id) {
+    const removed = removePin(id);
+    setPlaceView({ kind: 'list' });
+    return removed ? 'Pin deleted.' : 'Pin removed for this session. Browser storage could not be updated.';
+  }
 
   useEffect(() => {
     const onResize = () => {
@@ -991,6 +1052,10 @@ export default function App() {
               changeReferenceYears={changeReferenceYears}
               onChangeStatus={setChangeStatus}
               radarScene={radarScene}
+              pins={pins}
+              droppingPin={droppingPin}
+              onDropPin={handlePinDrop}
+              onSelectPlace={handlePlaceSelect}
               showCorridorBuffer={showCorridorBuffer}
               showHotspots={showHotspots}
               showTerminals={showTerminals}
@@ -1074,6 +1139,26 @@ export default function App() {
                 className="pointer-events-auto px-2.5 py-1.5 rounded-md border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[11px] font-medium text-[#14181F] shadow-sm cursor-pointer"
               >
                 Fit CZ Network
+              </button>
+              <button
+                ref={placesButton}
+                type="button"
+                aria-expanded={placesOpen}
+                aria-controls={placesOpen ? 'map-places-panel' : undefined}
+                onClick={() => setPlaceView({ kind: placesOpen ? 'closed' : 'list' })}
+                className={`${PLACE_BUTTON} ${placesOpen ? 'border-[#0F766E] text-[#0F766E]' : 'border-[#E2E0D8] text-[#5A6472]'}`}
+              >
+                Areas &amp; pins
+              </button>
+              <button
+                ref={dropPinButton}
+                type="button"
+                aria-pressed={droppingPin}
+                onClick={() => setPlaceView({ kind: droppingPin ? 'closed' : 'drop' })}
+                className={`${PLACE_BUTTON} ${droppingPin ? 'border-[#7C3AED] text-[#6D28D9]' : 'border-[#E2E0D8] text-[#5A6472]'}`}
+              >
+                <MapPin className="size-3.5" aria-hidden="true" />
+                {droppingPin ? 'Cancel pin' : 'Drop pin'}
               </button>
               {basemap === 'satellite' && (
                 <div className="basis-full">
@@ -1159,6 +1244,27 @@ export default function App() {
                       <p role="status" className="basis-full border-t border-[#E2E0D8] pt-1.5 text-[#5A6472]">{opticalStatus}</p>
                     )}
                   </div>
+                </div>
+              )}
+              {droppingPin && (
+                <div className="basis-full">
+                  <p role="status" className="inline-block rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] text-[#5A6472] shadow-sm">
+                    Choose a spot on the map. Press Esc to cancel.
+                  </p>
+                </div>
+              )}
+              {placesOpen && (
+                <div className="basis-full">
+                  <MapPlacesPanel
+                    view={placeView}
+                    pins={pins}
+                    onClose={closePlaces}
+                    onBack={() => setPlaceView({ kind: 'list' })}
+                    onFocusPlace={handleFocusPlace}
+                    onOpenRadar={openStudyRadar}
+                    onSavePin={handlePinSave}
+                    onDeletePin={handlePinDelete}
+                  />
                 </div>
               )}
             </div>

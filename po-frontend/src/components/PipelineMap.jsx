@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes';
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
+import { STUDY_SITES } from '../data/studySites';
 import { watchOpticalChanges } from '../map/opticalChange';
 import { radarBounds, showRadarChanges } from '../map/radarChange';
 import SatelliteSwipe from './SatelliteSwipe';
@@ -30,6 +31,22 @@ const BASEMAPS = {
 
 const SATELLITE_LEFT_PANE = 'satelliteLeft';
 const SATELLITE_RIGHT_PANE = 'satelliteRight';
+
+const placeIcons = {
+  site: L.divIcon({ className: 'map-place-marker map-study-site', iconSize: [18, 18], iconAnchor: [9, 9] }),
+  pin: L.divIcon({ className: 'map-place-marker map-saved-pin', iconSize: [24, 28], iconAnchor: [12, 22] }),
+};
+
+function addPlaces(group, places, kind, onSelect) {
+  for (const place of places) {
+    const marker = L.marker(place.coordinates, { icon: placeIcons[kind], zIndexOffset: kind === 'pin' ? 100 : 0 }).addTo(group);
+    marker.getElement().setAttribute('aria-label', place.name);
+    const label = document.createElement('span');
+    label.textContent = place.name;
+    marker.bindTooltip(label, { direction: 'top', offset: [0, kind === 'pin' ? -22 : -6] });
+    marker.on('click', () => onSelect(kind, place.id));
+  }
+}
 
 function addSatelliteLayer(map, year, pane, setTileError) {
   const layer = L.tileLayer(satelliteTileUrl(year), {
@@ -164,6 +181,10 @@ export default function PipelineMap({
   changeReferenceYears,
   onChangeStatus,
   radarScene,
+  pins,
+  droppingPin,
+  onDropPin,
+  onSelectPlace,
   showCorridorBuffer,
   showHotspots,
   showTerminals,
@@ -506,6 +527,36 @@ export default function PipelineMap({
     map.fitBounds(radarBounds(radarScene), { padding: [24, 36], maxZoom: 15, animate: false });
     return showRadarChanges(map, radarScene);
   }, [radarScene]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const places = L.layerGroup().addTo(map);
+    addPlaces(places, STUDY_SITES, 'site', onSelectPlace);
+    addPlaces(places, pins, 'pin', onSelectPlace);
+    return () => places.remove();
+  }, [pins, onSelectPlace]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !droppingPin) return;
+    const container = map.getContainer();
+    function placePin(event) {
+      if (event.detail === 0 || event.target.closest('.leaflet-control') || map.dragging.moved() || map.boxZoom.moved()) return;
+      // A pin click may land on an alert, study site, or radar highlight.
+      // Consume it before Leaflet's normal map and marker click handlers.
+      event.stopPropagation();
+      const { lat, lng } = map.mouseEventToLatLng(event).wrap();
+      onDropPin([lat, lng]);
+    }
+    map.closePopup();
+    container.classList.add('pin-placement-active');
+    container.addEventListener('click', placePin, true);
+    return () => {
+      container.removeEventListener('click', placePin, true);
+      container.classList.remove('pin-placement-active');
+    };
+  }, [droppingPin, onDropPin]);
 
   const updatePosition = (value) => {
     const next = Math.max(0, Math.min(100, value));
