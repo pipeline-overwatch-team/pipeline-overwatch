@@ -14,13 +14,9 @@ Monitors protection corridors using open Copernicus Sentinel-2 (10 m optical) an
 
 ## Architecture
 
-Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Render it with `plantuml docs/architecture.puml`.
+![Pipeline Overwatch architecture](docs/architecture.png)
 
-```text
-Operator ──> po-frontend <──> po-api ──┬──> calculation-worker ──┐
-                                       ├──> gis-ingestion-worker ─┼──> SQLite
-                                       └──────────────────────────┘
-```
+Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Regenerate the PNG with `plantuml docs/architecture.puml` after editing it.
 
 | Component | Directory | Status | Responsibility |
 | --- | --- | --- | --- |
@@ -41,3 +37,17 @@ pnpm run dev
 ```
 
 Open `http://localhost:5173/` in your browser.
+
+## Docker
+
+The frontend image builds the app with Node and serves the static files with nginx.
+
+```bash
+docker build -t po-frontend po-frontend
+```
+
+```bash
+docker run --rm -p 8080:80 po-frontend
+```
+
+Open `http://localhost:8080/` in your browser.
