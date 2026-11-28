@@ -143,12 +143,13 @@ def line_kernels():
     return tuple(kernels)
 
 
-def line_strength(change_values, valid, signed):
+def line_strength(change_values, valid, signed, *, by_heading=False):
     weight = gaussian_filter(valid.astype("float32"), 5)
     smooth = gaussian_filter(np.where(valid, change_values, 0), (0, 5, 5)) / np.maximum(weight, 0.001)
     residual = np.where(valid, change_values - smooth, 0)
     signal = np.concatenate((residual, valid[None].astype("float32")))
     best = np.zeros_like(change_values)
+    headings = []
     for trio in line_kernels():
         means = [fftconvolve(signal, kernel, mode="same", axes=(-2, -1)) for kernel in trio]
         enough = np.minimum.reduce([mean[-1] for mean in means]) >= 0.80
@@ -157,8 +158,12 @@ def line_strength(change_values, valid, signed):
         if signed:
             dark = np.minimum(np.minimum(left, right) - core, -core)
             bright = np.maximum(bright, dark)
-        np.maximum(best, np.where(enough, bright, 0), out=best)
-    return best
+        response = np.where(enough, bright, 0)
+        if by_heading:
+            headings.append(np.maximum(response, 0))
+        else:
+            np.maximum(best, response, out=best)
+    return np.stack(headings) if by_heading else best
 
 
 def ranks(values, valid):

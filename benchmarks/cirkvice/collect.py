@@ -61,8 +61,8 @@ def save_manifest(data):
     tmp.replace(MANIFEST)
 
 
-def grid(resolution=20):
-    left, bottom, right, top = transform_bounds("EPSG:4326", CRS, *BOUNDS)
+def grid(resolution=20, *, bounds=BOUNDS):
+    left, bottom, right, top = transform_bounds("EPSG:4326", CRS, *bounds)
     left, bottom = (20 * math.floor(value / 20) for value in (left, bottom))
     right, top = (20 * math.ceil(value / 20) for value in (right, top))
     return from_origin(left, top, resolution, resolution), (
@@ -80,17 +80,18 @@ def phase(day):
     return "during" if day < OPENED else "after"
 
 
-def catalog_search(collection):
+def catalog_search(collection, *, bounds=BOUNDS, start=START, stop=STOP,
+                   radar_track=("sentinel-1a", 22, "descending")):
     """Read one collection and choose one reproducible scene per UTC day."""
     with requests.Session() as session:
         response = session.get(
             f"{API}/stac/v1/search",
-            params={"collections": collection, "bbox": ",".join(map(str, BOUNDS)),
-                    "datetime": f"{START}T00:00:00Z/{STOP}T00:00:00Z", "limit": 100},
+            params={"collections": collection, "bbox": ",".join(map(str, bounds)),
+                    "datetime": f"{start}T00:00:00Z/{stop}T00:00:00Z", "limit": 100},
             timeout=45,
         )
         by_day = {}
-        footprint = box(*BOUNDS)
+        footprint = box(*bounds)
         visited = set()
         while True:
             response.raise_for_status()
@@ -100,7 +101,7 @@ def catalog_search(collection):
                 if collection == OPTICAL and prop.get("s2:mgrs_tile") != "33UWR":
                     continue
                 if collection == RADAR and (prop.get("platform", "").lower(), prop.get("sat:relative_orbit"),
-                                           prop.get("sat:orbit_state")) != ("sentinel-1a", 22, "descending"):
+                                           prop.get("sat:orbit_state")) != radar_track:
                     continue
                 item_day = prop["datetime"][:10]
                 geometry = shape(item["geometry"])
@@ -132,8 +133,8 @@ def sign(href):
     return f"{href}?{AUTH[key]}"
 
 
-def crop(item, band, resolution, margin=0):
-    transform, (height, width) = grid(resolution)
+def crop(item, band, resolution, margin=0, *, bounds=BOUNDS):
+    transform, (height, width) = grid(resolution, bounds=bounds)
     padding = margin * resolution
     bounds = (transform.c - padding, transform.f - height * resolution - padding,
               transform.c + width * resolution + padding, transform.f + padding)
@@ -153,9 +154,9 @@ def crop(item, band, resolution, margin=0):
             sleep(1 + attempt)
 
 
-def write_raster(path, resolution, layers, item, encoding=None):
+def write_raster(path, resolution, layers, item, encoding=None, *, bounds=BOUNDS):
     temp = path.with_suffix(".tmp")
-    transform, (height, width) = grid(resolution)
+    transform, (height, width) = grid(resolution, bounds=bounds)
     with rasterio.open(temp, "w", driver="GTiff", width=width, height=height, count=len(layers),
                        crs=CRS, transform=transform, dtype=layers[0][1].dtype,
                        compress="deflate") as ds:
@@ -170,8 +171,8 @@ def write_raster(path, resolution, layers, item, encoding=None):
     temp.replace(path)
 
 
-def scene_directory(item):
-    directory = CACHE / item["collection"] / item["id"]
+def scene_directory(item, cache=CACHE):
+    directory = cache / item["collection"] / item["id"]
     directory.mkdir(parents=True, exist_ok=True)
     return directory
 
@@ -209,17 +210,17 @@ def fetch_optical(item):
     return paths
 
 
-def fetch_radar(item):
-    directory = scene_directory(item)
+def fetch_radar(item, *, cache=CACHE, bounds=BOUNDS):
+    directory = scene_directory(item, cache)
     path = directory / "power-20m.tif"
     if not path.exists():
         layers = []
-        height, width = grid()[1]
+        height, width = grid(bounds=bounds)[1]
         for band in ("vv", "vh"):
-            values = crop(item, band, 10)
+            values = crop(item, band, 10, bounds=bounds)
             values = np.where(values > 0, values, np.nan).reshape(height, 2, width, 2)
             layers.append((band, values.mean(axis=(1, 3))))
-        write_raster(path, 20, layers, item)
+        write_raster(path, 20, layers, item, bounds=bounds)
     with rasterio.open(path) as ds:
         weight = float(np.isfinite(ds.read()).all(axis=0).mean())
     return path, weight

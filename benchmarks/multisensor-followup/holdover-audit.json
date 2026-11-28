@@ -1,0 +1,1160 @@
+{
+  "cirkvice": {
+    "site": "Církvice",
+    "summary": {
+      "before": {
+        "held": {
+          "roadworks": {
+            "scored": 3,
+            "alerts": 2
+          },
+          "arable_east": {
+            "scored": 3,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 3,
+            "alerts": 0
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 3,
+            "alerts": 0
+          },
+          "arable_east": {
+            "scored": 3,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 3,
+            "alerts": 0
+          }
+        }
+      },
+      "during": {
+        "held": {
+          "roadworks": {
+            "scored": 6,
+            "alerts": 5
+          },
+          "arable_east": {
+            "scored": 5,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 6,
+            "alerts": 1
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 6,
+            "alerts": 5
+          },
+          "arable_east": {
+            "scored": 5,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 6,
+            "alerts": 0
+          }
+        }
+      },
+      "after": {
+        "held": {
+          "roadworks": {
+            "scored": 4,
+            "alerts": 4
+          },
+          "arable_east": {
+            "scored": 4,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 4,
+            "alerts": 2
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 4,
+            "alerts": 4
+          },
+          "arable_east": {
+            "scored": 4,
+            "alerts": 0
+          },
+          "arable_west": {
+            "scored": 4,
+            "alerts": 0
+          }
+        }
+      }
+    },
+    "windows": [
+      {
+        "end": "2020-06-08",
+        "phase": "before",
+        "held_pixels": 677,
+        "updated_pixels": 186,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.10849056603773585,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2020-10-12",
+        "phase": "before",
+        "held_pixels": 614,
+        "updated_pixels": 185,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.29245283018867924,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.12735849056603774,
+              "alert": false
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.09523809523809523,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.011904761904761904,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2020-10-26",
+        "phase": "before",
+        "held_pixels": 374,
+        "updated_pixels": 62,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.8867924528301887,
+              "fraction": 0.20212765957446807,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.8867924528301887,
+              "fraction": 0.0851063829787234,
+              "alert": false
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 0.8928571428571429,
+              "fraction": 0.05333333333333334,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 0.8928571428571429,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2021-05-24",
+        "phase": "during",
+        "held_pixels": 168,
+        "updated_pixels": 68,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9669811320754716,
+              "fraction": 0.11219512195121951,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 0.9669811320754716,
+              "fraction": 0.06829268292682927,
+              "alert": false
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 0.5154639175257731,
+              "fraction": null,
+              "alert": null
+            },
+            "updated": {
+              "coverage": 0.5154639175257731,
+              "fraction": null,
+              "alert": null
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 0.8690476190476191,
+              "fraction": 0.0136986301369863,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 0.8690476190476191,
+              "fraction": 0.0136986301369863,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2021-09-27",
+        "phase": "during",
+        "held_pixels": 560,
+        "updated_pixels": 336,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9952830188679245,
+              "fraction": 0.5260663507109005,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9952830188679245,
+              "fraction": 0.2559241706161137,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2021-10-25",
+        "phase": "during",
+        "held_pixels": 483,
+        "updated_pixels": 310,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9905660377358491,
+              "fraction": 0.4,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9905660377358491,
+              "fraction": 0.2904761904761905,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2021-11-08",
+        "phase": "during",
+        "held_pixels": 307,
+        "updated_pixels": 104,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.7547169811320755,
+              "fraction": 0.36875,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.7547169811320755,
+              "fraction": 0.2375,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 0.8571428571428571,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 0.8571428571428571,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-04-11",
+        "phase": "during",
+        "held_pixels": 401,
+        "updated_pixels": 267,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.21226415094339623,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.16981132075471697,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.3333333333333333,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.13095238095238096,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-09-26",
+        "phase": "during",
+        "held_pixels": 624,
+        "updated_pixels": 374,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.3632075471698113,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.16037735849056603,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.05952380952380952,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.047619047619047616,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-03-27",
+        "phase": "after",
+        "held_pixels": 312,
+        "updated_pixels": 162,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9952830188679245,
+              "fraction": 0.21800947867298578,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9952830188679245,
+              "fraction": 0.17061611374407584,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 0.9523809523809523,
+              "fraction": 0.225,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9523809523809523,
+              "fraction": 0.0125,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-04-24",
+        "phase": "after",
+        "held_pixels": 506,
+        "updated_pixels": 244,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.8773584905660378,
+              "fraction": 0.3118279569892473,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.8773584905660378,
+              "fraction": 0.16666666666666666,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.21428571428571427,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.03571428571428571,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-05-22",
+        "phase": "after",
+        "held_pixels": 455,
+        "updated_pixels": 221,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.8773584905660378,
+              "fraction": 0.3817204301075269,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.8773584905660378,
+              "fraction": 0.25268817204301075,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-06-19",
+        "phase": "after",
+        "held_pixels": 408,
+        "updated_pixels": 104,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.32075471698113206,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.19339622641509435,
+              "alert": true
+            }
+          },
+          "arable_east": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "arable_west": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "krupa": {
+    "site": "Krupá",
+    "summary": {
+      "before": {
+        "held": {
+          "roadworks": {
+            "scored": 2,
+            "alerts": 0
+          },
+          "control": {
+            "scored": 2,
+            "alerts": 0
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 2,
+            "alerts": 0
+          },
+          "control": {
+            "scored": 2,
+            "alerts": 0
+          }
+        }
+      },
+      "during": {
+        "held": {
+          "roadworks": {
+            "scored": 11,
+            "alerts": 7
+          },
+          "control": {
+            "scored": 11,
+            "alerts": 0
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 11,
+            "alerts": 2
+          },
+          "control": {
+            "scored": 11,
+            "alerts": 0
+          }
+        }
+      },
+      "after": {
+        "held": {
+          "roadworks": {
+            "scored": 0,
+            "alerts": 0
+          },
+          "control": {
+            "scored": 0,
+            "alerts": 0
+          }
+        },
+        "updated": {
+          "roadworks": {
+            "scored": 0,
+            "alerts": 0
+          },
+          "control": {
+            "scored": 0,
+            "alerts": 0
+          }
+        }
+      }
+    },
+    "windows": [
+      {
+        "end": "2021-11-08",
+        "phase": "before",
+        "held_pixels": 106,
+        "updated_pixels": 69,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.08080808080808081,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.030303030303030304,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2021-11-22",
+        "phase": "before",
+        "held_pixels": 100,
+        "updated_pixels": 57,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.08080808080808081,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.04040404040404041,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-05-23",
+        "phase": "during",
+        "held_pixels": 100,
+        "updated_pixels": 34,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.09090909090909091,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.06060606060606061,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-08-01",
+        "phase": "during",
+        "held_pixels": 164,
+        "updated_pixels": 81,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.45454545454545453,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.3838383838383838,
+              "alert": true
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-10-24",
+        "phase": "during",
+        "held_pixels": 132,
+        "updated_pixels": 29,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.35353535353535354,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.13131313131313133,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2022-11-07",
+        "phase": "during",
+        "held_pixels": 132,
+        "updated_pixels": 22,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.35353535353535354,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0707070707070707,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-07-31",
+        "phase": "during",
+        "held_pixels": 72,
+        "updated_pixels": 47,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9393939393939394,
+              "fraction": 0.15053763440860216,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9393939393939394,
+              "fraction": 0.10752688172043011,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-08-28",
+        "phase": "during",
+        "held_pixels": 94,
+        "updated_pixels": 25,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.9393939393939394,
+              "fraction": 0.15053763440860216,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.9393939393939394,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-09-25",
+        "phase": "during",
+        "held_pixels": 98,
+        "updated_pixels": 55,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.06060606060606061,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.04040404040404041,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-10-09",
+        "phase": "during",
+        "held_pixels": 74,
+        "updated_pixels": 39,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.06060606060606061,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.030303030303030304,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2023-10-23",
+        "phase": "during",
+        "held_pixels": 74,
+        "updated_pixels": 22,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.06060606060606061,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2024-05-20",
+        "phase": "during",
+        "held_pixels": 112,
+        "updated_pixels": 55,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.98989898989899,
+              "fraction": 0.3673469387755102,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.98989898989899,
+              "fraction": 0.19387755102040816,
+              "alert": true
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      },
+      {
+        "end": "2024-06-03",
+        "phase": "during",
+        "held_pixels": 112,
+        "updated_pixels": 36,
+        "labels": {
+          "roadworks": {
+            "held": {
+              "coverage": 0.98989898989899,
+              "fraction": 0.3673469387755102,
+              "alert": true
+            },
+            "updated": {
+              "coverage": 0.98989898989899,
+              "fraction": 0.061224489795918366,
+              "alert": false
+            }
+          },
+          "control": {
+            "held": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            },
+            "updated": {
+              "coverage": 1.0,
+              "fraction": 0.0,
+              "alert": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}
