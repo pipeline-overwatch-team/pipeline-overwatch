@@ -1,0 +1,306 @@
+import React, { useEffect, useRef } from 'react';
+import L from 'leaflet';
+
+const BASEMAPS = {
+  cartographic: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    labelsUrl:
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+  },
+  orthophoto: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics',
+    labelsUrl:
+      'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+  },
+  topo: {
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+  },
+};
+
+function getMarkerTheme(obs) {
+  if (obs.status === 'cleared') {
+    return {
+      core: '#15803D',
+      ring: 'rgba(21, 128, 61, 0.28)',
+      pulse: false,
+    };
+  }
+  if (obs.status === 'dispatched' || obs.status === 'patrol') {
+    return {
+      core: '#1D4ED8',
+      ring: 'rgba(29, 78, 216, 0.3)',
+      pulse: false,
+    };
+  }
+  if (obs.severity === 'critical' || obs.status === 'escalated') {
+    return {
+      core: '#DC2626',
+      ring: 'rgba(220, 38, 38, 0.45)',
+      pulse: true,
+    };
+  }
+  if (obs.severity === 'warning') {
+    return {
+      core: '#B45309',
+      ring: 'rgba(180, 83, 9, 0.35)',
+      pulse: true,
+    };
+  }
+  return {
+    core: '#D97706',
+    ring: 'rgba(217, 119, 6, 0.28)',
+    pulse: false,
+  };
+}
+
+export default function PipelineMap({
+  pipelines,
+  terminals,
+  hotspots,
+  obstructions,
+  selectedObstructionId,
+  onSelectObstruction,
+  basemap,
+  showCorridorBuffer,
+  showHotspots,
+  showTerminals,
+  flyToTarget,
+}) {
+  const containerRef = useRef(null);
+  const mapRef = useRef(null);
+  const baseLayerRef = useRef(null);
+  const labelsLayerRef = useRef(null);
+  const pipelineLayerRef = useRef(null);
+  const terminalLayerRef = useRef(null);
+  const hotspotLayerRef = useRef(null);
+  const markerLayerRef = useRef(null);
+
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = L.map(containerRef.current, {
+      center: [49.82, 15.47],
+      zoom: 7,
+      zoomControl: false,
+    });
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    pipelineLayerRef.current = L.layerGroup().addTo(map);
+    hotspotLayerRef.current = L.layerGroup().addTo(map);
+    terminalLayerRef.current = L.layerGroup().addTo(map);
+    markerLayerRef.current = L.layerGroup().addTo(map);
+
+    mapRef.current = map;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (baseLayerRef.current) {
+      map.removeLayer(baseLayerRef.current);
+      baseLayerRef.current = null;
+    }
+    if (labelsLayerRef.current) {
+      map.removeLayer(labelsLayerRef.current);
+      labelsLayerRef.current = null;
+    }
+
+    const cfg = BASEMAPS[basemap] || BASEMAPS.cartographic;
+    baseLayerRef.current = L.tileLayer(cfg.url, {
+      attribution: cfg.attribution,
+      maxZoom: 19,
+    }).addTo(map);
+    baseLayerRef.current.bringToBack();
+
+    if (cfg.labelsUrl) {
+      labelsLayerRef.current = L.tileLayer(cfg.labelsUrl, {
+        maxZoom: 19,
+        opacity: 0.85,
+      }).addTo(map);
+    }
+  }, [basemap]);
+
+  useEffect(() => {
+    const group = pipelineLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    pipelines.forEach((pipe) => {
+      if (!pipe.coordinates || pipe.coordinates.length < 2) return;
+
+      if (showCorridorBuffer) {
+        L.polyline(pipe.coordinates, {
+          color: pipe.color || '#1D4ED8',
+          weight: 16,
+          opacity: 0.14,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false,
+        }).addTo(group);
+      }
+
+      // Crisp white halo for legibility on both light maps & orthophotos
+      L.polyline(pipe.coordinates, {
+        color: '#FFFFFF',
+        weight: 5,
+        opacity: 0.85,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(group);
+
+      const line = L.polyline(pipe.coordinates, {
+        color: pipe.color || '#1D4ED8',
+        weight: 2.8,
+        opacity: 0.95,
+        dashArray: pipe.isImported ? '7 5' : undefined,
+        lineCap: 'round',
+        lineJoin: 'round',
+      }).addTo(group);
+
+      line.bindTooltip(
+        `<div class="text-xs">
+          <div class="font-semibold text-white">${pipe.name}</div>
+          <div class="text-slate-300">${pipe.operator} · ${pipe.protectionRadiusMeters || 30}m buffer</div>
+        </div>`,
+        { sticky: true, className: 'obstruction-tooltip' }
+      );
+    });
+  }, [pipelines, showCorridorBuffer]);
+
+  useEffect(() => {
+    const group = hotspotLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    if (!showHotspots) return;
+
+    hotspots.forEach((zone) => {
+      const circle = L.circle(zone.center, {
+        radius: zone.radiusMeters,
+        color: '#B45309',
+        weight: 1.5,
+        dashArray: '5 4',
+        fillColor: '#D97706',
+        fillOpacity: 0.09,
+      }).addTo(group);
+
+      circle.bindTooltip(
+        `<div class="text-xs max-w-[220px]">
+          <div class="font-semibold text-amber-300">Hotspot Focus: ${zone.name}</div>
+          <div class="text-slate-200 mt-0.5">${zone.reason}</div>
+          <div class="text-amber-200/80 mt-1 font-mono text-[10px]">${zone.historicalIncidents} past incidents</div>
+        </div>`,
+        { sticky: true, className: 'obstruction-tooltip' }
+      );
+    });
+  }, [hotspots, showHotspots]);
+
+  useEffect(() => {
+    const group = terminalLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    if (!showTerminals || !terminals?.length) return;
+
+    terminals.forEach((term) => {
+      const marker = L.circleMarker(term.coordinates, {
+        radius: 4.5,
+        color: '#14181F',
+        weight: 1.5,
+        fillColor: '#FFFFFF',
+        fillOpacity: 1,
+      }).addTo(group);
+
+      marker.bindTooltip(
+        `<div class="text-xs">
+          <div class="font-semibold text-white">${term.name}</div>
+          <div class="text-slate-300 text-[11px]">${term.operator}</div>
+        </div>`,
+        { direction: 'top', offset: [0, -6], className: 'obstruction-tooltip' }
+      );
+    });
+  }, [terminals, showTerminals]);
+
+  useEffect(() => {
+    const group = markerLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+
+    obstructions.forEach((obs) => {
+      const isSelected = obs.id === selectedObstructionId;
+      const theme = getMarkerTheme(obs);
+      const size = isSelected ? 18 : 13;
+
+      const html = `
+        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;">
+          ${
+            theme.pulse || isSelected
+              ? `<span class="obstruction-ring" style="background:${theme.ring};"></span>`
+              : ''
+          }
+          <span style="
+            width:${size}px;
+            height:${size}px;
+            border-radius:9999px;
+            background:${theme.core};
+            border:2.5px solid #ffffff;
+            box-shadow:0 2px 6px rgba(20,24,31,0.35);
+            display:block;
+          "></span>
+        </div>
+      `;
+
+      const icon = L.divIcon({
+        className: 'obstruction-marker-wrapper',
+        html,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+      });
+
+      const marker = L.marker(obs.coordinates, {
+        icon,
+        zIndexOffset: isSelected ? 1000 : 100,
+      }).addTo(group);
+
+      marker.bindTooltip(
+        `<div class="text-xs">
+          <div class="flex items-center gap-1.5 font-semibold text-white">
+            <span>${obs.id}</span>
+            <span class="text-slate-400">·</span>
+            <span class="uppercase text-[10px] tracking-wider text-amber-300">${obs.severity}</span>
+          </div>
+          <div class="text-slate-200 mt-0.5">${obs.title}</div>
+          <div class="text-slate-400 text-[11px] mt-0.5">${obs.distanceFromPipeMeters}m from centerline</div>
+        </div>`,
+        { direction: 'top', offset: [0, -10], className: 'obstruction-tooltip' }
+      );
+
+      marker.on('click', () => {
+        onSelectObstruction(obs.id);
+      });
+    });
+  }, [obstructions, selectedObstructionId, onSelectObstruction]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !flyToTarget) return;
+
+    if (flyToTarget.bounds) {
+      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: 12 });
+    } else if (flyToTarget.center) {
+      map.flyTo(flyToTarget.center, flyToTarget.zoom ?? 14, { duration: 0.8 });
+    }
+  }, [flyToTarget]);
+
+  return <div ref={containerRef} className="h-full w-full" />;
+}

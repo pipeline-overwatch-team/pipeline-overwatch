@@ -1,0 +1,814 @@
+import React, { useMemo, useState, useCallback, useEffect } from 'react';
+import {
+  Upload,
+  FileText,
+  Flame,
+  Layers,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Navigation,
+  CheckCircle2,
+  Search,
+  Map as MapIcon,
+  BellRing,
+  BarChart3,
+} from 'lucide-react';
+import PipelineMap from './components/PipelineMap';
+import ObstructionInspector from './components/ObstructionInspector';
+import ImportGisModal from './components/ImportGisModal';
+import AuditReportModal from './components/AuditReportModal';
+import WorkflowLogView from './components/WorkflowLogView';
+import CoverageEconomicsView from './components/CoverageEconomicsView';
+import {
+  PIPELINE_CORRIDORS,
+  PIPELINE_TERMINALS,
+  HOTSPOT_ZONES,
+  INITIAL_OBSTRUCTIONS,
+  INITIAL_DISPATCH_LOG,
+  RECIPIENT_PRESETS,
+} from './data/czechPipelines';
+
+const SEVERITY_BADGE = {
+  critical: 'bg-red-50 text-[#DC2626] border-red-200',
+  warning: 'bg-amber-50 text-[#B45309] border-amber-200',
+  review: 'bg-slate-100 text-[#5A6472] border-[#E2E0D8]',
+  verified: 'bg-emerald-50 text-[#15803D] border-emerald-200',
+};
+
+export default function App() {
+  const [pipelines, setPipelines] = useState(PIPELINE_CORRIDORS);
+  const [obstructions, setObstructions] = useState(INITIAL_OBSTRUCTIONS);
+  const [dispatchLog, setDispatchLog] = useState(INITIAL_DISPATCH_LOG);
+  const [selectedObstructionId, setSelectedObstructionId] = useState('OBS-CZ-014');
+
+  const [activeView, setActiveView] = useState('map'); // 'map' | 'alerts' | 'economics'
+  const [basemap, setBasemap] = useState('cartographic');
+  const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
+  const [showHotspots, setShowHotspots] = useState(true);
+  const [showTerminals, setShowTerminals] = useState(true);
+  const [activeFamilies, setActiveFamilies] = useState(['ikl', 'druzba']);
+  const [hotspotsOnly, setHotspotsOnly] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  const [importOpen, setImportOpen] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
+  const [flyToTarget, setFlyToTarget] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth < 1024 && selectedObstructionId) {
+        setSidebarOpen(false);
+      }
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [selectedObstructionId]);
+
+  const showToast = useCallback((message) => {
+    const id = Date.now();
+    setToast({ message, id });
+    setTimeout(() => {
+      setToast((prev) => (prev && prev.id === id ? null : prev));
+    }, 3500);
+  }, []);
+
+  const visiblePipelines = useMemo(
+    () =>
+      pipelines.filter(
+        (p) => !p.lineFamily || activeFamilies.includes(p.lineFamily)
+      ),
+    [pipelines, activeFamilies]
+  );
+
+  const visiblePipelineIds = useMemo(
+    () => new Set(visiblePipelines.map((p) => p.id)),
+    [visiblePipelines]
+  );
+
+  const filteredObstructions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return obstructions.filter((obs) => {
+      if (!visiblePipelineIds.has(obs.pipelineId)) return false;
+      if (hotspotsOnly && !obs.isHotspot) return false;
+      if (statusFilter === 'action') {
+        if (obs.status !== 'pending' && obs.status !== 'reviewing') return false;
+      } else if (statusFilter === 'dispatched') {
+        if (obs.status !== 'dispatched' && obs.status !== 'patrol' && obs.status !== 'escalated') return false;
+      } else if (statusFilter === 'cleared') {
+        if (obs.status !== 'cleared') return false;
+      }
+      if (q) {
+        const hay = `${obs.id} ${obs.title} ${obs.cadastralParcel} ${obs.pipelineName}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [obstructions, visiblePipelineIds, hotspotsOnly, statusFilter, searchQuery]);
+
+  const selectedObstruction = useMemo(
+    () => obstructions.find((o) => o.id === selectedObstructionId) || null,
+    [obstructions, selectedObstructionId]
+  );
+
+  const tier1OpenCount = useMemo(
+    () =>
+      obstructions.filter(
+        (o) =>
+          o.status !== 'cleared' &&
+          (o.severity === 'critical' || o.distanceFromPipeMeters <= 10)
+      ).length,
+    [obstructions]
+  );
+
+  const toggleFamily = (fam) => {
+    setActiveFamilies((prev) =>
+      prev.includes(fam)
+        ? prev.length > 1
+          ? prev.filter((c) => c !== fam)
+          : prev
+        : [...prev, fam]
+    );
+  };
+
+  const handleSelectObstruction = useCallback(
+    (id) => {
+      setSelectedObstructionId(id);
+      setActiveView('map');
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setSidebarOpen(false);
+      }
+      const target = obstructions.find((o) => o.id === id);
+      if (target) {
+        setFlyToTarget({ center: target.coordinates, zoom: 13, ts: Date.now() });
+      }
+    },
+    [obstructions]
+  );
+
+  const handleToggleSidebar = () => {
+    setSidebarOpen((prev) => {
+      const next = !prev;
+      if (next && typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setSelectedObstructionId(null);
+      }
+      return next;
+    });
+  };
+
+  const handleFocusPipeline = useCallback((pipe) => {
+    if (!pipe.coordinates?.length) return;
+    setActiveView('map');
+    setFlyToTarget({ bounds: pipe.coordinates, ts: Date.now() });
+  }, []);
+
+  const appendLog = useCallback((obstructionId, action, detail, urgency) => {
+    const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+    setDispatchLog((prev) => [
+      {
+        id: `LOG-${Date.now()}`,
+        obstructionId,
+        timestamp,
+        action,
+        detail,
+        urgency,
+      },
+      ...prev,
+    ]);
+    return timestamp;
+  }, []);
+
+  const handleDispatchNotification = useCallback(
+    (id, recipients, note, urgency = 'Immediate Patrol Dispatch (< 6h)') => {
+      const timestamp = appendLog(
+        id,
+        'Notification Dispatched',
+        `Sent to ${recipients.join(', ')}${note ? ` · Note: "${note}"` : ''}`,
+        urgency
+      );
+      setObstructions((prev) =>
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                status: 'dispatched',
+                dispatchedTo: recipients,
+                dispatchedAt: timestamp,
+                urgency,
+              }
+            : obs
+        )
+      );
+      showToast(`Notification dispatched for ${id} → ${recipients[0]}`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleQuickDispatch = useCallback(
+    (obs) => {
+      const preset = RECIPIENT_PRESETS[0];
+      const tierUrgency =
+        obs.severity === 'critical' || obs.distanceFromPipeMeters <= 10
+          ? 'Tier 1 · Immediate Patrol (< 6h)'
+          : 'Tier 2 · 48h Audit Notice';
+      handleDispatchNotification(obs.id, [preset.label], '', tierUrgency);
+    },
+    [handleDispatchNotification]
+  );
+
+  const handleAdvanceStage = useCallback(
+    (id, nextStage) => {
+      const labels = {
+        patrol: ['Patrol Assigned', 'Field team dispatched for ground verification'],
+        escalated: ['Escalated to Policie ČR', 'Incident escalated to Critical Infrastructure Unit'],
+        cleared: ['Incident Resolved & Cleared', 'Closed after verification and logged for audit'],
+      };
+      const [action, detail] = labels[nextStage] || ['Status Updated', nextStage];
+      appendLog(id, action, detail, nextStage === 'escalated' ? 'Tier 1 Escalation' : null);
+      setObstructions((prev) =>
+        prev.map((obs) => (obs.id === id ? { ...obs, status: nextStage } : obs))
+      );
+      showToast(`${id}: ${action}`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleMarkCleared = useCallback(
+    (id) => {
+      handleAdvanceStage(id, 'cleared');
+    },
+    [handleAdvanceStage]
+  );
+
+  const handleAttachPermit = useCallback(
+    (id, permitCode) => {
+      appendLog(
+        id,
+        `Permit Verified (${permitCode})`,
+        'Manual permit cross-check passed — auto-cleared from active queue',
+        'Tier 3 · Audit'
+      );
+      setObstructions((prev) =>
+        prev.map((obs) =>
+          obs.id === id
+            ? {
+                ...obs,
+                status: 'cleared',
+                severity: 'verified',
+                permitStatus: `PERMIT VERIFIED (${permitCode})`,
+                permitDetail: `Manually verified against municipal permit ${permitCode} with operator sign-off.`,
+              }
+            : obs
+        )
+      );
+      showToast(`${id} cleared with permit ${permitCode}`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleImportPipelines = useCallback(
+    (newPipelines, runInitialScan) => {
+      setPipelines((prev) => [...prev, ...newPipelines]);
+      const first = newPipelines[0];
+      if (first?.coordinates?.length) {
+        setFlyToTarget({ bounds: first.coordinates, ts: Date.now() });
+
+        if (runInitialScan) {
+          const midIdx = Math.floor(first.coordinates.length / 2);
+          const coord = first.coordinates[midIdx];
+          const newObsId = `OBS-CZ-${Math.floor(100 + Math.random() * 899)}`;
+          const generatedObs = {
+            id: newObsId,
+            title: `Baseline Scan Anomaly on ${first.name.split('(')[0].trim()}`,
+            pipelineId: first.id,
+            pipelineName: `${first.name.split('(')[0].trim()} · ${first.diameter || 'DN 200'}`,
+            operator: first.operator,
+            hotspotId: null,
+            isHotspot: false,
+            severity: 'warning',
+            category: 'Earthworks / Staging',
+            status: 'pending',
+            coordinates: coord,
+            distanceFromPipeMeters: Math.max(8, Math.round((first.protectionRadiusMeters || 25) * 0.45)),
+            protectionLimitMeters: first.protectionRadiusMeters || 25,
+            detectedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+            baselineDate: '2025-07 (ČÚZK 12.5 cm)',
+            currentDate: '2026-11-28',
+            satelliteSource: 'Sentinel-2 L2A (10m) + Sentinel-1 SAR',
+            confidence: 91,
+            ndviDelta: '-0.31',
+            bsiDelta: '+0.34',
+            sarCoherenceDrop: '-0.50',
+            pixelCluster: '2 × 10m cells (~200 m²)',
+            passHistory: [
+              { date: '11-05', score: 0.12 },
+              { date: '11-10', score: 0.18 },
+              { date: '11-15', score: 0.45 },
+              { date: '11-20', score: 0.72 },
+              { date: '11-24', score: 0.85 },
+              { date: '11-28', score: 0.91 },
+            ],
+            gridCells: [
+              [1, 1],
+              [1, 2],
+            ],
+            cadastralParcel: 'KU Horoměřice 418/9 (LV 214)',
+            permitStatus: 'NO PERMIT FOUND',
+            permitDetail: 'Automated RÚIAN lookup upon GIS onboarding found no active permit inside corridor buffer.',
+            areaSqMeters: 200,
+            summary: 'Initial Sentinel-2 + RÚIAN audit flagged a 200 m² disturbance along the newly onboarded corridor.',
+            recommendedAction: 'Review detection and dispatch notification if unpermitted.',
+            dispatchedTo: [],
+            dispatchedAt: null,
+            urgency: null,
+          };
+          setObstructions((prev) => [generatedObs, ...prev]);
+          setSelectedObstructionId(newObsId);
+          appendLog(
+            newObsId,
+            'Initial Onboarding Scan Flagged',
+            `Auto-scanned ${first.name} (${first.protectionRadiusMeters}m buffer) via Sentinel-2 + RÚIAN`,
+            'Tier 2 · Elevated'
+          );
+          showToast(`Imported ${first.name} & flagged 1 new anomaly (${newObsId})`);
+          return;
+        }
+      }
+      showToast(`Imported ${newPipelines.length} corridor(s) onto map`);
+    },
+    [appendLog, showToast]
+  );
+
+  const handleResetView = () => {
+    setFlyToTarget({ center: [49.82, 15.47], zoom: 7, ts: Date.now() });
+  };
+
+  const handleSelectHotspotMap = (hs) => {
+    setActiveView('map');
+    setShowHotspots(true);
+    setFlyToTarget({ center: hs.center, zoom: 12, ts: Date.now() });
+  };
+
+  return (
+    <div className="h-screen w-screen flex flex-col bg-[#F7F6F2] text-[#14181F] overflow-hidden">
+      {/* Crisp Daylight Editorial Top Navigation */}
+      <header className="h-14 shrink-0 border-b border-[#E2E0D8] bg-white px-4 flex items-center justify-between gap-4 z-40">
+        <div className="flex items-center gap-3 min-w-0">
+          {activeView === 'map' && (
+            <button
+              onClick={handleToggleSidebar}
+              className="p-1.5 rounded border border-[#E2E0D8] bg-[#F7F6F2] hover:bg-slate-200/70 text-[#14181F] cursor-pointer"
+              title={sidebarOpen ? 'Hide corridor panel' : 'Show corridor panel'}
+            >
+              {sidebarOpen ? (
+                <PanelLeftClose className="w-4 h-4" />
+              ) : (
+                <PanelLeftOpen className="w-4 h-4" />
+              )}
+            </button>
+          )}
+
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded bg-[#1D4ED8] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M4 17h5l3-10 3 6h5" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="12" cy="7" r="2" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h1 className="font-display text-[15px] font-bold tracking-tight text-[#14181F] truncate">
+              Pipeline Overwatch
+            </h1>
+          </div>
+        </div>
+
+        {/* Center Segmented Workspace Switcher */}
+        <nav className="hidden md:flex items-center bg-[#F7F6F2] border border-[#E2E0D8] rounded-md p-0.5 text-xs font-medium">
+          <button
+            onClick={() => setActiveView('map')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition cursor-pointer ${
+              activeView === 'map'
+                ? 'bg-white text-[#14181F] shadow-xs border border-[#E2E0D8]'
+                : 'text-[#5A6472] hover:text-[#14181F]'
+            }`}
+          >
+            <MapIcon className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <span>Map & Triage</span>
+          </button>
+
+          <button
+            onClick={() => setActiveView('alerts')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition cursor-pointer ${
+              activeView === 'alerts'
+                ? 'bg-white text-[#14181F] shadow-xs border border-[#E2E0D8]'
+                : 'text-[#5A6472] hover:text-[#14181F]'
+            }`}
+          >
+            <BellRing className="w-3.5 h-3.5 text-[#DC2626]" />
+            <span>Alerts & Tiers</span>
+            {tier1OpenCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-[#DC2626] text-white font-mono text-[10px] font-semibold">
+                {tier1OpenCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={() => setActiveView('economics')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition cursor-pointer ${
+              activeView === 'economics'
+                ? 'bg-white text-[#14181F] shadow-xs border border-[#E2E0D8]'
+                : 'text-[#5A6472] hover:text-[#14181F]'
+            }`}
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-[#15803D]" />
+            <span>Economics</span>
+          </button>
+        </nav>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setImportOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-xs font-medium text-[#14181F] cursor-pointer transition"
+          >
+            <Upload className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <span className="hidden sm:inline">Import GIS</span>
+          </button>
+
+          <button
+            onClick={() => setAuditOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-xs font-semibold text-[#14181F] cursor-pointer transition"
+          >
+            <FileText className="w-3.5 h-3.5 text-[#5A6472]" />
+            <span className="hidden sm:inline">Export Audit</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile / Narrow View Switcher Bar */}
+      <div className="flex md:hidden border-b border-[#E2E0D8] bg-[#F7F6F2] px-3 py-1.5 gap-1">
+        {[
+          { id: 'map', label: 'Map & Triage' },
+          { id: 'alerts', label: `Alerts (${tier1OpenCount} T1)` },
+          { id: 'economics', label: 'Economics' },
+        ].map((v) => (
+          <button
+            key={v.id}
+            onClick={() => setActiveView(v.id)}
+            className={`flex-1 py-1 rounded text-[11px] font-medium cursor-pointer ${
+              activeView === v.id
+                ? 'bg-white text-[#14181F] border border-[#E2E0D8]'
+                : 'text-[#5A6472]'
+            }`}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Workspace Body */}
+      {activeView === 'alerts' ? (
+        <WorkflowLogView
+          obstructions={obstructions}
+          dispatchLog={dispatchLog}
+          onOpenOnMap={handleSelectObstruction}
+          onAdvanceStage={handleAdvanceStage}
+          onQuickDispatch={handleQuickDispatch}
+        />
+      ) : activeView === 'economics' ? (
+        <CoverageEconomicsView
+          pipelines={pipelines}
+          hotspots={HOTSPOT_ZONES}
+          obstructions={obstructions}
+          onSelectHotspotMap={handleSelectHotspotMap}
+        />
+      ) : (
+        <div className="flex-1 flex min-h-0 relative overflow-hidden">
+          {/* Left Daylight Sidebar */}
+          {sidebarOpen && (
+            <aside className="absolute md:static left-0 top-0 bottom-0 w-[300px] xl:w-[335px] max-w-[86vw] shrink-0 h-full bg-[#F7F6F2] border-r border-[#E2E0D8] flex flex-col z-20 shadow-xl md:shadow-none">
+              <div className="p-3.5 border-b border-[#E2E0D8] space-y-2.5 bg-white">
+                {/* Crude Network Filter Pills */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => setActiveFamilies(['ikl', 'druzba'])}
+                    className={`px-3 py-1.5 rounded-full border text-xs font-medium transition cursor-pointer ${
+                      activeFamilies.length === 2
+                        ? 'border-[#14181F] bg-[#14181F] text-white'
+                        : 'border-[#E2E0D8] bg-white text-[#5A6472] hover:text-[#14181F]'
+                    }`}
+                  >
+                    All Crude
+                  </button>
+                  {[
+                    { id: 'ikl', label: 'IKL', color: '#1D4ED8' },
+                    { id: 'druzba', label: 'Družba', color: '#B45309' },
+                  ].map((fam) => {
+                    const enabled = activeFamilies.includes(fam.id);
+                    return (
+                      <button
+                        key={fam.id}
+                        onClick={() => toggleFamily(fam.id)}
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-full border text-xs font-medium transition cursor-pointer ${
+                          enabled
+                            ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                            : 'border-[#E2E0D8] bg-white text-[#5A6472] hover:text-[#14181F]'
+                        }`}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-full"
+                          style={{
+                            backgroundColor: enabled ? '#FFFFFF' : fam.color,
+                          }}
+                        />
+                        <span>{fam.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Search Box */}
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-[#5A6472] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search ID, parcel, corridor..."
+                    className="w-full rounded border border-[#E2E0D8] bg-[#F7F6F2] pl-8 pr-2.5 py-1.5 text-xs text-[#14181F] placeholder:text-[#8E98A4] focus:outline-none focus:border-[#1D4ED8] focus:bg-white"
+                  />
+                </div>
+
+                {/* Hotspot Priority + Status Tabs */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => setHotspotsOnly((v) => !v)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-medium transition cursor-pointer ${
+                      hotspotsOnly
+                        ? 'border-[#B45309] bg-amber-50 text-[#B45309]'
+                        : 'border-[#E2E0D8] bg-white text-[#5A6472] hover:text-[#14181F]'
+                    }`}
+                  >
+                    <Flame className="w-3 h-3" />
+                    <span>Hotspots</span>
+                  </button>
+
+                  <div className="flex-1 grid grid-cols-4 gap-0.5 bg-[#F7F6F2] border border-[#E2E0D8] p-0.5 rounded text-[11px]">
+                    {[
+                      { id: 'all', label: 'All' },
+                      { id: 'action', label: 'Open' },
+                      { id: 'dispatched', label: 'Sent' },
+                      { id: 'cleared', label: 'Clear' },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setStatusFilter(tab.id)}
+                        className={`py-0.5 rounded font-medium transition cursor-pointer ${
+                          statusFilter === tab.id
+                            ? 'bg-white text-[#14181F] shadow-2xs'
+                            : 'text-[#5A6472] hover:text-[#14181F]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Scrollable Feed */}
+              <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
+                <div>
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472] mb-2">
+                    Detections ({filteredObstructions.length})
+                  </h2>
+
+                  <div className="space-y-2">
+                    {filteredObstructions.map((obs) => {
+                      const active = obs.id === selectedObstructionId;
+                      const badge =
+                        obs.status === 'cleared'
+                          ? { text: 'Verified', cls: SEVERITY_BADGE.verified }
+                          : obs.status === 'dispatched' || obs.status === 'patrol'
+                          ? { text: 'Dispatched', cls: 'bg-blue-50 text-[#1D4ED8] border-blue-200' }
+                          : obs.severity === 'critical'
+                          ? { text: 'Critical', cls: SEVERITY_BADGE.critical }
+                          : obs.severity === 'warning'
+                          ? { text: 'Warning', cls: SEVERITY_BADGE.warning }
+                          : { text: 'Review', cls: SEVERITY_BADGE.review };
+
+                      return (
+                        <button
+                          key={obs.id}
+                          onClick={() => handleSelectObstruction(obs.id)}
+                          className={`w-full text-left p-2.5 rounded-md border transition cursor-pointer ${
+                            active
+                              ? 'border-[#1D4ED8] bg-white ring-1 ring-[#1D4ED8]/20'
+                              : 'border-[#E2E0D8] bg-white hover:border-[#1D4ED8]/45'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-xs font-semibold text-[#14181F]">
+                              {obs.id}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.cls}`}
+                            >
+                              {badge.text}
+                            </span>
+                          </div>
+                          <div className="text-xs text-[#5A6472] mt-1">
+                            Clearance:{' '}
+                            <span className="font-mono font-medium text-[#14181F]">
+                              {obs.distanceFromPipeMeters}m
+                            </span>
+                          </div>
+                          <div className="text-[11px] font-mono text-[#5A6472] mt-0.5 truncate">
+                            Parcel: {obs.cadastralParcel}
+                          </div>
+                        </button>
+                      );
+                    })}
+
+                    {filteredObstructions.length === 0 && (
+                      <div className="text-xs text-[#5A6472] text-center py-6 border border-dashed border-[#E2E0D8] rounded-md bg-white">
+                        No detections match current filters.
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Corridors List */}
+                <div>
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472] mb-2">
+                    Monitored Corridors ({visiblePipelines.length})
+                  </h2>
+                  <div className="space-y-1.5">
+                    {visiblePipelines.map((pipe) => (
+                      <button
+                        key={pipe.id}
+                        onClick={() => handleFocusPipeline(pipe)}
+                        className="w-full text-left px-2.5 py-2 rounded-md border border-[#E2E0D8] bg-white hover:border-[#1D4ED8]/50 transition flex items-center justify-between gap-2 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className="w-3 h-1 rounded-full shrink-0"
+                            style={{ backgroundColor: pipe.color || '#1D4ED8' }}
+                          />
+                          <div className="min-w-0">
+                            <div className="text-xs font-medium text-[#14181F] truncate">
+                              {pipe.name}
+                            </div>
+                            <div className="text-[10px] text-[#5A6472] truncate">
+                              {pipe.operator} · {pipe.protectionRadiusMeters}m buffer
+                            </div>
+                          </div>
+                        </div>
+                        <Navigation className="w-3.5 h-3.5 text-[#5A6472] shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </aside>
+          )}
+
+          {/* Isolated Map Area */}
+          <main className="flex-1 relative min-w-0 h-full isolate z-0 overflow-hidden">
+            <PipelineMap
+              pipelines={visiblePipelines}
+              terminals={PIPELINE_TERMINALS}
+              hotspots={HOTSPOT_ZONES}
+              obstructions={filteredObstructions}
+              selectedObstructionId={selectedObstructionId}
+              onSelectObstruction={handleSelectObstruction}
+              basemap={basemap}
+              showCorridorBuffer={showCorridorBuffer}
+              showHotspots={showHotspots}
+              showTerminals={showTerminals}
+              flyToTarget={flyToTarget}
+            />
+
+            {/* Crisp Daylight Floating Map Controls */}
+            <div className="absolute top-3 left-3 right-3 z-[400] flex flex-wrap items-center gap-2 pointer-events-none">
+              <div className="pointer-events-auto flex items-center bg-white border border-[#E2E0D8] rounded-md p-0.5 shadow-sm">
+                {[
+                  { id: 'cartographic', label: 'Cartographic' },
+                  { id: 'orthophoto', label: 'Orthophoto' },
+                  { id: 'topo', label: 'Topo' },
+                ].map((b) => (
+                  <button
+                    key={b.id}
+                    onClick={() => setBasemap(b.id)}
+                    className={`px-2.5 py-1 rounded text-[11px] font-medium transition cursor-pointer ${
+                      basemap === b.id
+                        ? 'bg-[#1D4ED8] text-white'
+                        : 'text-[#5A6472] hover:text-[#14181F]'
+                    }`}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => setShowCorridorBuffer((v) => !v)}
+                className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
+                  showCorridorBuffer
+                    ? 'border-[#1D4ED8] bg-white text-[#1D4ED8]'
+                    : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Corridor Buffer</span>
+              </button>
+
+              <button
+                onClick={() => setShowHotspots((v) => !v)}
+                className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
+                  showHotspots
+                    ? 'border-[#B45309] bg-white text-[#B45309]'
+                    : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
+                }`}
+              >
+                <Flame className="w-3.5 h-3.5" />
+                <span>Hotspots</span>
+              </button>
+
+              <button
+                onClick={() => setShowTerminals((v) => !v)}
+                className={`pointer-events-auto px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
+                  showTerminals
+                    ? 'border-[#14181F] bg-white text-[#14181F]'
+                    : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
+                }`}
+              >
+                Terminals
+              </button>
+
+              <button
+                onClick={handleResetView}
+                className="pointer-events-auto px-2.5 py-1.5 rounded-md border border-[#E2E0D8] bg-white hover:bg-[#F7F6F2] text-[11px] font-medium text-[#14181F] shadow-sm cursor-pointer"
+              >
+                Fit CZ Network
+              </button>
+            </div>
+
+            {/* Clean Legend */}
+            <div className="absolute bottom-4 left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Critical
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Warning
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8]" /> Dispatched
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#15803D]" /> Verified
+              </span>
+            </div>
+          </main>
+
+          {/* Right Obstruction Inspector */}
+          {selectedObstruction && (
+            <ObstructionInspector
+              obstruction={selectedObstruction}
+              onClose={() => setSelectedObstructionId(null)}
+              onDispatchNotification={handleDispatchNotification}
+              onMarkCleared={handleMarkCleared}
+              onAttachPermit={handleAttachPermit}
+              onAdvanceStage={handleAdvanceStage}
+            />
+          )}
+        </div>
+      )}
+
+      <ImportGisModal
+        isOpen={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImportPipelines={handleImportPipelines}
+      />
+
+      <AuditReportModal
+        isOpen={auditOpen}
+        onClose={() => setAuditOpen(false)}
+        obstructions={obstructions}
+        onFocusObstruction={handleSelectObstruction}
+      />
+
+      {toast && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[1500] max-w-md flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#14181F] text-white text-xs shadow-xl border border-[#2D3440]">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{toast.message}</span>
+        </div>
+      )}
+    </div>
+  );
+}
