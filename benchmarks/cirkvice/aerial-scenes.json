@@ -1,0 +1,114 @@
+{
+  "grid": {
+    "crs": "EPSG:32633",
+    "bounds": [
+      522450,
+      5531180,
+      525400,
+      5534250
+    ],
+    "width": 1475,
+    "height": 1535
+  },
+  "scenes": [
+    {
+      "kind": "RGB",
+      "year": 2017,
+      "capture_date": "2017-05-19",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2017&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "440cd3504692e603309e1972b46854401c8169caa8be2339c8026b37aed35149",
+      "local_path": "rgb-2017.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2017,
+      "capture_date": "2017-05-19",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2017&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "e2fb745b5380ffd3a4e4b41313d025ac1c4a4b28f6bf106b086cbceb3f667e47",
+      "local_path": "cir-2017.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2019,
+      "capture_date": "2019-06-09",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "3aaac97497b7e6691cba00f91264a47b3419a376fd1ef677f00fc05fb4448b30",
+      "local_path": "rgb-2019.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2019,
+      "capture_date": "2019-06-09",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "1b1c9c3a6bfd4cbe30064bba759c74cb6e519cb790f8941aa93c12f6fa1f30b0",
+      "local_path": "cir-2019.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2021,
+      "capture_date": "2021-05-10",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "ccfc2edf5b7449e9a6ce27667f2558e8800d271a5ba9bc51fb91e395923bed17",
+      "local_path": "rgb-2021.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2021,
+      "capture_date": "2021-05-10",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "9444dfe814aa5a073d6f52048314b33cd6fb23efa2d5784ab9f4e98f7828ac04",
+      "local_path": "cir-2021.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2023,
+      "capture_date": "2023-05-29",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "9633a6405ee06311c676489ca68e05ad7a2cc3a6005d5440c8a0a5d41e372cae",
+      "local_path": "rgb-2023.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2023,
+      "capture_date": "2023-05-29",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "513a16b7151750722705f91da3c781a51c5a5aaa85327ae1f94d539f4f68dbd8",
+      "local_path": "cir-2023.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2025,
+      "capture_date": "2025-06-21",
+      "url": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "3a93ef76cfb8197fa8f3468593b45cacec57406bd99c6957864527010f8278bc",
+      "local_path": "rgb-2025.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2025,
+      "capture_date": "2025-06-21",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025&STYLES=&SRS=EPSG%3A32633&BBOX=522450%2C5531180%2C525400%2C5534250&WIDTH=1475&HEIGHT=1535&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "277aef289ca6e418b436e4aa28061fef5301a81186c8f5360eaa4783de838dc5",
+      "local_path": "cir-2025.png"
+    }
+  ],
+  "map_sheets": [
+    "KUTH12",
+    "KUTH13",
+    "KUTH22",
+    "KUTH23"
+  ],
+  "capture_metadata_url": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/13",
+  "source_credit": "© Zeměměřický úřad / ČÚZK",
+  "cir_terms": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-WMS-ORTOCIR"
+}

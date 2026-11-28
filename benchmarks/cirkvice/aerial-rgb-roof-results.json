@@ -1,0 +1,79 @@
+{
+  "source": "ČÚZK archive and current orthophotos",
+  "capture_dates": {
+    "2019": "2019-06-09",
+    "2021": "2021-05-10",
+    "2023": "2023-05-29",
+    "2025": "2025-06-21"
+  },
+  "thresholds": {
+    "before_min_excess_green": 0.05,
+    "after_max_excess_green": 0.025,
+    "repeat_max_excess_green": 0.04,
+    "minimum_delta": 0.04,
+    "smoothing_m": 2.5,
+    "opening_radius_m": 1.25,
+    "minimum_component_m2": 25
+  },
+  "scope": "Pilot with two documented building windows and two nearby stable roof groups. Other pixels were not ground-truthed. It screens vegetation-to-nongreen change, which can include roofs and other surfaces.",
+  "windows": [
+    {
+      "window": "south",
+      "bounds_epsg4326": [
+        15.3338,
+        49.9405,
+        15.3365,
+        49.9425
+      ],
+      "pixel_step_m": [
+        0.29660783014126413,
+        0.2768761792198021
+      ],
+      "target": "building_main",
+      "control": "roof_control_main",
+      "2023_single": {
+        "coverage": {
+          "building_main": 0.9997607083034219,
+          "roof_control_main": 0.0
+        },
+        "unlabelled_fraction_flagged": 0.04656673273388473
+      },
+      "2025_confirmation": {
+        "coverage": {
+          "building_main": 0.9997607083034219,
+          "roof_control_main": 0.0
+        },
+        "unlabelled_fraction_flagged": 0.03775131214144972
+      }
+    },
+    {
+      "window": "rail",
+      "bounds_epsg4326": [
+        15.3287,
+        49.9437,
+        15.3327,
+        49.9466
+      ],
+      "pixel_step_m": [
+        0.4300816258049458,
+        0.41015594088400736
+      ],
+      "target": "building_cluster",
+      "control": "roof_control_cluster",
+      "2023_single": {
+        "coverage": {
+          "building_cluster": 0.8370337477797514,
+          "roof_control_cluster": 0.0
+        },
+        "unlabelled_fraction_flagged": 0.03031907952809696
+      },
+      "2025_confirmation": {
+        "coverage": {
+          "building_cluster": 0.8361456483126111,
+          "roof_control_cluster": 0.0
+        },
+        "unlabelled_fraction_flagged": 0.011983712129934525
+      }
+    }
+  ]
+}

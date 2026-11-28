@@ -6,6 +6,7 @@ import hashlib
 from io import BytesIO
 import json
 import math
+import os
 import subprocess
 
 import numpy as np
@@ -39,8 +40,8 @@ def geometry_on_grid(geometry, size, transform, crs):
                          size, transform, invert=True)
 
 
-def tiles():
-    left, bottom, right, top = transform_bounds("EPSG:4326", WEB_CRS, *BOUNDS)
+def tiles(bounds=BOUNDS):
+    left, bottom, right, top = transform_bounds("EPSG:4326", WEB_CRS, *bounds)
     for y in range(math.floor((HALF_WORLD - top) / TILE_METERS),
                    math.ceil((HALF_WORLD - bottom) / TILE_METERS)):
         for x in range(math.floor((left + HALF_WORLD) / TILE_METERS),
@@ -50,9 +51,9 @@ def tiles():
             yield x, y, transform
 
 
-def download_tile(x, y, year, offline):
+def download_tile(x, y, year, offline, cache_root=CACHE):
     url = f"{EOX}/s2cloudless-{year}_3857/default/g/{ZOOM}/{y}/{x}.jpg"
-    path = CACHE / "eox" / f"{ZOOM}-{x}-{y}-{year}.jpg"
+    path = cache_root / "eox" / f"{ZOOM}-{x}-{y}-{year}.jpg"
     if not path.exists():
         if offline:
             raise FileNotFoundError(path)
@@ -65,30 +66,34 @@ def download_tile(x, y, year, offline):
     return path, url
 
 
-def baseline(offline):
-    cache = CACHE / "eox"
+def baseline(offline, *, bounds=BOUNDS, geometry=None, years=YEARS, before_year=2021,
+             cache_root=CACHE, tile_manifest=HERE / "annual-manifest.json"):
+    cache = cache_root / "eox"
     cache.mkdir(parents=True, exist_ok=True)
     results = []
     manifest = []
-    for x, y, transform in tiles():
-        corridor = geometry_on_grid(corridor_geometry(), (SIZE, SIZE), transform, WEB_CRS)
+    if geometry is None:
+        geometry = corridor_geometry()
+    for x, y, transform in tiles(bounds):
+        corridor = geometry_on_grid(geometry, (SIZE, SIZE), transform, WEB_CRS)
         rgba = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
         rgba[:, :, 3] = 255 * corridor
         mask_path = cache / f"{ZOOM}-{x}-{y}-mask.rgba"
         mask_path.write_bytes(rgba.tobytes())
         paths = []
-        for year in YEARS:
-            path, url = download_tile(x, y, year, offline)
+        for year in years:
+            path, url = download_tile(x, y, year, offline, cache_root)
             raw_path = path.with_suffix(".rgba")
             with Image.open(path) as image:
                 raw_path.write_bytes(image.convert("RGBA").tobytes())
             paths.append(raw_path)
             manifest.append({"year": year, "x": x, "y": y, "zoom": ZOOM, "url": url,
                              "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                             "cache": path.relative_to(HERE).as_posix()})
+                             "cache": path.relative_to(tile_manifest.parent).as_posix()})
         process = subprocess.run(
             ["node", str(HERE / "dashboard.mjs"), str(mask_path), *map(str, paths)],
             check=True, capture_output=True, text=True,
+            env={**os.environ, "PO_BENCHMARK_BASELINE_YEAR": str(before_year)},
         )
         rows = json.loads(process.stdout)
         for row in rows:
@@ -96,7 +101,7 @@ def baseline(offline):
                 row[method] = np.frombuffer(base64.b64decode(row[method]), dtype=np.uint8)
                 row[method] = row[method].reshape(SIZE, SIZE).astype(bool)
         results.append((transform, rows))
-    write_json(HERE / "annual-manifest.json", manifest)
+    write_json(tile_manifest, manifest)
     return results
 
 

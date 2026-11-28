@@ -1,0 +1,199 @@
+{
+  "bounds_epsg4326": [
+    15.306,
+    49.932,
+    15.355,
+    49.973
+  ],
+  "records": [
+    {
+      "file": "ortho-2018.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2018&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "f8690b2ae8f4edc1618051c14bcaab601f5e70c85de035dadbc6dca3dee383d6",
+      "nonblank": false
+    },
+    {
+      "file": "ortho-2019.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "17bf0f7077e3817ddd77d71843611faeb0398f1228900b6acb3fa37b7aaf387b",
+      "nonblank": true
+    },
+    {
+      "file": "ortho-2020.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2020&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "f8690b2ae8f4edc1618051c14bcaab601f5e70c85de035dadbc6dca3dee383d6",
+      "nonblank": false
+    },
+    {
+      "file": "ortho-2021.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "184f20153e5a6323f635073edd76c406732361a797e1403ecef18bdad5cca9e3",
+      "nonblank": true
+    },
+    {
+      "file": "ortho-2022.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2022&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "f8690b2ae8f4edc1618051c14bcaab601f5e70c85de035dadbc6dca3dee383d6",
+      "nonblank": false
+    },
+    {
+      "file": "ortho-2023.jpg",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "b0536a501a9b8665a26789669f49ce5a8db1b268376c74e17043f7448219ef0a",
+      "nonblank": true
+    },
+    {
+      "file": "ortho-2025.jpg",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=15.306%2C49.932%2C15.355%2C49.973&WIDTH=1500&HEIGHT=1960&FORMAT=image%2Fjpeg",
+      "sha256": "314db8d0e1cb9c956afda73a54bdd2a328e49242b0d1fa5c0f2aaef5e5ed0d49",
+      "nonblank": true
+    },
+    {
+      "file": "Metadata-13.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/13/query?f=geojson&where=1%3D1&geometry=15.306%2C49.932%2C15.355%2C49.973&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SM5%2Cdatum_aktualizace&returnGeometry=true",
+      "sha256": "eede3fd1f4e264be4b798a2cc8e8b6bacce890e39f1cef087cf6a947cb3d8386"
+    },
+    {
+      "file": "Metadata-12.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/12/query?f=geojson&where=1%3D1&geometry=15.306%2C49.932%2C15.355%2C49.973&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SM5%2CDATUM_AKTUALIZACE%2CROK_AKTUALIZACE&returnGeometry=true",
+      "sha256": "8defc5c8e0ddc1d5afaff849dffb17597e162eaa545d384f2df03648cdae2573"
+    },
+    {
+      "file": "RUIAN-3.json",
+      "source": "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer/3/query?f=geojson&where=1%3D1&geometry=15.306%2C49.932%2C15.355%2C49.973&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=kod%2Cdokonceni%2Cplatiod%2Czpusobvyuzitikod&returnGeometry=true",
+      "sha256": "e7e73cf2dba17f2e0bdd78856478d08208d900b630c28b36620c4419260481a3"
+    },
+    {
+      "file": "rail-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.3287%2C49.9437%2C15.3327%2C49.9466&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "2fcc1d0da43da23f80763aa8b288e70c975997c3fa8725f22fcb791947bd5b4d",
+      "nonblank": true
+    },
+    {
+      "file": "rail-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.3287%2C49.9437%2C15.3327%2C49.9466&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "3c9f6d249cf51355c74cc4f2f9feb61bebe415ed2f02c65aa29b01365448de7b",
+      "nonblank": true
+    },
+    {
+      "file": "rail-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.3287%2C49.9437%2C15.3327%2C49.9466&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "ae77dce42cffa1a44fcae5352632bc0b2fc7585a160c6612066d75de2370c54f",
+      "nonblank": true
+    },
+    {
+      "file": "rail-2025.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=15.3287%2C49.9437%2C15.3327%2C49.9466&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "0f8f24986f2b48bdb047237d4202b8e2fdabd8b2cba38205f11fc369a0a9a1c6",
+      "nonblank": true
+    },
+    {
+      "file": "south-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.3338%2C49.9405%2C15.3365%2C49.9425&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "0fdecf039d66c5e76ab9124dea6c97508904fb188c59b428f290819ef65416c5",
+      "nonblank": true
+    },
+    {
+      "file": "south-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.3338%2C49.9405%2C15.3365%2C49.9425&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "b63fa77f4bb731c56b47b85444a70f79a2848ee6f9e464e123afb997b1e99ea5",
+      "nonblank": true
+    },
+    {
+      "file": "south-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.3338%2C49.9405%2C15.3365%2C49.9425&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "c7787f439d2f8faf9f0c215cb1da84c5dcb8e790f3e02a25bcff339f75dc7378",
+      "nonblank": true
+    },
+    {
+      "file": "south-2025.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=15.3338%2C49.9405%2C15.3365%2C49.9425&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "ff92f4378250037dfd949a6458761226b38dde797246058ad9087be2ba286438",
+      "nonblank": true
+    },
+    {
+      "file": "far_south-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.3425%2C49.9389%2C15.344%2C49.9399&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "6b5c08f2bfe3f42b8458d924ef0466d5066810db1921e3adb5c4722d22fe48f4",
+      "nonblank": true
+    },
+    {
+      "file": "far_south-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.3425%2C49.9389%2C15.344%2C49.9399&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "46f3585ac34970a1255e908831555c3b4e7950b895ea52f9bdbaad3e41d2e875",
+      "nonblank": true
+    },
+    {
+      "file": "far_south-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.3425%2C49.9389%2C15.344%2C49.9399&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "72f907568d26ea0135152423536793998396d131ce422094a2aa57ef511bc414",
+      "nonblank": true
+    },
+    {
+      "file": "far_south-2025.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=15.3425%2C49.9389%2C15.344%2C49.9399&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "094867ba9d0dc399043a77c0226360e5a2199d109b9451ec6ad664acac5fce6a",
+      "nonblank": true
+    },
+    {
+      "file": "north-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.3134%2C49.9515%2C15.325%2C49.9584&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "f40bb0e16e949c1268d6106d64373e70376c10e1991bafe87085f2fc2c801f71",
+      "nonblank": true
+    },
+    {
+      "file": "north-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.3134%2C49.9515%2C15.325%2C49.9584&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "d5b00f715460c10feb220c1e1db7670e64ab7bf6c927866131c78f948bdb219e",
+      "nonblank": true
+    },
+    {
+      "file": "north-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.3134%2C49.9515%2C15.325%2C49.9584&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "50e7d0b93f746a7e72a846972636406f811ee0051af3cf448b5488aae387c495",
+      "nonblank": true
+    },
+    {
+      "file": "north-2025.png",
+      "source": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A4326&BBOX=15.3134%2C49.9515%2C15.325%2C49.9584&WIDTH=700&HEIGHT=750&FORMAT=image%2Fpng",
+      "sha256": "bafa3ea474dfb0aec6bad2034d31a61202e37385b70ee65cb3abe2feb44588a3",
+      "nonblank": true
+    },
+    {
+      "file": "mid-route-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.323%2C49.9405%2C15.336%2C49.9514&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "10cac6c276dec0d17136c49d0980f1a76442aed04136fbad565143797e43adf4",
+      "nonblank": true
+    },
+    {
+      "file": "mid-route-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.323%2C49.9405%2C15.336%2C49.9514&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "4c59694798ee73fbd348b5f5e450f36915eee616769fc3545146e4b86b12d47e",
+      "nonblank": true
+    },
+    {
+      "file": "mid-route-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.323%2C49.9405%2C15.336%2C49.9514&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "797cc558249243eab79da13386988a568468a8d586895503e31400ed1102c2f0",
+      "nonblank": true
+    },
+    {
+      "file": "south-route-2019.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A4326&BBOX=15.3288%2C49.9327%2C15.3539%2C49.945&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "b69846ece0e42529ab484736705735bd4ae50e76d174a013ec0fca5183b35475",
+      "nonblank": true
+    },
+    {
+      "file": "south-route-2021.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A4326&BBOX=15.3288%2C49.9327%2C15.3539%2C49.945&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "76d3362b0cd3514c5a1b1ec0788bc9eac3aefa4ef8340ad685985232d7a0bb0c",
+      "nonblank": true
+    },
+    {
+      "file": "south-route-2023.png",
+      "source": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A4326&BBOX=15.3288%2C49.9327%2C15.3539%2C49.945&WIDTH=900&HEIGHT=910&FORMAT=image%2Fpng",
+      "sha256": "d20cf4b057ec9fccddbd1e7cdef595156ae3d841aea570c46d4369b6384682f2",
+      "nonblank": true
+    }
+  ]
+}

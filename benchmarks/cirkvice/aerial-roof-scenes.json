@@ -1,0 +1,114 @@
+{
+  "grid": {
+    "crs": "EPSG:32633",
+    "bounds": [
+      523810,
+      5532030,
+      524220,
+      5532390
+    ],
+    "width": 820,
+    "height": 720
+  },
+  "scenes": [
+    {
+      "kind": "RGB",
+      "year": 2017,
+      "capture_date": "2017-05-19",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2017&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "fb61c9d8498ff980821568ea789d82f6cee8369b99557e6a2a5c3770497caf2e",
+      "local_path": "roof-rgb-2017.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2017,
+      "capture_date": "2017-05-19",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2017&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "2c810a89c62d45ec5b066ada5e298fbfed47efbac5e9ef1df137b8a5f0f286e7",
+      "local_path": "roof-cir-2017.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2019,
+      "capture_date": "2019-06-09",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "7e013b950208cd1324032d884a20a0ac650784c4c4e6ab01f884a8f1b4375550",
+      "local_path": "roof-rgb-2019.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2019,
+      "capture_date": "2019-06-09",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2019&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "d489b0c38cdb9e495a39875ad897759f20319238606f3b3b4d0dd5251144f50e",
+      "local_path": "roof-cir-2019.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2021,
+      "capture_date": "2021-05-10",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "becdf53cd330559271b1928369511cff4d2b69f6aa84dd235d4c05bcd5f91802",
+      "local_path": "roof-rgb-2021.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2021,
+      "capture_date": "2021-05-10",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2021&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "d3b1f4d8e591f9d1d981583abb102c9d022429c3e03bac98cbd9c503ebda7844",
+      "local_path": "roof-cir-2021.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2023,
+      "capture_date": "2023-05-29",
+      "url": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "e31f7e06641e0f8119eb6b05f71817f198b1d712ac82c9a0043059552b6a1098",
+      "local_path": "roof-rgb-2023.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2023,
+      "capture_date": "2023-05-29",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2023&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "5633b0bed7c869330b9b156342dfcfd0e0551b89109a458fd6ed923e348b602e",
+      "local_path": "roof-cir-2023.png"
+    },
+    {
+      "kind": "RGB",
+      "year": 2025,
+      "capture_date": "2025-06-21",
+      "url": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=0&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "56e74f1402f4707086f24801e0d2717900d539aec6f55d094ea6099c9251374b",
+      "local_path": "roof-rgb-2025.png"
+    },
+    {
+      "kind": "CIR",
+      "year": 2025,
+      "capture_date": "2025-06-21",
+      "url": "https://geoportal.cuzk.gov.cz/geoserver/wms_ortofoto_cir/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=2025&STYLES=&SRS=EPSG%3A32633&BBOX=523810%2C5532030%2C524220%2C5532390&WIDTH=820&HEIGHT=720&FORMAT=image%2Fpng",
+      "usable": true,
+      "sha256": "afc08f010c2fad3e0d5e554634986a02cede1514aa491cd3da95ea7a997152c7",
+      "local_path": "roof-cir-2025.png"
+    }
+  ],
+  "map_sheets": [
+    "KUTH12",
+    "KUTH13",
+    "KUTH22",
+    "KUTH23"
+  ],
+  "capture_metadata_url": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/13",
+  "source_credit": "© Zeměměřický úřad / ČÚZK",
+  "cir_terms": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-WMS-ORTOCIR"
+}

@@ -1,0 +1,142 @@
+{
+  "sources": {
+    "roadworks_start": "https://kraje.rsd.cz/stredocesky/blog/2021/06/28/ve-stavbe-i-38-cirkvice-obchvat-pokracujeme-podle-harmonogramu/",
+    "roadworks_2021_progress": "https://kraje.rsd.cz/stredocesky/blog/2021/12/15/i-38-cirkvice-obchvat-pred-zimou/",
+    "relocation_milestone": "https://mero.cz/en/the-druzhba-crude-oil-pipeline-is-back-in-full-operation/",
+    "bypass_opening": "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Zprovoznujeme-obchvat-obce-Cirkvice-na-silnici-I-3",
+    "archive_metadata": "https://ags.cuzk.gov.cz/arcgis/rest/services/Metadata/MapServer/13",
+    "archive_service": "https://geoportal.cuzk.gov.cz/WMS_ORTOFOTO_ARCHIV/WMService.aspx",
+    "current_orthophoto": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer",
+    "czech_orthophoto_terms": "https://ags.cuzk.gov.cz/opendata/",
+    "ruian_registry": "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer/3"
+  },
+  "aerial_credit": "© Zeměměřický úřad / ČÚZK",
+  "captures": [
+    {
+      "date": "2019-06-09",
+      "event": "ČÚZK shows unpaved land along the retained alignment. Paving is already visible in the legacy northern reach."
+    },
+    {
+      "date": "2020-11",
+      "event": "ŘSD reports project construction beginning in November, with preparation through January."
+    },
+    {
+      "date": "2021-05-10",
+      "event": "ČÚZK shows earthworks on retained main alignment. The broader archive crop also includes map sheets captured on 9 May."
+    },
+    {
+      "date": "2021-11-15",
+      "event": "MERO reports resumed operation after relocation. This milestone concerns simultaneous works and does not date construction disturbances in individual pixels."
+    },
+    {
+      "date": "2022-10-25",
+      "event": "Ministry of Transport confirms bypass open to traffic."
+    },
+    {
+      "date": "2023-05-29",
+      "event": "ČÚZK shows new pavement. The main new roof is complete in plan view, and construction of the three-home cluster is visible."
+    },
+    {
+      "date": "2025-06-21",
+      "event": "ČÚZK shows retained road and all selected new roofs present."
+    }
+  ],
+  "geometry": {
+    "road": "Existing 20 m centerline buffer from cases.json in the sibling benchmark. Clipped to visually confirmed new alignment and the dashboard's approximate public route buffer. Approximate work footprint, wider than finished pavement.",
+    "road_north_south": "Nonoverlapping split of the primary footprint at latitude 49.94295; represent different adjacent land cover and construction geometry.",
+    "controls": "Two independently reviewed interior arable polygons within the dashboard buffer. They are on separate sides of the rail/road alignment. At four aerial dates they show crop/soil differences without visible structures. The legacy remote field is outside the buffer and can be used only in a diagnostic.",
+    "roofs": "Exact public RÚIAN structure polygons. Registry date is an administrative completion, not the first date a roof or earthwork should be visible in satellite data. Matched roof controls are visually present in all four dated aerial exports."
+  },
+  "ruian_records": {
+    "building_main": [
+      {
+        "id": 119311844,
+        "completion": "2023-01-31",
+        "valid_from": "2026-01-13"
+      }
+    ],
+    "building_cluster": [
+      {
+        "id": 121045501,
+        "completion": "2023-09-01",
+        "valid_from": "2026-01-13"
+      },
+      {
+        "id": 121045650,
+        "completion": "2023-09-01",
+        "valid_from": "2026-01-13"
+      },
+      {
+        "id": 121045391,
+        "completion": "2023-09-01",
+        "valid_from": "2026-01-13"
+      }
+    ],
+    "building_late": [
+      {
+        "id": 149863071,
+        "completion": "2024-12-01",
+        "valid_from": "2026-01-13"
+      }
+    ],
+    "roof_control_main": [
+      {
+        "id": 11303182,
+        "completion": "1980-12-31",
+        "valid_from": "2023-12-22"
+      },
+      {
+        "id": 11303115,
+        "completion": "1980-12-31",
+        "valid_from": "2023-12-22"
+      },
+      {
+        "id": 11303654,
+        "completion": "2000-12-31",
+        "valid_from": "2023-12-22"
+      }
+    ],
+    "roof_control_cluster": [
+      {
+        "id": 11302143,
+        "completion": "1945-12-31",
+        "valid_from": "2023-12-22"
+      },
+      {
+        "id": 11301724,
+        "completion": "1945-12-31",
+        "valid_from": "2023-12-22"
+      }
+    ]
+  },
+  "query_bounding_box": [
+    15.306,
+    49.932,
+    15.355,
+    49.973
+  ],
+  "registry_count_in_query": 1641,
+  "registry_count_intersecting_dashboard_buffer": 164,
+  "orthophoto_map_sheets": [
+    "KUTH11",
+    "KUTH12",
+    "KUTH13",
+    "KUTH14",
+    "KUTH21",
+    "KUTH22",
+    "KUTH23",
+    "KUTH24"
+  ],
+  "download_log": "download-sources.json",
+  "local_visual_checks": [
+    "mid-route-evidence.jpg",
+    "south-route-evidence.jpg",
+    "north-evidence.jpg",
+    "rail-evidence.jpg",
+    "south-evidence.jpg",
+    "far_south-evidence.jpg",
+    "rail-stable-verified.jpg",
+    "south-stable-verified.jpg",
+    "controls-final.jpg"
+  ]
+}

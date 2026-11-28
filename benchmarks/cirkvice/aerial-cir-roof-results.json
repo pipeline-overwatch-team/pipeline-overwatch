@@ -1,0 +1,392 @@
+[
+  {
+    "year": 2021,
+    "method": "RGB new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 2,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2021,
+    "method": "CIR new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 1,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2021,
+    "method": "RGB and CIR compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 0,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2023,
+    "method": "RGB new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.04154518950437318,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 1,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2023,
+    "method": "CIR new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": true,
+        "candidate_fraction": 0.7128279883381924,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 3,
+    "false_control_alerts": 0,
+    "target_alert": true
+  },
+  {
+    "year": 2023,
+    "method": "RGB and CIR compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.04154518950437318,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 1,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2025,
+    "method": "RGB new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 0,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2025,
+    "method": "CIR new compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": true,
+        "candidate_fraction": 0.7725947521865889,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 2,
+    "false_control_alerts": 0,
+    "target_alert": true
+  },
+  {
+    "year": 2025,
+    "method": "RGB and CIR compact darkness",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 0,
+    "false_control_alerts": 0,
+    "target_alert": false
+  },
+  {
+    "year": 2025,
+    "method": "CIR repeat",
+    "footprints": {
+      "11302763": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 131.3
+      },
+      "11303131": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 124.4
+      },
+      "11303280": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 143.1
+      },
+      "11303654": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 158.0
+      },
+      "11302119": {
+        "alert": false,
+        "candidate_fraction": 0.0,
+        "area_m2": 241.9
+      },
+      "119311844": {
+        "alert": true,
+        "candidate_fraction": 0.6341107871720116,
+        "area_m2": 343.2
+      }
+    },
+    "candidate_components": 2,
+    "false_control_alerts": 0,
+    "target_alert": true
+  }
+]

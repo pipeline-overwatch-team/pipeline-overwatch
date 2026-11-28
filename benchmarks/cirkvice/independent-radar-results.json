@@ -1,0 +1,788 @@
+{
+  "before": {
+    "raw": {
+      "roadworks": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.013626834381551363,
+        "largest": 0.0660377358490566
+      },
+      "road_north": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-06-25",
+        "mean": 0.02037037037037037,
+        "largest": 0.18333333333333332
+      },
+      "road_south": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.010964912280701754,
+        "largest": 0.03289473684210526
+      },
+      "arable_east": {
+        "hits": 8,
+        "scored": 18,
+        "first": "2020-06-13",
+        "mean": 0.1620847651775487,
+        "largest": 0.4845360824742268
+      },
+      "arable_west": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-06-01",
+        "mean": 0.01785714285714286,
+        "largest": 0.15476190476190477
+      },
+      "building_main": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "local_ridge": {
+      "roadworks": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-09-05",
+        "mean": 0.08149895178197065,
+        "largest": 0.16037735849056603
+      },
+      "road_north": {
+        "hits": 2,
+        "scored": 18,
+        "first": "2020-06-13",
+        "mean": 0.05555555555555555,
+        "largest": 0.38333333333333336
+      },
+      "road_south": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-09-05",
+        "mean": 0.09173976608187134,
+        "largest": 0.2236842105263158
+      },
+      "arable_east": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.004581901489117984,
+        "largest": 0.061855670103092786
+      },
+      "arable_west": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-07-19",
+        "mean": 0.03835978835978836,
+        "largest": 0.30952380952380953
+      },
+      "building_main": {
+        "hits": 4,
+        "scored": 18,
+        "first": "2020-06-13",
+        "mean": 0.2222222222222222,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 2,
+        "scored": 18,
+        "first": "2020-06-25",
+        "mean": 0.1111111111111111,
+        "largest": 1.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "ridge_repeat": {
+      "roadworks": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.04467258601553829,
+        "largest": 0.10849056603773585
+      },
+      "road_north": {
+        "hits": 1,
+        "scored": 17,
+        "first": "2020-06-25",
+        "mean": 0.023529411764705882,
+        "largest": 0.31666666666666665
+      },
+      "road_south": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.05301857585139319,
+        "largest": 0.1118421052631579
+      },
+      "arable_east": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "arable_west": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.0028011204481792717,
+        "largest": 0.011904761904761904
+      },
+      "building_main": {
+        "hits": 2,
+        "scored": 17,
+        "first": "2020-06-25",
+        "mean": 0.11764705882352941,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 17,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "ridge_3_visit_median": {
+      "roadworks": {
+        "hits": 1,
+        "scored": 18,
+        "first": "2020-07-19",
+        "mean": 0.09355345911949683,
+        "largest": 0.15566037735849056
+      },
+      "road_north": {
+        "hits": 3,
+        "scored": 18,
+        "first": "2020-06-25",
+        "mean": 0.0537037037037037,
+        "largest": 0.31666666666666665
+      },
+      "road_south": {
+        "hits": 6,
+        "scored": 18,
+        "first": "2020-07-19",
+        "mean": 0.10928362573099415,
+        "largest": 0.19078947368421054
+      },
+      "arable_east": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.004009163802978236,
+        "largest": 0.07216494845360824
+      },
+      "arable_west": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.021825396825396824,
+        "largest": 0.10714285714285714
+      },
+      "building_main": {
+        "hits": 4,
+        "scored": 18,
+        "first": "2020-06-25",
+        "mean": 0.2222222222222222,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 2,
+        "scored": 18,
+        "first": "2020-07-07",
+        "mean": 0.1111111111111111,
+        "largest": 1.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 18,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    }
+  },
+  "during": {
+    "raw": {
+      "roadworks": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.03310019518542616,
+        "largest": 0.10377358490566038
+      },
+      "road_north": {
+        "hits": 1,
+        "scored": 58,
+        "first": "2022-08-02",
+        "mean": 0.031034482758620686,
+        "largest": 0.18333333333333332
+      },
+      "road_south": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.03391560798548094,
+        "largest": 0.125
+      },
+      "arable_east": {
+        "hits": 10,
+        "scored": 58,
+        "first": "2021-03-16",
+        "mean": 0.05972271596160682,
+        "largest": 0.27835051546391754
+      },
+      "arable_west": {
+        "hits": 7,
+        "scored": 58,
+        "first": "2020-11-28",
+        "mean": 0.05069786535303777,
+        "largest": 0.17857142857142858
+      },
+      "building_main": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 1,
+        "scored": 58,
+        "first": "2021-01-15",
+        "mean": 0.017241379310344827,
+        "largest": 1.0
+      }
+    },
+    "local_ridge": {
+      "roadworks": {
+        "hits": 17,
+        "scored": 58,
+        "first": "2021-01-03",
+        "mean": 0.11930709173715029,
+        "largest": 0.25
+      },
+      "road_north": {
+        "hits": 20,
+        "scored": 58,
+        "first": "2021-04-21",
+        "mean": 0.11293103448275862,
+        "largest": 0.4666666666666667
+      },
+      "road_south": {
+        "hits": 23,
+        "scored": 58,
+        "first": "2020-12-22",
+        "mean": 0.12182395644283123,
+        "largest": 0.3026315789473684
+      },
+      "arable_east": {
+        "hits": 9,
+        "scored": 58,
+        "first": "2021-05-27",
+        "mean": 0.060433700675435464,
+        "largest": 0.32989690721649484
+      },
+      "arable_west": {
+        "hits": 21,
+        "scored": 58,
+        "first": "2020-11-04",
+        "mean": 0.12807881773399013,
+        "largest": 0.36904761904761907
+      },
+      "building_main": {
+        "hits": 9,
+        "scored": 58,
+        "first": "2021-01-15",
+        "mean": 0.15517241379310345,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "ridge_repeat": {
+      "roadworks": {
+        "hits": 1,
+        "scored": 58,
+        "first": "2022-10-13",
+        "mean": 0.055790500975927124,
+        "largest": 0.1509433962264151
+      },
+      "road_north": {
+        "hits": 8,
+        "scored": 58,
+        "first": "2021-05-03",
+        "mean": 0.04655172413793104,
+        "largest": 0.23333333333333334
+      },
+      "road_south": {
+        "hits": 4,
+        "scored": 58,
+        "first": "2021-09-24",
+        "mean": 0.05943738656987296,
+        "largest": 0.21052631578947367
+      },
+      "arable_east": {
+        "hits": 4,
+        "scored": 58,
+        "first": "2021-11-11",
+        "mean": 0.0289726270885176,
+        "largest": 0.24742268041237114
+      },
+      "arable_west": {
+        "hits": 11,
+        "scored": 58,
+        "first": "2020-11-16",
+        "mean": 0.06650246305418718,
+        "largest": 0.30952380952380953
+      },
+      "building_main": {
+        "hits": 5,
+        "scored": 58,
+        "first": "2021-01-27",
+        "mean": 0.08620689655172414,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 58,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "ridge_3_visit_median": {
+      "roadworks": {
+        "hits": 19,
+        "scored": 54,
+        "first": "2021-05-15",
+        "mean": 0.11993361285814114,
+        "largest": 0.2358490566037736
+      },
+      "road_north": {
+        "hits": 20,
+        "scored": 54,
+        "first": "2021-05-03",
+        "mean": 0.12376543209876542,
+        "largest": 0.4
+      },
+      "road_south": {
+        "hits": 17,
+        "scored": 54,
+        "first": "2021-01-15",
+        "mean": 0.11842105263157894,
+        "largest": 0.27631578947368424
+      },
+      "arable_east": {
+        "hits": 11,
+        "scored": 54,
+        "first": "2021-06-08",
+        "mean": 0.06662848415425734,
+        "largest": 0.29896907216494845
+      },
+      "arable_west": {
+        "hits": 25,
+        "scored": 54,
+        "first": "2020-11-04",
+        "mean": 0.1335978835978836,
+        "largest": 0.32142857142857145
+      },
+      "building_main": {
+        "hits": 11,
+        "scored": 54,
+        "first": "2021-01-27",
+        "mean": 0.2037037037037037,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 54,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 54,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 54,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    }
+  },
+  "after": {
+    "raw": {
+      "roadworks": {
+        "hits": 1,
+        "scored": 30,
+        "first": "2022-12-12",
+        "mean": 0.051257861635220135,
+        "largest": 0.1509433962264151
+      },
+      "road_north": {
+        "hits": 1,
+        "scored": 30,
+        "first": "2023-05-17",
+        "mean": 0.02555555555555556,
+        "largest": 0.2
+      },
+      "road_south": {
+        "hits": 2,
+        "scored": 30,
+        "first": "2022-12-12",
+        "mean": 0.06140350877192982,
+        "largest": 0.20394736842105263
+      },
+      "arable_east": {
+        "hits": 3,
+        "scored": 30,
+        "first": "2023-04-11",
+        "mean": 0.059106529209621984,
+        "largest": 0.38144329896907214
+      },
+      "arable_west": {
+        "hits": 2,
+        "scored": 30,
+        "first": "2023-05-29",
+        "mean": 0.04087301587301587,
+        "largest": 0.19047619047619047
+      },
+      "building_main": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "local_ridge": {
+      "roadworks": {
+        "hits": 12,
+        "scored": 30,
+        "first": "2022-11-30",
+        "mean": 0.13081761006289308,
+        "largest": 0.24056603773584906
+      },
+      "road_north": {
+        "hits": 5,
+        "scored": 30,
+        "first": "2023-04-11",
+        "mean": 0.08222222222222221,
+        "largest": 0.45
+      },
+      "road_south": {
+        "hits": 16,
+        "scored": 30,
+        "first": "2022-10-25",
+        "mean": 0.15,
+        "largest": 0.29605263157894735
+      },
+      "arable_east": {
+        "hits": 7,
+        "scored": 30,
+        "first": "2023-01-05",
+        "mean": 0.061855670103092786,
+        "largest": 0.23711340206185566
+      },
+      "arable_west": {
+        "hits": 11,
+        "scored": 30,
+        "first": "2022-11-18",
+        "mean": 0.1380952380952381,
+        "largest": 0.38095238095238093
+      },
+      "building_main": {
+        "hits": 6,
+        "scored": 30,
+        "first": "2022-12-12",
+        "mean": 0.2,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 1,
+        "scored": 30,
+        "first": "2023-08-09",
+        "mean": 0.03333333333333333,
+        "largest": 1.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 1,
+        "scored": 30,
+        "first": "2023-08-09",
+        "mean": 0.03333333333333333,
+        "largest": 1.0
+      }
+    },
+    "ridge_repeat": {
+      "roadworks": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.07216981132075471,
+        "largest": 0.14622641509433962
+      },
+      "road_north": {
+        "hits": 2,
+        "scored": 30,
+        "first": "2023-05-17",
+        "mean": 0.024444444444444446,
+        "largest": 0.2
+      },
+      "road_south": {
+        "hits": 5,
+        "scored": 30,
+        "first": "2022-12-12",
+        "mean": 0.09100877192982455,
+        "largest": 0.20394736842105263
+      },
+      "arable_east": {
+        "hits": 4,
+        "scored": 30,
+        "first": "2023-05-29",
+        "mean": 0.03711340206185567,
+        "largest": 0.2268041237113402
+      },
+      "arable_west": {
+        "hits": 6,
+        "scored": 30,
+        "first": "2022-11-30",
+        "mean": 0.056746031746031746,
+        "largest": 0.2976190476190476
+      },
+      "building_main": {
+        "hits": 3,
+        "scored": 30,
+        "first": "2023-02-10",
+        "mean": 0.1,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 30,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    },
+    "ridge_3_visit_median": {
+      "roadworks": {
+        "hits": 14,
+        "scored": 28,
+        "first": "2022-10-25",
+        "mean": 0.15111185983827494,
+        "largest": 0.22641509433962265
+      },
+      "road_north": {
+        "hits": 8,
+        "scored": 28,
+        "first": "2023-03-18",
+        "mean": 0.0869047619047619,
+        "largest": 0.3
+      },
+      "road_south": {
+        "hits": 17,
+        "scored": 28,
+        "first": "2022-10-25",
+        "mean": 0.17645676691729323,
+        "largest": 0.3157894736842105
+      },
+      "arable_east": {
+        "hits": 7,
+        "scored": 28,
+        "first": "2023-01-05",
+        "mean": 0.0662739322533137,
+        "largest": 0.25773195876288657
+      },
+      "arable_west": {
+        "hits": 12,
+        "scored": 28,
+        "first": "2022-11-30",
+        "mean": 0.13095238095238096,
+        "largest": 0.32142857142857145
+      },
+      "building_main": {
+        "hits": 3,
+        "scored": 28,
+        "first": "2023-02-10",
+        "mean": 0.10714285714285714,
+        "largest": 1.0
+      },
+      "building_cluster": {
+        "hits": 0,
+        "scored": 28,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_main": {
+        "hits": 0,
+        "scored": 28,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      },
+      "roof_control_cluster": {
+        "hits": 0,
+        "scored": 28,
+        "first": null,
+        "mean": 0.0,
+        "largest": 0.0
+      }
+    }
+  }
+}

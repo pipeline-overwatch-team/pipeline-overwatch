@@ -1,0 +1,1964 @@
+{
+  "road_length_m": 2181.106558705437,
+  "existing_road_length_m": 690.4227139852065,
+  "scoring_grid_m": 2,
+  "field_control_area_m2": {
+    "north_east_field": 16768,
+    "north_west_field": 17520,
+    "central_field": 15900,
+    "south_west_field": 17000,
+    "south_east_field": 16200
+  },
+  "road_sections": [
+    {
+      "year": 2019,
+      "method": "RGB pixel difference",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.005331302361005331,
+      "mean_centerline_samples_near_candidate": 0.030952380952380953,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.00022831050228310502,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.015308641975308642
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 4,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 248
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB pixel difference",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.008834729626808835,
+      "mean_centerline_samples_near_candidate": 0.04285714285714285,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0038812785388127853,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.021728395061728394
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 68,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 352
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB pixel difference",
+      "budget": 0.02,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.014318354912414318,
+      "mean_centerline_samples_near_candidate": 0.06904761904761905,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.015296803652968037,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.03851851851851852
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 268,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 624
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 2,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.004417364813404418,
+      "mean_centerline_samples_near_candidate": 0.014285714285714285,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.04954337899543379,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 868,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.005178979436405179,
+      "mean_centerline_samples_near_candidate": 0.021428571428571425,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.09474885844748858,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0009876543209876543
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 1660,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 16
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.007616146230007616,
+      "mean_centerline_samples_near_candidate": 0.04047619047619047,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.13675799086757992,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.007901234567901235
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 2396,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 128
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 1,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.00456968773800457,
+      "mean_centerline_samples_near_candidate": 0.009523809523809525,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.014840182648401826,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 260,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.005331302361005331,
+      "mean_centerline_samples_near_candidate": 0.01904761904761905,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.03675799086757991,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 644,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.0077684691546077685,
+      "mean_centerline_samples_near_candidate": 0.02857142857142857,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0591324200913242,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0032098765432098763
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 1036,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 52
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.009596344249809596,
+      "mean_centerline_samples_near_candidate": 0.04047619047619048,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.020493827160493826
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 332
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.014775323686214776,
+      "mean_centerline_samples_near_candidate": 0.04523809523809524,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.04567901234567901
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 740
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.020106626047220105,
+      "mean_centerline_samples_near_candidate": 0.06666666666666667,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.013242009132420091,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.06444444444444444
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 232,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 1044
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.00456968773800457,
+      "mean_centerline_samples_near_candidate": 0.02142857142857143,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.01986301369863014,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 348,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.007920792079207921,
+      "mean_centerline_samples_near_candidate": 0.030952380952380953,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.03744292237442922,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 656,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.009748667174409748,
+      "mean_centerline_samples_near_candidate": 0.0380952380952381,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.06575342465753424,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.007654320987654321
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 1152,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 124
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.008377760853008377,
+      "mean_centerline_samples_near_candidate": 0.02142857142857143,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0091324200913242,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 160,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.009444021325209445,
+      "mean_centerline_samples_near_candidate": 0.03333333333333333,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.024200913242009132,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.005185185185185185
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 424,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 84
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2019,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.01843107387661843,
+      "mean_centerline_samples_near_candidate": 0.054761904761904755,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.04657534246575343,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.03728395061728395
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 816,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 604
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB pixel difference",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.012795125666412796,
+      "mean_centerline_samples_near_candidate": 0.06190476190476191,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0007407407407407407
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 12
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB pixel difference",
+      "budget": 0.01,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.02223914699162224,
+      "mean_centerline_samples_near_candidate": 0.08333333333333333,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0032098765432098763
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 52
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB pixel difference",
+      "budget": 0.02,
+      "road_sections_alerted": 4,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.042802741812642806,
+      "mean_centerline_samples_near_candidate": 0.1952380952380952,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.007160493827160494
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 116
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.027265803503427267,
+      "mean_centerline_samples_near_candidate": 0.11666666666666665,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.004691358024691358
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 76
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 6,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.07220106626047221,
+      "mean_centerline_samples_near_candidate": 0.3428571428571428,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.01037037037037037
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 168
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 14,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.16085300837776084,
+      "mean_centerline_samples_near_candidate": 0.5499999999999999,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.001141552511415525,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.01950617283950617
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 20,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 316
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.023000761614623,
+      "mean_centerline_samples_near_candidate": 0.13333333333333336,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 6,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.060167555217060166,
+      "mean_centerline_samples_near_candidate": 0.32142857142857145,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 12,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.14821020563594822,
+      "mean_centerline_samples_near_candidate": 0.5761904761904761,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.01904036557501904,
+      "mean_centerline_samples_near_candidate": 0.011904761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.031226199543031227,
+      "mean_centerline_samples_near_candidate": 0.08333333333333333,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.002962962962962963
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 48
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 2,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.05575019040365575,
+      "mean_centerline_samples_near_candidate": 0.15000000000000002,
+      "field_alert_fraction": {
+        "north_east_field": 0.008349236641221374,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.007901234567901235
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 140,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 128
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.0297029702970297,
+      "mean_centerline_samples_near_candidate": 0.16666666666666669,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 7,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.07235338918507235,
+      "mean_centerline_samples_near_candidate": 0.37142857142857144,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 13,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.15293221629855294,
+      "mean_centerline_samples_near_candidate": 0.5690476190476191,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.02223914699162224,
+      "mean_centerline_samples_near_candidate": 0.11428571428571428,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 6,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.05620715917745621,
+      "mean_centerline_samples_near_candidate": 0.31190476190476196,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2021,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 12,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.13206397562833205,
+      "mean_centerline_samples_near_candidate": 0.5452380952380952,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB pixel difference",
+      "budget": 0.005,
+      "road_sections_alerted": 0,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.004722010662604722,
+      "mean_centerline_samples_near_candidate": 0.05238095238095238,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.004779874213836478,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 76,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB pixel difference",
+      "budget": 0.01,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.010053313023610053,
+      "mean_centerline_samples_near_candidate": 0.11904761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.019622641509433963,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0007407407407407407
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 312,
+        "south_west_field": 0,
+        "south_east_field": 12
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB pixel difference",
+      "budget": 0.02,
+      "road_sections_alerted": 7,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.02421934501142422,
+      "mean_centerline_samples_near_candidate": 0.3166666666666667,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.028930817610062894,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0034567901234567903
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 460,
+        "south_west_field": 0,
+        "south_east_field": 56
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 2,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.015993907083015995,
+      "mean_centerline_samples_near_candidate": 0.14285714285714285,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.041257861635220126,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 656,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 5,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.04782939832444783,
+      "mean_centerline_samples_near_candidate": 0.261904761904762,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.04981132075471698,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 792,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 10,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.1242955064737243,
+      "mean_centerline_samples_near_candidate": 0.4738095238095238,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.06767295597484277,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0002469135802469136
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 1076,
+        "south_west_field": 0,
+        "south_east_field": 4
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 19,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.3771515613099772,
+      "mean_centerline_samples_near_candidate": 0.8404761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.6522467631378522,
+      "mean_centerline_samples_near_candidate": 0.9404761904761907,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.8769230769230769,
+      "mean_centerline_samples_near_candidate": 0.9880952380952381,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 12,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.27006854531607005,
+      "mean_centerline_samples_near_candidate": 0.561904761904762,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.038490566037735846,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 612,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 19,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.4648895658796649,
+      "mean_centerline_samples_near_candidate": 0.8404761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.05408805031446541,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 860,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.7224676313785224,
+      "mean_centerline_samples_near_candidate": 0.9761904761904762,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.07245283018867925,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 1152,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 15,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.25955826351865957,
+      "mean_centerline_samples_near_candidate": 0.6547619047619048,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.02666666666666667,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 424,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 18,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.4130997715156131,
+      "mean_centerline_samples_near_candidate": 0.7785714285714287,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.05383647798742138,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 856,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 18,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.4623000761614623,
+      "mean_centerline_samples_near_candidate": 0.8142857142857142,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0810062893081761,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0022222222222222222
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 1288,
+        "south_west_field": 0,
+        "south_east_field": 36
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 19,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.3771515613099772,
+      "mean_centerline_samples_near_candidate": 0.8404761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.6362528560548363,
+      "mean_centerline_samples_near_candidate": 0.9500000000000002,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.013836477987421384,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 220,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2023,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.8536176694592537,
+      "mean_centerline_samples_near_candidate": 0.9857142857142857,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.05660377358490566,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 900,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB pixel difference",
+      "budget": 0.005,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.01507996953541508,
+      "mean_centerline_samples_near_candidate": 0.05952380952380952,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB pixel difference",
+      "budget": 0.01,
+      "road_sections_alerted": 1,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.025894897182025894,
+      "mean_centerline_samples_near_candidate": 0.10238095238095238,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0014814814814814814
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 24
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB pixel difference",
+      "budget": 0.02,
+      "road_sections_alerted": 4,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.05133282559025133,
+      "mean_centerline_samples_near_candidate": 0.16904761904761903,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.015308641975308642
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 248
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 8,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.1603960396039604,
+      "mean_centerline_samples_near_candidate": 0.38095238095238093,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 15,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.2856054836252856,
+      "mean_centerline_samples_near_candidate": 0.6166666666666666,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 20,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.48164508758568164,
+      "mean_centerline_samples_near_candidate": 0.8666666666666666,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0009876543209876543
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 16
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 18,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.2840822543792841,
+      "mean_centerline_samples_near_candidate": 0.8238095238095239,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.5028179741051029,
+      "mean_centerline_samples_near_candidate": 0.9476190476190477,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.7108910891089109,
+      "mean_centerline_samples_near_candidate": 0.976190476190476,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.011187214611872146,
+        "central_field": 0.007044025157232704,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0002469135802469136
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 196,
+        "central_field": 112,
+        "south_west_field": 0,
+        "south_east_field": 4
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 11,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.21934501142421933,
+      "mean_centerline_samples_near_candidate": 0.5285714285714286,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.45163747143945165,
+      "mean_centerline_samples_near_candidate": 0.8571428571428571,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR vegetation-loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.6997715156130998,
+      "mean_centerline_samples_near_candidate": 0.9714285714285713,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.013836477987421384,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 220,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 19,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.35384615384615387,
+      "mean_centerline_samples_near_candidate": 0.8261904761904763,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.5669459253617669,
+      "mean_centerline_samples_near_candidate": 0.9404761904761905,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "RGB + CIR ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.707996953541508,
+      "mean_centerline_samples_near_candidate": 0.9642857142857143,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.023144654088050314,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 368,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.005,
+      "road_sections_alerted": 16,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.22178217821782178,
+      "mean_centerline_samples_near_candidate": 0.7214285714285715,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.45894897182025896,
+      "mean_centerline_samples_near_candidate": 0.9404761904761905,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR structural or vegetation loss ribbons",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.716984006092917,
+      "mean_centerline_samples_near_candidate": 0.9833333333333334,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.00410958904109589,
+        "central_field": 0.0010062893081761006,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 72,
+        "central_field": 16,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons confirmed",
+      "budget": 0.005,
+      "road_sections_alerted": 20,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.34821020563594823,
+      "mean_centerline_samples_near_candidate": 0.8904761904761904,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.005001401755524543,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons confirmed",
+      "budget": 0.01,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.6193450114242194,
+      "mean_centerline_samples_near_candidate": 0.9666666666666667,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.0,
+        "central_field": 0.0,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 0,
+        "central_field": 0,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.010001254609916995,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    },
+    {
+      "year": 2025,
+      "method": "CIR ribbons confirmed",
+      "budget": 0.02,
+      "road_sections_alerted": 21,
+      "road_sections_scored": 21,
+      "road_centerline_strip_alert_fraction": 0.8185833968012186,
+      "mean_centerline_samples_near_candidate": 0.9833333333333333,
+      "field_alert_fraction": {
+        "north_east_field": 0.0,
+        "north_west_field": 0.012100456621004566,
+        "central_field": 0.04981132075471698,
+        "south_west_field": 0.0,
+        "south_east_field": 0.0
+      },
+      "field_alert_area_m2": {
+        "north_east_field": 0,
+        "north_west_field": 212,
+        "central_field": 792,
+        "south_west_field": 0,
+        "south_east_field": 0
+      },
+      "corridor_alert_fraction": 0.020000960318701896,
+      "existing_road_sections_alerted": 0,
+      "existing_road_sections_scored": 6
+    }
+  ]
+}

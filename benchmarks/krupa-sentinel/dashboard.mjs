@@ -13,7 +13,7 @@ const [tileMaskPath, ...tilePaths] = process.argv.slice(2);
 const tileMask = readFileSync(tileMaskPath);
 const years = tilePaths.map(path => Number(path.match(/-(\d{4})\.rgba$/)[1]));
 const images = new Map(years.map((year, index) => [year, readFileSync(tilePaths[index])]));
-const baselineYear = 2021;
+const baselineYear = Number(process.env.PO_BENCHMARK_BASELINE_YEAR ?? 2021);
 
 function referenceYears(first, last) {
   // Mirrors referenceYears in opticalChange.js, which imports the browser map.

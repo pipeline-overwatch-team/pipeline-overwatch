@@ -1,0 +1,652 @@
+[
+  {
+    "year": 2021,
+    "references": [
+      2019,
+      2022
+    ],
+    "pixels": {
+      "roadworks": 568,
+      "road_north": 163,
+      "road_south": 405,
+      "arable_east": 261,
+      "arable_west": 219,
+      "building_main": 1,
+      "building_cluster": 3,
+      "roof_control_main": 3,
+      "roof_control_cluster": 2
+    },
+    "rgb": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 407,
+        "fraction": 0.7165492957746479,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 68,
+        "fraction": 0.4171779141104294,
+        "alert": true
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 339,
+        "fraction": 0.837037037037037,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 1,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    },
+    "edges": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 184,
+        "fraction": 0.323943661971831,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 12,
+        "fraction": 0.0736196319018405,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 172,
+        "fraction": 0.4246913580246914,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    }
+  },
+  {
+    "year": 2022,
+    "references": [
+      2019,
+      2023
+    ],
+    "pixels": {
+      "roadworks": 568,
+      "road_north": 163,
+      "road_south": 405,
+      "arable_east": 261,
+      "arable_west": 219,
+      "building_main": 1,
+      "building_cluster": 3,
+      "roof_control_main": 3,
+      "roof_control_cluster": 2
+    },
+    "rgb": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 258,
+        "fraction": 0.45422535211267606,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 16,
+        "fraction": 0.09815950920245399,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 242,
+        "fraction": 0.5975308641975309,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 1,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 3,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 1,
+        "fraction": 0.3333333333333333,
+        "alert": true
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    },
+    "edges": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 89,
+        "fraction": 0.15669014084507044,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 5,
+        "fraction": 0.03067484662576687,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 84,
+        "fraction": 0.2074074074074074,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 2,
+        "fraction": 0.6666666666666666,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 1,
+        "fraction": 0.3333333333333333,
+        "alert": true
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    }
+  },
+  {
+    "year": 2023,
+    "references": [
+      2019,
+      2024
+    ],
+    "pixels": {
+      "roadworks": 568,
+      "road_north": 163,
+      "road_south": 405,
+      "arable_east": 261,
+      "arable_west": 219,
+      "building_main": 1,
+      "building_cluster": 3,
+      "roof_control_main": 3,
+      "roof_control_cluster": 2
+    },
+    "rgb": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 94,
+        "fraction": 0.16549295774647887,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 15,
+        "fraction": 0.09202453987730061,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 79,
+        "fraction": 0.19506172839506172,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 14,
+        "fraction": 0.0639269406392694,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 3,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    },
+    "edges": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 42,
+        "fraction": 0.07394366197183098,
+        "alert": false
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 9,
+        "fraction": 0.05521472392638037,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 33,
+        "fraction": 0.08148148148148149,
+        "alert": false
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 3,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    }
+  },
+  {
+    "year": 2024,
+    "references": [
+      2019,
+      2025
+    ],
+    "pixels": {
+      "roadworks": 568,
+      "road_north": 163,
+      "road_south": 405,
+      "arable_east": 261,
+      "arable_west": 219,
+      "building_main": 1,
+      "building_cluster": 3,
+      "roof_control_main": 3,
+      "roof_control_cluster": 2
+    },
+    "rgb": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 105,
+        "fraction": 0.18485915492957747,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 37,
+        "fraction": 0.22699386503067484,
+        "alert": true
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 68,
+        "fraction": 0.16790123456790124,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 6,
+        "fraction": 0.0273972602739726,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 2,
+        "fraction": 0.6666666666666666,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    },
+    "edges": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 76,
+        "fraction": 0.13380281690140844,
+        "alert": false
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 33,
+        "fraction": 0.20245398773006135,
+        "alert": true
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 43,
+        "fraction": 0.10617283950617284,
+        "alert": false
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 1,
+        "fraction": 0.3333333333333333,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    }
+  },
+  {
+    "year": 2025,
+    "references": [
+      2019,
+      2024
+    ],
+    "pixels": {
+      "roadworks": 568,
+      "road_north": 163,
+      "road_south": 405,
+      "arable_east": 261,
+      "arable_west": 219,
+      "building_main": 1,
+      "building_cluster": 3,
+      "roof_control_main": 3,
+      "roof_control_cluster": 2
+    },
+    "rgb": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 198,
+        "fraction": 0.3485915492957746,
+        "alert": true
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 79,
+        "fraction": 0.48466257668711654,
+        "alert": true
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 119,
+        "fraction": 0.2938271604938272,
+        "alert": true
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 5,
+        "fraction": 0.019157088122605363,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 10,
+        "fraction": 0.045662100456621,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 3,
+        "fraction": 1.0,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    },
+    "edges": {
+      "roadworks": {
+        "pixels": 568,
+        "flagged": 49,
+        "fraction": 0.08626760563380281,
+        "alert": false
+      },
+      "road_north": {
+        "pixels": 163,
+        "flagged": 17,
+        "fraction": 0.10429447852760736,
+        "alert": false
+      },
+      "road_south": {
+        "pixels": 405,
+        "flagged": 32,
+        "fraction": 0.07901234567901234,
+        "alert": false
+      },
+      "arable_east": {
+        "pixels": 261,
+        "flagged": 1,
+        "fraction": 0.0038314176245210726,
+        "alert": false
+      },
+      "arable_west": {
+        "pixels": 219,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_main": {
+        "pixels": 1,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "building_cluster": {
+        "pixels": 3,
+        "flagged": 2,
+        "fraction": 0.6666666666666666,
+        "alert": true
+      },
+      "roof_control_main": {
+        "pixels": 3,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      },
+      "roof_control_cluster": {
+        "pixels": 2,
+        "flagged": 0,
+        "fraction": 0.0,
+        "alert": false
+      }
+    }
+  }
+]

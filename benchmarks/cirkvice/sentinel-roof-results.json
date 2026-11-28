@@ -1,0 +1,1132 @@
+{
+  "summary": {
+    "building_main": {
+      "scored": 31,
+      "alerts": 14,
+      "alert_windows": [
+        "2022-03-07",
+        "2022-03-21",
+        "2022-04-04",
+        "2022-04-18",
+        "2022-05-02",
+        "2022-07-25",
+        "2022-08-08",
+        "2022-10-17",
+        "2022-10-31",
+        "2022-11-14",
+        "2023-03-06",
+        "2023-07-10",
+        "2023-08-21",
+        "2023-10-02"
+      ],
+      "peak_fraction": 0.9992585778236389
+    },
+    "building_cluster": {
+      "scored": 30,
+      "alerts": 6,
+      "alert_windows": [
+        "2023-03-06",
+        "2023-08-21",
+        "2023-09-04",
+        "2023-09-18",
+        "2023-10-02",
+        "2023-10-16"
+      ],
+      "peak_fraction": 0.807869017124176
+    },
+    "roof_control_main": {
+      "scored": 31,
+      "alerts": 0,
+      "alert_windows": [],
+      "peak_fraction": 0.0
+    },
+    "roof_control_cluster": {
+      "scored": 31,
+      "alerts": 0,
+      "alert_windows": [],
+      "peak_fraction": 0.0
+    }
+  },
+  "windows": [
+    {
+      "end": "2022-01-10",
+      "dates": [],
+      "scores": null
+    },
+    {
+      "end": "2022-01-24",
+      "dates": [],
+      "scores": null
+    },
+    {
+      "end": "2022-02-07",
+      "dates": [],
+      "scores": null
+    },
+    {
+      "end": "2022-02-21",
+      "dates": [
+        "2022-02-14"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2022-03-07",
+      "dates": [
+        "2022-02-14",
+        "2022-03-01"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.7854602932929993,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.05042799562215805,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-03-21",
+      "dates": [
+        "2022-02-14",
+        "2022-03-01",
+        "2022-03-09",
+        "2022-03-14"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.8753478527069092,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.05042799189686775,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-04-04",
+      "dates": [
+        "2022-03-01",
+        "2022-03-09",
+        "2022-03-14",
+        "2022-03-24"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.8977853059768677,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.05042799562215805,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-04-18",
+      "dates": [
+        "2022-03-09",
+        "2022-03-14",
+        "2022-03-24",
+        "2022-04-13"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992585778236389,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 3.0008515750523657e-05,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-05-02",
+      "dates": [
+        "2022-03-24",
+        "2022-04-13",
+        "2022-04-23"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992584586143494,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.00950832013040781,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-05-16",
+      "dates": [
+        "2022-04-13",
+        "2022-04-23",
+        "2022-05-08",
+        "2022-05-15"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.00953832920640707,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-05-30",
+      "dates": [
+        "2022-04-23",
+        "2022-05-08",
+        "2022-05-15",
+        "2022-05-28"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.00950832013040781,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-06-13",
+      "dates": [
+        "2022-05-08",
+        "2022-05-15",
+        "2022-05-28",
+        "2022-06-02",
+        "2022-06-12"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.00950832013040781,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-06-27",
+      "dates": [
+        "2022-05-28",
+        "2022-06-02",
+        "2022-06-12",
+        "2022-06-19",
+        "2022-06-22",
+        "2022-06-27"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-07-11",
+      "dates": [
+        "2022-06-02",
+        "2022-06-12",
+        "2022-06-19",
+        "2022-06-22",
+        "2022-06-27"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2022-07-25",
+      "dates": [
+        "2022-06-19",
+        "2022-06-22",
+        "2022-06-27",
+        "2022-07-17",
+        "2022-07-19"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992584586143494,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-08-08",
+      "dates": [
+        "2022-07-17",
+        "2022-07-19",
+        "2022-08-03"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992584586143494,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-08-22",
+      "dates": [
+        "2022-07-17",
+        "2022-07-19",
+        "2022-08-03",
+        "2022-08-16"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-09-05",
+      "dates": [
+        "2022-08-03",
+        "2022-08-16",
+        "2022-08-26",
+        "2022-09-02"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 3.0008515750523657e-05,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-09-19",
+      "dates": [
+        "2022-08-16",
+        "2022-08-26",
+        "2022-09-02",
+        "2022-09-07"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-10-03",
+      "dates": [
+        "2022-08-26",
+        "2022-09-02",
+        "2022-09-07"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2022-10-17",
+      "dates": [
+        "2022-09-07",
+        "2022-10-07",
+        "2022-10-12",
+        "2022-10-17"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9622481465339661,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-10-31",
+      "dates": [
+        "2022-10-07",
+        "2022-10-12",
+        "2022-10-17",
+        "2022-10-27"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9622481465339661,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-11-14",
+      "dates": [
+        "2022-10-07",
+        "2022-10-12",
+        "2022-10-17",
+        "2022-10-27",
+        "2022-11-06"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0000001192092896,
+          "fraction": 0.939810574054718,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 0.9997093677520752,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.8067656755447388,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2022-11-28",
+      "dates": [
+        "2022-10-27",
+        "2022-11-06",
+        "2022-11-19"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2022-12-12",
+      "dates": [
+        "2022-11-06",
+        "2022-11-19"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2022-12-26",
+      "dates": [
+        "2022-11-19",
+        "2022-12-24"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-01-09",
+      "dates": [
+        "2022-12-24",
+        "2023-01-05"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-01-23",
+      "dates": [
+        "2022-12-24",
+        "2023-01-05"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-02-06",
+      "dates": [
+        "2023-01-05"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-02-20",
+      "dates": [
+        "2023-02-07"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-03-06",
+      "dates": [
+        "2023-02-07",
+        "2023-03-01"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.8753478527069092,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.324050635099411,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-03-20",
+      "dates": [
+        "2023-02-07",
+        "2023-03-01"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-04-03",
+      "dates": [
+        "2023-03-01"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-04-17",
+      "dates": [
+        "2023-04-05",
+        "2023-04-10"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 0.0,
+          "fraction": null,
+          "alert": null
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-05-01",
+      "dates": [
+        "2023-04-05",
+        "2023-04-10",
+        "2023-04-30"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-05-15",
+      "dates": [
+        "2023-04-05",
+        "2023-04-10",
+        "2023-04-30",
+        "2023-05-05",
+        "2023-05-08"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-05-29",
+      "dates": [
+        "2023-04-30",
+        "2023-05-05",
+        "2023-05-08",
+        "2023-05-28"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-06-12",
+      "dates": [
+        "2023-05-05",
+        "2023-05-08",
+        "2023-05-28",
+        "2023-06-04"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-06-26",
+      "dates": [
+        "2023-05-28",
+        "2023-06-04",
+        "2023-06-24"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-07-10",
+      "dates": [
+        "2023-06-04",
+        "2023-06-24",
+        "2023-06-29",
+        "2023-07-09"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992584586143494,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-07-24",
+      "dates": [
+        "2023-06-24",
+        "2023-06-29",
+        "2023-07-09",
+        "2023-07-19"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-08-07",
+      "dates": [
+        "2023-06-29",
+        "2023-07-09",
+        "2023-07-19"
+      ],
+      "scores": null
+    },
+    {
+      "end": "2023-08-21",
+      "dates": [
+        "2023-07-19",
+        "2023-08-11",
+        "2023-08-18"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9768210649490356,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.807869017124176,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-09-04",
+      "dates": [
+        "2023-08-11",
+        "2023-08-18",
+        "2023-08-23"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.7176074981689453,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-09-18",
+      "dates": [
+        "2023-08-11",
+        "2023-08-18",
+        "2023-08-23",
+        "2023-09-07",
+        "2023-09-17"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.27742883563041687,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-10-02",
+      "dates": [
+        "2023-08-23",
+        "2023-09-07",
+        "2023-09-17",
+        "2023-09-20",
+        "2023-09-27"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.9992585778236389,
+          "alert": true
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.33939674496650696,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    },
+    {
+      "end": "2023-10-16",
+      "dates": [
+        "2023-09-07",
+        "2023-09-17",
+        "2023-09-20",
+        "2023-09-27",
+        "2023-10-07",
+        "2023-10-15"
+      ],
+      "scores": {
+        "building_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "building_cluster": {
+          "coverage": 1.0,
+          "fraction": 0.27742883563041687,
+          "alert": true
+        },
+        "roof_control_main": {
+          "coverage": 1.0,
+          "fraction": 0.0,
+          "alert": false
+        },
+        "roof_control_cluster": {
+          "coverage": 0.9999998807907104,
+          "fraction": 0.0,
+          "alert": false
+        }
+      }
+    }
+  ]
+}
