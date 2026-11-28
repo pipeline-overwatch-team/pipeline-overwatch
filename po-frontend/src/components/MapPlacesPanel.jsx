@@ -82,7 +82,6 @@ export default function MapPlacesPanel({
   onClose,
   onBack,
   onFocusPlace,
-  onOpenRadar,
   onSavePin,
   onDeletePin,
 }) {
@@ -127,11 +126,6 @@ export default function MapPlacesPanel({
           <section className="space-y-2">
             <h3 className="font-semibold">{site.name}</h3>
             <p className="text-[#5A6472]">{site.description}</p>
-            {site.radarSceneId && (
-              <button type="button" className={PRIMARY_BUTTON} onClick={() => onOpenRadar(site.radarSceneId)}>
-                Open radar replay
-              </button>
-            )}
           </section>
         )}
         {pin && (

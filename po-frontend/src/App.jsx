@@ -23,7 +23,6 @@ import MapPlacesPanel from './components/MapPlacesPanel';
 import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
 import { SATELLITE_YEARS } from './data/satelliteImagery';
 import { referenceYears } from './map/opticalChange';
-import { radarBounds } from './map/radarChange';
 import useSavedPins from './map/useSavedPins';
 import {
   PIPELINE_TERMINALS,
@@ -56,9 +55,6 @@ export default function App() {
   const [compareSatellite, setCompareSatellite] = useState(false);
   const [changeMode, setChangeMode] = useState('off');
   const [changeStatus, setChangeStatus] = useState('');
-  const [radarExamples, setRadarExamples] = useState(null);
-  const [radarSceneId, setRadarSceneId] = useState(null);
-  const [radarLoadFailed, setRadarLoadFailed] = useState(false);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
@@ -85,8 +81,6 @@ export default function App() {
   const placesOpen = placeView.kind !== 'closed' && !droppingPin;
 
   const activeChangeMode = basemap === 'satellite' && compareSatellite ? changeMode : 'off';
-  const radarMode = activeChangeMode === 'radar';
-  const radarScene = radarMode ? radarExamples?.find((scene) => scene.id === radarSceneId) ?? radarExamples?.[0] : null;
   const distinctYears = satelliteBeforeYear !== satelliteYear;
   const changeReferenceYears = useMemo(() => {
     if (activeChangeMode !== 'construction' || !distinctYears) return null;
@@ -96,18 +90,6 @@ export default function App() {
   const opticalStatus = !distinctYears
     ? 'Choose different years to scan for changes.'
     : scanOpticalChanges ? changeStatus : 'Choose a wider year range to check persistence, or select Optical changes.';
-
-  useEffect(() => {
-    if (!radarMode || radarExamples) return;
-    let cancelled = false;
-    setRadarLoadFailed(false);
-    import('./data/radarComparisons.json').then(({ default: scenes }) => {
-      if (!cancelled) setRadarExamples(scenes);
-    }).catch(() => {
-      if (!cancelled) setRadarLoadFailed(true);
-    });
-    return () => { cancelled = true; };
-  }, [radarMode, radarExamples]);
 
   const closePlaces = useCallback(() => {
     setPlaceView({ kind: 'closed' });
@@ -139,15 +121,6 @@ export default function App() {
   function handleFocusPlace(place, kind) {
     handlePlaceSelect(kind, place.id);
     setFlyToTarget({ center: place.coordinates, zoom: 15 });
-  }
-
-  function openStudyRadar(sceneId) {
-    closePlaces();
-    if (radarScene?.id === sceneId) setFlyToTarget({ bounds: radarBounds(radarScene), maxZoom: 15 });
-    setRadarSceneId(sceneId);
-    setBasemap('satellite');
-    setCompareSatellite(true);
-    setChangeMode('radar');
   }
 
   async function handlePinSave(pin) {
@@ -1048,12 +1021,11 @@ export default function App() {
               selectedObstructionId={selectedObstructionId}
               onSelectObstruction={handleSelectObstruction}
               basemap={basemap}
-              satelliteLeftYear={radarScene?.years[0] ?? (compareSatellite ? satelliteBeforeYear : satelliteYear)}
-              satelliteRightYear={radarScene?.years[1] ?? (compareSatellite ? satelliteYear : null)}
+              satelliteLeftYear={compareSatellite ? satelliteBeforeYear : satelliteYear}
+              satelliteRightYear={compareSatellite ? satelliteYear : null}
               scanOpticalChanges={scanOpticalChanges}
               changeReferenceYears={changeReferenceYears}
               onChangeStatus={setChangeStatus}
-              radarScene={radarScene}
               pins={pins}
               droppingPin={droppingPin}
               onDropPin={handlePinDrop}
@@ -1165,7 +1137,7 @@ export default function App() {
               {basemap === 'satellite' && (
                 <div className="basis-full">
                   <div className="inline-flex max-w-[min(100%,45rem)] flex-wrap items-center gap-2 rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-auto">
-                    {compareSatellite && !radarMode && (
+                    {compareSatellite && (
                       <label className="flex items-center gap-1.5">
                         Left year
                         <select
@@ -1177,18 +1149,16 @@ export default function App() {
                         </select>
                       </label>
                     )}
-                    {!radarMode && (
-                      <label className="flex items-center gap-1.5">
-                        {compareSatellite ? 'Right year' : 'Imagery year'}
-                        <select
-                          value={satelliteYear}
-                          onChange={(event) => setSatelliteYear(Number(event.target.value))}
-                          className={MAP_CONTROL}
-                        >
-                          {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
-                        </select>
-                      </label>
-                    )}
+                    <label className="flex items-center gap-1.5">
+                      {compareSatellite ? 'Right year' : 'Imagery year'}
+                      <select
+                        value={satelliteYear}
+                        onChange={(event) => setSatelliteYear(Number(event.target.value))}
+                        className={MAP_CONTROL}
+                      >
+                        {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
+                      </select>
+                    </label>
                     <button
                       type="button"
                       aria-pressed={compareSatellite}
@@ -1199,11 +1169,9 @@ export default function App() {
                     >
                       Compare years
                     </button>
-                    {!radarMode && (
-                      <span className="text-[#5A6472]">
-                        {compareSatellite && !distinctYears ? 'Choose two years to compare' : 'Annual mosaics'}
-                      </span>
-                    )}
+                    <span className="text-[#5A6472]">
+                      {compareSatellite && !distinctYears ? 'Choose two years to compare' : 'Annual mosaics'}
+                    </span>
                     {compareSatellite && (
                       <label className="flex flex-wrap items-center gap-1.5">
                         Change detection
@@ -1211,38 +1179,10 @@ export default function App() {
                           <option value="off">Off</option>
                           <option value="construction">Construction-like changes</option>
                           <option value="optical">Optical changes</option>
-                          <option value="radar">Narrow radar (test scenes)</option>
                         </select>
                       </label>
                     )}
-                    {radarScene && (
-                      <div className="flex basis-full flex-wrap items-center gap-2 border-t border-[#E2E0D8] pt-1.5">
-                        <label className="flex max-w-full flex-wrap items-center gap-1.5">
-                          Radar scene
-                          <select value={radarScene.id} onChange={(event) => setRadarSceneId(event.target.value)} className={`${MAP_CONTROL} max-w-full`}>
-                            {radarExamples.map((scene) => <option key={scene.id} value={scene.id}>{scene.title}</option>)}
-                          </select>
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() => setFlyToTarget({ bounds: radarBounds(radarScene), maxZoom: 15 })}
-                          className="cursor-pointer rounded border border-[#E2E0D8] px-2 py-0.5 font-medium text-[#1D4ED8]"
-                        >
-                          Fit radar scene
-                        </button>
-                        <p className="text-[#5A6472]">
-                          <span className="mr-1.5 inline-block size-2 bg-[#FF3997]" aria-hidden="true" />
-                          Click a candidate for radar pass details.
-                          {radarScene.years[0] === radarScene.years[1] && ` ${radarScene.years[0]} optical backdrop.`}
-                        </p>
-                      </div>
-                    )}
-                    {radarMode && !radarScene && (
-                      <p role="status" className="basis-full text-[#5A6472]">
-                        {radarLoadFailed ? 'Radar scenes could not load.' : 'Loading radar test scenes…'}
-                      </p>
-                    )}
-                    {activeChangeMode !== 'off' && !radarMode && (
+                    {activeChangeMode !== 'off' && (
                       <p role="status" className="basis-full border-t border-[#E2E0D8] pt-1.5 text-[#5A6472]">{opticalStatus}</p>
                     )}
                   </div>
@@ -1268,7 +1208,6 @@ export default function App() {
                     onClose={closePlaces}
                     onBack={() => setPlaceView({ kind: 'list' })}
                     onFocusPlace={handleFocusPlace}
-                    onOpenRadar={openStudyRadar}
                     onSavePin={handlePinSave}
                     onDeletePin={handlePinDelete}
                   />

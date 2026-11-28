@@ -4,7 +4,6 @@ import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes'
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
 import { STUDY_SITES } from '../data/studySites';
 import { watchOpticalChanges } from '../map/opticalChange';
-import { radarBounds, showRadarChanges } from '../map/radarChange';
 import SatelliteSwipe from './SatelliteSwipe';
 
 const BASEMAPS = {
@@ -180,7 +179,6 @@ export default function PipelineMap({
   scanOpticalChanges,
   changeReferenceYears,
   onChangeStatus,
-  radarScene,
   pins,
   droppingPin,
   onDropPin,
@@ -515,18 +513,11 @@ export default function PipelineMap({
     if (!map || !flyToTarget) return;
 
     if (flyToTarget.bounds) {
-      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: flyToTarget.maxZoom ?? 12 });
+      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: 12 });
     } else if (flyToTarget.center) {
       map.flyTo(flyToTarget.center, flyToTarget.zoom ?? 14, { duration: 0.8 });
     }
   }, [flyToTarget]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !radarScene) return;
-    map.fitBounds(radarBounds(radarScene), { padding: [24, 36], maxZoom: 15, animate: false });
-    return showRadarChanges(map, radarScene);
-  }, [radarScene]);
 
   useEffect(() => {
     const map = mapRef.current;

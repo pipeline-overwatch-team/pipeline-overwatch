@@ -28,11 +28,9 @@ The frontend serves rendered optical tiles from EOX through `/satellite-tiles/` 
 
 Under **Compare years**, choose **Change detection** and zoom in with **Corridor Buffer** enabled. **Construction-like changes** highlights new edges that recur in an additional vintage and filters out broad color shifts. **Optical changes** compares the two selected mosaics for localized differences. Pink pixels are review candidates. Small changes, shadows, and localized vegetation shifts can affect the results.
 
-**Narrow radar (test scenes)** replays eight precomputed Sentinel-1 comparisons at Církvice, Krupá, and Kobylí potok. The pink mask covers the chosen benchmark scene, including areas outside the pipeline buffers. Click a detection to see its estimated span and matching radar dates. The radar results use modified Copernicus Sentinel-1 data via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc) and remain independent of the demo alert workflow.
-
 ### Areas of interest and pins
 
-Teal markers show the Církvice and Krupá bypass sites inside the mapped 300 m pipeline buffers. Open **Areas & pins** to jump to either site and open the matching radar replay.
+Teal markers show the Církvice and Krupá bypass sites inside the mapped 300 m pipeline buffers. Open **Areas & pins** to jump to either site and read its study notes.
 
 Select **Drop pin**, choose a spot, and name it. The API stores shared pins in SQLite, and everyone using the same Pipeline Overwatch instance can view, rename, and delete them. The map refreshes pins automatically. To move pins saved in an earlier version, open **Areas & pins** in the same browser and select **Share browser pins**.
 
