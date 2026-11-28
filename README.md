@@ -14,7 +14,10 @@ Monitors protection corridors using open Copernicus Sentinel-2 (10 m optical) an
 
 ## Local Development
 
+The frontend lives in `po-frontend/`.
+
 ```bash
+cd po-frontend
 pnpm install
 pnpm run dev
 ```
