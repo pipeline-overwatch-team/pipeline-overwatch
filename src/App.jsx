@@ -11,7 +11,6 @@ import {
   Search,
   Map as MapIcon,
   BellRing,
-  BarChart3,
 } from 'lucide-react';
 import PipelineMap from './components/PipelineMap';
 import ObstructionInspector from './components/ObstructionInspector';
@@ -19,7 +18,6 @@ import ImportGisModal from './components/ImportGisModal';
 import AuditReportModal from './components/AuditReportModal';
 import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
-import CoverageEconomicsView from './components/CoverageEconomicsView';
 import {
   PIPELINE_CORRIDORS,
   PIPELINE_TERMINALS,
@@ -42,7 +40,7 @@ export default function App() {
   const [dispatchLog, setDispatchLog] = useState(INITIAL_DISPATCH_LOG);
   const [selectedObstructionId, setSelectedObstructionId] = useState('OBS-CZ-014');
 
-  const [activeView, setActiveView] = useState('map'); // 'map' | 'alerts' | 'economics'
+  const [activeView, setActiveView] = useState('map'); // 'map' | 'alerts'
   const [basemap, setBasemap] = useState('cartographic');
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
@@ -548,12 +546,6 @@ export default function App() {
     setFlyToTarget({ center: [49.82, 15.47], zoom: 7, ts: Date.now() });
   };
 
-  const handleSelectHotspotMap = (hs) => {
-    setActiveView('map');
-    setShowHotspots(true);
-    setFlyToTarget({ center: hs.center, zoom: 12, ts: Date.now() });
-  };
-
   return (
     <div className="h-screen w-screen flex flex-col bg-[#F7F6F2] text-[#14181F] overflow-hidden">
       {/* Crisp Daylight Editorial Top Navigation */}
@@ -616,18 +608,6 @@ export default function App() {
               </span>
             )}
           </button>
-
-          <button
-            onClick={() => setActiveView('economics')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded transition cursor-pointer ${
-              activeView === 'economics'
-                ? 'bg-white text-[#14181F] shadow-xs border border-[#E2E0D8]'
-                : 'text-[#5A6472] hover:text-[#14181F]'
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5 text-[#15803D]" />
-            <span>Economics</span>
-          </button>
         </nav>
 
         {/* Right Actions */}
@@ -655,7 +635,6 @@ export default function App() {
         {[
           { id: 'map', label: 'Map & Triage' },
           { id: 'alerts', label: `Alerts (${tier1OpenCount} T1)` },
-          { id: 'economics', label: 'Economics' },
         ].map((v) => (
           <button
             key={v.id}
@@ -680,13 +659,6 @@ export default function App() {
           onOpenDeepDive={openDeepDive}
           onAdvanceStage={handleAdvanceStage}
           onQuickDispatch={handleQuickDispatch}
-        />
-      ) : activeView === 'economics' ? (
-        <CoverageEconomicsView
-          pipelines={pipelines}
-          hotspots={HOTSPOT_ZONES}
-          obstructions={obstructions}
-          onSelectHotspotMap={handleSelectHotspotMap}
         />
       ) : (
         <div className="flex-1 flex min-h-0 relative overflow-hidden">
