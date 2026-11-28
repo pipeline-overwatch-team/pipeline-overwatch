@@ -161,7 +161,7 @@ Differences:
 
 - Named volumes: `sqlite-data` (mounted at `/data` in `po-api` and both workers), `rabbitmq-data`, `redis-data`.
 - `rabbitmq` gets `RABBITMQ_DEFAULT_USER` / `RABBITMQ_DEFAULT_PASS` matching the broker URL.
-- **RabbitMQ healthcheck gotcha (found while testing the workers):** `rabbitmq-diagnostics` run as root before the server has started creates `/var/lib/rabbitmq/.erlang.cookie` owned by root, and RabbitMQ (running as the `rabbitmq` user) then crashes with `eacces` reading it. Compose healthchecks run as root, so keep the healthcheck `interval` at 10 s or more (the first check only fires after one interval, by which time the server has written the cookie itself). Confirm on a fresh `rabbitmq-data` volume with `docker compose down -v && docker compose up`.
+- **RabbitMQ healthcheck gotcha (found while testing the workers):** `rabbitmq-diagnostics` run as root before the server has started creates `/var/lib/rabbitmq/.erlang.cookie` owned by root, and RabbitMQ (running as the `rabbitmq` user) then crashes with `eacces` reading it. Compose healthchecks run as root, and Docker runs them every 5 s during `start_period`, so the healthcheck runs as the `rabbitmq` user: `su-exec rabbitmq rabbitmq-diagnostics -q ping`.
 - `po-api` no longer depends on the workers: tasks wait in RabbitMQ until a worker is up.
 
 ### 7. Frontend proxy
