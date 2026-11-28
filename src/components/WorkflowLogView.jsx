@@ -47,16 +47,16 @@ function getAlertTier(obs) {
       id: 'tier2',
       code: 'TIER 2 · ELEVATED',
       label: 'Inner Statutory Zone (30–150 m)',
-      cls: 'bg-amber-50 text-[#B45309] border-amber-200',
+      cls: 'bg-orange-50 text-[#EA580C] border-orange-200',
       sla: '24–48h SLA',
       route: 'Regional Safety Desk + Stavební úřad Notice',
     };
   }
   return {
     id: 'tier3',
-    code: 'TIER 3 · MONITOR',
+    code: 'TIER 3 · WATCH',
     label: 'Outer Statutory Zone (150–300 m)',
-    cls: 'bg-slate-100 text-[#5A6472] border-[#E2E0D8]',
+    cls: 'bg-yellow-50 text-[#A16207] border-yellow-200',
     sla: 'Weekly Digest',
     route: 'Automated re-check & MERO crossing consent verification',
   };
@@ -98,7 +98,7 @@ export default function WorkflowLogView({
           isClosedRow
             ? 'bg-[#F7F6F2]/70 opacity-85 hover:opacity-100'
             : 'bg-white hover:bg-[#F7F6F2]/70 border-l-4 ' +
-              (obs.tier.id === 'tier1' ? 'border-l-[#DC2626]' : obs.tier.id === 'tier2' ? 'border-l-[#B45309]' : 'border-l-[#1D4ED8]')
+              (obs.tier.id === 'tier1' ? 'border-l-[#DC2626]' : obs.tier.id === 'tier2' ? 'border-l-[#EA580C]' : 'border-l-[#EAB308]')
         }`}
       >
         <div className="min-w-0 space-y-1">

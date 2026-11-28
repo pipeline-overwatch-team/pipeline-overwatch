@@ -17,8 +17,8 @@ import { RECIPIENT_PRESETS } from '../data/czechPipelines';
 
 const SEVERITY_BADGE = {
   critical: 'bg-red-50 text-[#DC2626] border-red-200',
-  warning: 'bg-amber-50 text-[#B45309] border-amber-200',
-  review: 'bg-slate-100 text-[#5A6472] border-[#E2E0D8]',
+  warning: 'bg-orange-50 text-[#EA580C] border-orange-200',
+  review: 'bg-yellow-50 text-[#A16207] border-yellow-200',
   verified: 'bg-emerald-50 text-[#15803D] border-emerald-200',
 };
 

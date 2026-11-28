@@ -31,8 +31,8 @@ import {
 
 const SEVERITY_BADGE = {
   critical: 'bg-red-50 text-[#DC2626] border-red-200',
-  warning: 'bg-amber-50 text-[#B45309] border-amber-200',
-  review: 'bg-slate-100 text-[#5A6472] border-[#E2E0D8]',
+  warning: 'bg-orange-50 text-[#EA580C] border-orange-200',
+  review: 'bg-yellow-50 text-[#A16207] border-yellow-200',
   verified: 'bg-emerald-50 text-[#15803D] border-emerald-200',
 };
 
@@ -708,7 +708,7 @@ export default function App() {
                   </button>
                   {[
                     { id: 'ikl', label: 'IKL', color: '#1D4ED8' },
-                    { id: 'druzba', label: 'Družba', color: '#B45309' },
+                    { id: 'druzba', label: 'Družba', color: '#334155' },
                   ].map((fam) => {
                     const enabled = activeFamilies.includes(fam.id);
                     return (
@@ -794,25 +794,27 @@ export default function App() {
 
                   const renderCard = (obs, isClosed) => {
                     const active = obs.id === selectedObstructionId;
+                    const actionTaken =
+                      obs.status === 'dispatched' ||
+                      obs.status === 'patrol' ||
+                      obs.status === 'escalated' ||
+                      (obs.caseLog || []).some((e) => e.kind !== 'detection');
+
                     const badge = isClosed
                       ? { text: 'Closed', cls: SEVERITY_BADGE.verified }
-                      : obs.status === 'dispatched' || obs.status === 'patrol'
-                      ? { text: 'Dispatched', cls: 'bg-blue-50 text-[#1D4ED8] border-blue-200' }
-                      : obs.status === 'escalated'
-                      ? { text: 'Escalated', cls: 'bg-rose-50 text-[#DC2626] border-rose-200' }
-                      : obs.severity === 'critical'
+                      : obs.severity === 'critical' || obs.distanceFromPipeMeters <= 30
                       ? { text: 'Critical', cls: SEVERITY_BADGE.critical }
-                      : obs.severity === 'warning'
-                      ? { text: 'Warning', cls: SEVERITY_BADGE.warning }
-                      : { text: 'Review', cls: SEVERITY_BADGE.review };
+                      : obs.severity === 'warning' || obs.distanceFromPipeMeters <= 150
+                      ? { text: 'Elevated', cls: SEVERITY_BADGE.warning }
+                      : { text: 'Watch', cls: SEVERITY_BADGE.review };
 
                     const accentBorder = isClosed
                       ? 'border-l-[3px] border-l-[#15803D]/50'
-                      : obs.status === 'dispatched' || obs.status === 'patrol'
-                      ? 'border-l-[3px] border-l-[#1D4ED8]'
-                      : obs.severity === 'critical' || obs.status === 'escalated'
+                      : obs.severity === 'critical' || obs.distanceFromPipeMeters <= 30
                       ? 'border-l-[3px] border-l-[#DC2626]'
-                      : 'border-l-[3px] border-l-[#B45309]';
+                      : obs.severity === 'warning' || obs.distanceFromPipeMeters <= 150
+                      ? 'border-l-[3px] border-l-[#EA580C]'
+                      : 'border-l-[3px] border-l-[#EAB308]';
 
                     return (
                       <button
@@ -836,11 +838,18 @@ export default function App() {
                           >
                             {obs.id}
                           </span>
-                          <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.cls}`}
-                          >
-                            {badge.text}
-                          </span>
+                          <div className="flex items-center gap-1">
+                            {!isClosed && actionTaken && (
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-blue-50 text-[#1D4ED8] border border-blue-200">
+                                Action
+                              </span>
+                            )}
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${badge.cls}`}
+                            >
+                              {badge.text}
+                            </span>
+                          </div>
                         </div>
                         <div
                           className={`text-xs font-medium mt-1 truncate ${
@@ -1033,21 +1042,24 @@ export default function App() {
               </button>
             </div>
 
-            {/* Clean Legend with Open vs Closed Visual Key */}
+            {/* Clean 4-Step Color Scale + Action Ring Legend */}
             <div className="absolute bottom-4 left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm">
               <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Open Critical
+                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Critical
               </span>
               <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" /> Open Warning
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]" /> Elevated
               </span>
               <span className="flex items-center gap-1.5 font-medium">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8]" /> Dispatched
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EAB308]" /> Watch
+              </span>
+              <span className="flex items-center gap-1.5 pl-2 border-l border-[#E2E0D8] font-medium text-[#1D4ED8]">
+                <span className="w-3 h-3 rounded-full bg-white border-2 border-[#1D4ED8]" /> Action Ring
               </span>
               <button
                 onClick={() => setShowClosedOnMap((v) => !v)}
                 className={`flex items-center gap-1.5 pl-2 border-l border-[#E2E0D8] cursor-pointer ${
-                  showClosedOnMap ? 'text-[#5A6472]' : 'text-[#5A6472]/50 line-through'
+                  showClosedOnMap ? 'text-[#15803D] font-medium' : 'text-[#5A6472]/50 line-through'
                 }`}
                 title="Toggle closed alerts on map"
               >

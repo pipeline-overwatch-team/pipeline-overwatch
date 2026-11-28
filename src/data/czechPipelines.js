@@ -40,7 +40,7 @@ export const PIPELINE_CORRIDORS = [
     protectionRadiusMeters: 300,
     statutoryBasis: '§ 3 Act 189/1999 Sb. (Pre-2013: 300 m each side)',
     auditCadence: '2–3 days (Sentinel-2 + SAR)',
-    color: '#B45309',
+    color: '#334155', // Charcoal Slate (distinct from warm alert dots)
     coordinates: [
       [48.8750, 17.1680],
       [48.9950, 16.8580],
@@ -69,7 +69,7 @@ export const PIPELINE_CORRIDORS = [
     protectionRadiusMeters: 300,
     statutoryBasis: '§ 3 Act 189/1999 Sb. (Pre-2013: 300 m each side)',
     auditCadence: 'Weekly (Sentinel-2 Optical)',
-    color: '#D97706',
+    color: '#64748B', // Cool Slate Spur
     coordinates: [
       [49.9480, 15.2680],
       [50.0150, 15.5450],

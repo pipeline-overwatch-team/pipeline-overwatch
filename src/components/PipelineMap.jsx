@@ -23,45 +23,58 @@ const BASEMAPS = {
   },
 };
 
+function hasActionTaken(obs) {
+  if (
+    obs.status === 'dispatched' ||
+    obs.status === 'patrol' ||
+    obs.status === 'escalated'
+  ) {
+    return true;
+  }
+  return (obs.caseLog || []).some((entry) => entry.kind !== 'detection');
+}
+
 function getMarkerTheme(obs) {
   if (obs.status === 'cleared' || obs.closure) {
     return {
-      core: '#94A3B8', // Muted slate for closed/archived
-      border: '#E2E0D8',
-      ring: 'rgba(148, 163, 184, 0.15)',
+      core: '#FFFFFF',
+      ring: 'rgba(21, 128, 61, 0.2)',
       pulse: false,
       closed: true,
+      actionTaken: false,
     };
   }
-  if (obs.status === 'dispatched' || obs.status === 'patrol') {
+
+  const actionTaken = hasActionTaken(obs);
+
+  if (
+    obs.severity === 'critical' ||
+    obs.status === 'escalated' ||
+    obs.distanceFromPipeMeters <= 30
+  ) {
     return {
-      core: '#1D4ED8',
-      ring: 'rgba(29, 78, 216, 0.3)',
-      pulse: false,
+      core: '#DC2626', // Tier 1 Red
+      ring: 'rgba(220, 38, 38, 0.42)',
+      pulse: !actionTaken,
       closed: false,
+      actionTaken,
     };
   }
-  if (obs.severity === 'critical' || obs.status === 'escalated') {
+  if (obs.severity === 'warning' || obs.distanceFromPipeMeters <= 150) {
     return {
-      core: '#DC2626',
-      ring: 'rgba(220, 38, 38, 0.45)',
-      pulse: true,
+      core: '#EA580C', // Tier 2 Orange
+      ring: 'rgba(234, 88, 12, 0.35)',
+      pulse: !actionTaken,
       closed: false,
-    };
-  }
-  if (obs.severity === 'warning') {
-    return {
-      core: '#B45309',
-      ring: 'rgba(180, 83, 9, 0.35)',
-      pulse: true,
-      closed: false,
+      actionTaken,
     };
   }
   return {
-    core: '#D97706',
-    ring: 'rgba(217, 119, 6, 0.28)',
+    core: '#EAB308', // Tier 3 Yellow
+    ring: 'rgba(234, 179, 8, 0.28)',
     pulse: false,
     closed: false,
+    actionTaken,
   };
 }
 
@@ -302,7 +315,7 @@ export default function PipelineMap({
       const size = isSelected ? 18 : theme.closed ? 10 : 14;
 
       const html = `
-        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;opacity:${theme.closed && !isSelected ? 0.68 : 1};">
+        <div class="obstruction-dot ${isSelected ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;opacity:${theme.closed && !isSelected ? 0.72 : 1};">
           ${
             theme.pulse || isSelected
               ? `<span class="obstruction-ring" style="background:${theme.ring};"></span>`
@@ -312,9 +325,15 @@ export default function PipelineMap({
             width:${size}px;
             height:${size}px;
             border-radius:9999px;
-            background:${theme.closed ? '#FFFFFF' : theme.core};
+            background:${theme.core};
             border:${theme.closed ? '2.5px solid #15803D' : '2.5px solid #ffffff'};
-            box-shadow:${theme.closed ? '0 1px 3px rgba(20,24,31,0.22)' : '0 2px 6px rgba(20,24,31,0.35)'};
+            box-shadow:${
+              theme.closed
+                ? '0 1px 3px rgba(20,24,31,0.22)'
+                : theme.actionTaken
+                ? '0 0 0 2.5px #1D4ED8, 0 2px 8px rgba(29,78,216,0.4)'
+                : '0 2px 6px rgba(20,24,31,0.35)'
+            };
             display:block;
           "></span>
         </div>
@@ -337,7 +356,19 @@ export default function PipelineMap({
           <div class="flex items-center gap-1.5 font-semibold text-white">
             <span>${obs.id}</span>
             <span class="text-slate-400">·</span>
-            <span class="uppercase text-[10px] tracking-wider ${theme.closed ? 'text-emerald-300' : 'text-amber-300'}">${theme.closed ? 'CLOSED' : obs.severity}</span>
+            <span class="uppercase text-[10px] tracking-wider ${
+              theme.closed
+                ? 'text-emerald-300'
+                : theme.actionTaken
+                ? 'text-sky-300'
+                : 'text-amber-300'
+            }">${
+          theme.closed
+            ? 'CLOSED'
+            : theme.actionTaken
+            ? `${obs.severity} · ACTION TAKEN`
+            : obs.severity
+        }</span>
           </div>
           <div class="text-slate-200 mt-0.5">${obs.title}</div>
           <div class="text-slate-400 text-[11px] mt-0.5">${obs.distanceFromPipeMeters}m from centerline</div>
