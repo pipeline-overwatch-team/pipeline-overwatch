@@ -18,8 +18,8 @@ import ImportGisModal from './components/ImportGisModal';
 import AuditReportModal from './components/AuditReportModal';
 import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
+import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
 import {
-  PIPELINE_CORRIDORS,
   PIPELINE_TERMINALS,
   HOTSPOT_ZONES,
   INITIAL_OBSTRUCTIONS,
@@ -45,6 +45,7 @@ export default function App() {
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
+  const [showCepro, setShowCepro] = useState(false);
   const [showClosedOnMap, setShowClosedOnMap] = useState(true);
   const [activeFamilies, setActiveFamilies] = useState(['ikl', 'druzba']);
   const [hotspotsOnly, setHotspotsOnly] = useState(false);
@@ -82,9 +83,9 @@ export default function App() {
   const visiblePipelines = useMemo(
     () =>
       pipelines.filter(
-        (p) => !p.lineFamily || activeFamilies.includes(p.lineFamily)
+        (p) => p.lineFamily === 'cepro' ? showCepro : !p.lineFamily || activeFamilies.includes(p.lineFamily)
       ),
-    [pipelines, activeFamilies]
+    [pipelines, activeFamilies, showCepro]
   );
 
   const visiblePipelineIds = useMemo(
@@ -95,7 +96,8 @@ export default function App() {
   const filteredObstructions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return obstructions.filter((obs) => {
-      if (!visiblePipelineIds.has(obs.pipelineId)) return false;
+      // The demo Paramo alert still follows its Družba family filter.
+      if (!visiblePipelineIds.has(obs.pipelineId) && !activeFamilies.includes(obs.lineFamily)) return false;
       if (hotspotsOnly && !obs.isHotspot) return false;
       if (statusFilter === 'action') {
         if (obs.status !== 'pending' && obs.status !== 'reviewing') return false;
@@ -110,7 +112,7 @@ export default function App() {
       }
       return true;
     });
-  }, [obstructions, visiblePipelineIds, hotspotsOnly, statusFilter, searchQuery]);
+  }, [obstructions, visiblePipelineIds, activeFamilies, hotspotsOnly, statusFilter, searchQuery]);
 
   const selectedObstruction = useMemo(
     () => obstructions.find((o) => o.id === selectedObstructionId) || null,
@@ -172,9 +174,10 @@ export default function App() {
   };
 
   const handleFocusPipeline = useCallback((pipe) => {
-    if (!pipe.coordinates?.length) return;
+    const points = getPipelineSegments(pipe).flat();
+    if (!points.length) return;
     setActiveView('map');
-    setFlyToTarget({ bounds: pipe.coordinates, ts: Date.now() });
+    setFlyToTarget({ bounds: points, ts: Date.now() });
   }, []);
 
   const appendLog = useCallback((obstructionId, action, detail, urgency) => {
@@ -543,7 +546,8 @@ export default function App() {
   );
 
   const handleResetView = () => {
-    setFlyToTarget({ center: [49.82, 15.47], zoom: 7, ts: Date.now() });
+    const points = visiblePipelines.flatMap((pipe) => getPipelineSegments(pipe).flat());
+    if (points.length) setFlyToTarget({ bounds: points, ts: Date.now() });
   };
 
   return (
@@ -897,7 +901,7 @@ export default function App() {
                 {/* Corridors List */}
                 <div>
                   <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6472] mb-2">
-                    Monitored Corridors ({visiblePipelines.length})
+                    Mapped Corridors ({visiblePipelines.length})
                   </h2>
                   <div className="space-y-1.5">
                     {visiblePipelines.map((pipe) => (
@@ -916,7 +920,7 @@ export default function App() {
                               {pipe.name}
                             </div>
                             <div className="text-[10px] text-[#5A6472] truncate">
-                              {pipe.operator} · {pipe.protectionRadiusMeters}m buffer
+                              {getPipelineMapNote(pipe)}
                             </div>
                           </div>
                         </div>
@@ -970,6 +974,18 @@ export default function App() {
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                aria-pressed={showCepro}
+                onClick={() => setShowCepro((visible) => !visible)}
+                className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
+                  showCepro ? 'border-[#7C3AED] bg-white text-[#6D28D9]' : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
+                }`}
+              >
+                <span className="w-3 border-t-2 border-dashed border-[#7C3AED]" aria-hidden="true" />
+                ČEPRO
+              </button>
 
               <button
                 onClick={() => setShowCorridorBuffer((v) => !v)}

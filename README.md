@@ -6,13 +6,19 @@ Monitors statutory pipeline protection corridors (**300 m** each side for pre-20
 
 ## Features
 
-- **Map & Triage:** Interactive daylight cartographic map of Czech crude oil corridors (`IKL Crude Corridor`, `Družba Crude Trunkline`, `Družba Eastern Spur`) with true-meter `300 m` / `150 m` statutory buffer polygons, terminals, and hotspot focus zones.
+- **Map & Triage:** Public IKL and Družba traces in Czechia with 300 m example buffers, plus a generalized ČEPRO refined-products layer that starts off. The terminal markers, hotspot zones and alerts are used in the demo workflow.
 - **Signal Deep Dive & Baseline Comparison:** Side-by-side baseline vs. Sentinel-2 (`10 m` `ΔNDVI` / `BSI` / `NDBI`) and Sentinel-1 SAR (`5×20 m` `Δγ` coherence) inspection, control-field seasonality comparison, multi-pass verification table, and explicit **Known vs. Unknown** data-limit boundaries.
 - **Full Alert-to-Closure Documentation:** 5-stage lifecycle stepper (`Detected → Dispatched → Patrol Check → Authority → Closed`), per-alert **Field Comms** log for dispatch/patrol notes, and **Close Alert** disposition & final findings capture.
 - **Alerts & Tiers Dashboard:** Zone-aligned notification routing (**Tier 1 Critical `≤ 30 m`**, **Tier 2 Elevated `30–150 m`**, **Tier 3 Outer `150–300 m` / Permitted**) with quick dispatch, patrol/Policie ČR escalation, and live audit trail.
 - **Corridor Onboarding & Audit Export:** GeoJSON corridor onboarding with `150 m / 300 m` statutory zone presets and documented violation dossier export (`Print / PDF`, `CSV`, `JSON`).
 
-> **Status:** these features live in the frontend prototype, which runs entirely on built-in sample data (`po-frontend/src/data/czechPipelines.js`). It does not call the backend yet. The backend services below are runnable stubs.
+> The frontend prototype bundles the public route overlays and uses sample alerts and workflow data from `po-frontend/src/data/czechPipelines.js`. The backend services below run independently as stubs.
+
+### Map data
+
+- IKL and Družba use [Global Energy Monitor's Global Oil Infrastructure Tracker](https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The traces were clipped to Natural Earth's Czech border and rounded. The bundled 300 m example buffers were calculated in S-JTSK around those traces.
+- ČEPRO uses generalized corridors traced from [ÚÚR sheet 12.4](https://www.uur.cz/media/vz5fkn1j/12-technicka-infrastruktura-aktualizace-2026.pdf#page=23), which credits © ČEPRO for the 2024 route data. Enable this regional overview with the **ČEPRO** button on the map.
+- The published traces are approximate. The example buffers show distances from those traces. Demo alert distances are part of the scenario data.
 
 ## Architecture
 

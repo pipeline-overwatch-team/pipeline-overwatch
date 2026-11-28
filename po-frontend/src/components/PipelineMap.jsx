@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes';
 
 const BASEMAPS = {
   cartographic: {
@@ -191,29 +192,32 @@ export default function PipelineMap({
     group.clearLayers();
 
     pipelines.forEach((pipe) => {
-      if (!pipe.coordinates || pipe.coordinates.length < 2) return;
+      const segments = getPipelineSegments(pipe).filter((line) => line?.length >= 2);
+      if (!segments.length) return;
+      const color = pipe.color || '#1D4ED8';
+      const dashArray = pipe.generalized || pipe.isImported ? '7 5' : undefined;
 
-      if (showCorridorBuffer) {
-        // Real-meter statutory protection zone polygon (300m pre-2013 / 150m post-2013 each side)
-        const bufferPoly = buildCorridorBufferPolygon(
-          pipe.coordinates,
-          pipe.protectionRadiusMeters || 300
-        );
-        if (bufferPoly) {
-          L.polygon(bufferPoly, {
-            color: pipe.color || '#1D4ED8',
-            weight: 1,
-            opacity: 0.45,
-            dashArray: '4 3',
-            fillColor: pipe.color || '#1D4ED8',
-            fillOpacity: 0.13,
-            interactive: false,
-          }).addTo(group);
+      if (showCorridorBuffer && !pipe.generalized) {
+        const bufferStyle = {
+          color,
+          weight: 1,
+          opacity: 0.45,
+          dashArray: '4 3',
+          fillColor: color,
+          fillOpacity: 0.13,
+          interactive: false,
+        };
+        if (pipe.bufferGeometry) {
+          L.geoJSON(pipe.bufferGeometry, { interactive: false, style: bufferStyle }).addTo(group);
+        } else {
+          for (const segment of segments) {
+            const buffer = buildCorridorBufferPolygon(segment, pipe.protectionRadiusMeters ?? 300);
+            if (buffer) L.polygon(buffer, bufferStyle).addTo(group);
+          }
         }
 
-        // Subtle screen-space corridor halo so the zone remains legible at national zoom
-        L.polyline(pipe.coordinates, {
-          color: pipe.color || '#1D4ED8',
+        L.polyline(segments, {
+          color,
           weight: 12,
           opacity: 0.1,
           lineCap: 'round',
@@ -223,30 +227,36 @@ export default function PipelineMap({
       }
 
       // Crisp white halo for legibility on both light maps & orthophotos
-      L.polyline(pipe.coordinates, {
+      L.polyline(segments, {
         color: '#FFFFFF',
         weight: 5,
         opacity: 0.85,
         lineCap: 'round',
         lineJoin: 'round',
+        dashArray: pipe.generalized ? dashArray : undefined,
+        interactive: false,
       }).addTo(group);
 
-      const line = L.polyline(pipe.coordinates, {
-        color: pipe.color || '#1D4ED8',
+      const line = L.polyline(segments, {
+        color,
         weight: 2.8,
         opacity: 0.95,
-        dashArray: pipe.isImported ? '7 5' : undefined,
+        dashArray,
+        attribution: pipe.attribution,
         lineCap: 'round',
         lineJoin: 'round',
       }).addTo(group);
 
-      line.bindTooltip(
-        `<div class="text-xs">
-          <div class="font-semibold text-white">${pipe.name}</div>
-          <div class="text-slate-300">${pipe.operator} · ${pipe.protectionRadiusMeters || 30}m buffer</div>
-        </div>`,
-        { sticky: true, className: 'obstruction-tooltip' }
-      );
+      const tooltip = document.createElement('div');
+      tooltip.className = 'text-xs';
+      const title = document.createElement('div');
+      title.className = 'font-semibold text-white';
+      title.textContent = pipe.name;
+      const detail = document.createElement('div');
+      detail.className = 'text-slate-300';
+      detail.textContent = `${pipe.operator} · ${getPipelineMapNote(pipe)}`;
+      tooltip.append(title, detail);
+      line.bindTooltip(tooltip, { sticky: true, className: 'obstruction-tooltip' });
     });
   }, [pipelines, showCorridorBuffer]);
 
