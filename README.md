@@ -38,6 +38,12 @@ Diagram source: [`docs/architecture.puml`](docs/architecture.puml). Regenerate t
 
 Requires Docker with Compose.
 
+Create a `.env` file from the template and set your own RabbitMQ login in it. `.env` is gitignored, and Compose refuses to start without it.
+
+```bash
+cp .env.example .env
+```
+
 ```bash
 docker compose up --build
 ```
@@ -48,8 +54,6 @@ docker compose up --build
 | `http://localhost:8080/api/health` | API through the frontend's proxy |
 | `http://localhost:8000/docs` | API docs (direct, for debugging) |
 | `http://localhost:15672/` | RabbitMQ dashboard (log in with the values from your `.env`) |
-
-The RabbitMQ login is a dev-only default. Override it with `RABBITMQ_USER` and `RABBITMQ_PASSWORD` in a `.env` file at the repo root.
 
 Stop the stack with `docker compose down`. Add `-v` to also delete the database, queues and task results.
 
@@ -69,7 +73,7 @@ Open `http://localhost:5173/` in your browser. The Vite dev server has no `/api`
 
 `po-api` and the workers use [uv](https://docs.astral.sh/uv/). Each service is its own uv project with a committed `uv.lock`. Add dependencies with `uv add <package>` inside the service folder.
 
-To run one outside Docker, start RabbitMQ and Redis with Compose and expose their ports, or point `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND` at your own instances. Then:
+To run one outside Docker, you need RabbitMQ and Redis reachable from your machine: either expose their ports from Compose or use your own instances. Set `CELERY_BROKER_URL` (required, e.g. `amqp://<user>:<password>@localhost:5672//`) and, if Redis isn't on `localhost:6379`, `CELERY_RESULT_BACKEND`. Then:
 
 ```bash
 cd po-api

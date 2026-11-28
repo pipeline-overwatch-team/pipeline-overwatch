@@ -21,9 +21,20 @@ QUEUE = "calculation"  # must match po-api's CALCULATION_QUEUE
 # SQLite database created by po-api. Workers only read and write rows.
 DATABASE_PATH = Path(os.environ.get("DATABASE_PATH", "data/overwatch.db"))
 
+
+def _broker_url() -> str:
+    # No default: the URL contains the RabbitMQ password.
+    url = os.environ.get("CELERY_BROKER_URL")
+    if not url:
+        raise RuntimeError(
+            "CELERY_BROKER_URL is not set (e.g. amqp://<user>:<password>@localhost:5672//)"
+        )
+    return url
+
+
 app = Celery(
     "calculation-worker",
-    broker=os.environ["CELERY_BROKER_URL"],
+    broker=_broker_url(),
     backend=os.environ.get("CELERY_RESULT_BACKEND", "redis://localhost:6379/0"),
 )
 app.conf.update(

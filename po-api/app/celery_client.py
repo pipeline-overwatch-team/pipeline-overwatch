@@ -16,9 +16,20 @@ CALCULATION_QUEUE = "calculation"
 GIS_INGESTION_TASK = "gis_ingestion.run"
 GIS_INGESTION_QUEUE = "gis_ingestion"
 
+
+def _broker_url() -> str:
+    # No default: the URL contains the RabbitMQ password.
+    url = os.environ.get("CELERY_BROKER_URL")
+    if not url:
+        raise RuntimeError(
+            "CELERY_BROKER_URL is not set (e.g. amqp://<user>:<password>@localhost:5672//)"
+        )
+    return url
+
+
 celery_app = Celery(
     "po-api",
-    broker=os.environ["CELERY_BROKER_URL"],
+    broker=_broker_url(),
     backend=os.environ.get("CELERY_RESULT_BACKEND", "redis://localhost:6379/0"),
 )
 celery_app.conf.update(

@@ -6,9 +6,12 @@
 # API (debugging):  http://localhost:8000/docs
 # RabbitMQ UI:      http://localhost:15672
 #
-# The RabbitMQ credentials below are dev-only defaults. Override them with
-# RABBITMQ_USER / RABBITMQ_PASSWORD in a .env file (gitignored) before
-# deploying anywhere.
+# Credentials come from a .env file next to this one (gitignored). Create it
+# from the template first:
+#
+#   cp .env.example .env    # then fill in the values
+#
+# Compose refuses to start if RABBITMQ_USER or RABBITMQ_PASSWORD is unset.
 
 name: pipeline-overwatch
 

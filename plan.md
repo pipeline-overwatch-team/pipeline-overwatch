@@ -98,11 +98,11 @@ Every Python service reads the same variables; no shared Python package for now.
 
 | Variable | Value in Compose |
 | --- | --- |
-| `CELERY_BROKER_URL` | `amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672//` |
+| `CELERY_BROKER_URL` | `amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672//` (built from `.env`; no default in code) |
 | `CELERY_RESULT_BACKEND` | `redis://redis:6379/0` |
 | `DATABASE_PATH` | `/data/overwatch.db` |
 
-The RabbitMQ credentials are dev-only defaults set in `docker-compose.yml`; move them to an `.env` file (already gitignored) before anything is deployed.
+The RabbitMQ credentials come from a gitignored `.env` file (template: `.env.example`). Neither `docker-compose.yml` nor the Python code has a fallback, so a missing value stops startup instead of silently using a known password.
 
 ### 2. `po-api`
 
