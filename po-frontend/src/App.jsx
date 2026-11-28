@@ -20,6 +20,8 @@ import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
 import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
 import { SATELLITE_YEARS } from './data/satelliteImagery';
+import { referenceYears } from './map/opticalChange';
+import { radarBounds } from './map/radarChange';
 import {
   PIPELINE_TERMINALS,
   HOTSPOT_ZONES,
@@ -35,6 +37,8 @@ const SEVERITY_BADGE = {
   verified: 'bg-emerald-50 text-[#15803D] border-emerald-200',
 };
 
+const MAP_CONTROL = 'rounded border border-[#E2E0D8] px-1 py-0.5';
+
 export default function App() {
   const [pipelines, setPipelines] = useState(PIPELINE_CORRIDORS);
   const [obstructions, setObstructions] = useState(INITIAL_OBSTRUCTIONS);
@@ -46,6 +50,11 @@ export default function App() {
   const [satelliteYear, setSatelliteYear] = useState(2025);
   const [satelliteBeforeYear, setSatelliteBeforeYear] = useState(2018);
   const [compareSatellite, setCompareSatellite] = useState(false);
+  const [changeMode, setChangeMode] = useState('off');
+  const [changeStatus, setChangeStatus] = useState('');
+  const [radarExamples, setRadarExamples] = useState(null);
+  const [radarSceneId, setRadarSceneId] = useState(null);
+  const [radarLoadFailed, setRadarLoadFailed] = useState(false);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
@@ -64,6 +73,31 @@ export default function App() {
   const [deepDiveState, setDeepDiveState] = useState({ id: null, tab: 'evidence' });
   const [flyToTarget, setFlyToTarget] = useState(null);
   const [toast, setToast] = useState(null);
+
+  const activeChangeMode = basemap === 'satellite' && compareSatellite ? changeMode : 'off';
+  const radarMode = activeChangeMode === 'radar';
+  const radarScene = radarMode ? radarExamples?.find((scene) => scene.id === radarSceneId) ?? radarExamples?.[0] : null;
+  const distinctYears = satelliteBeforeYear !== satelliteYear;
+  const changeReferenceYears = useMemo(() => {
+    if (activeChangeMode !== 'construction' || !distinctYears) return null;
+    return referenceYears(Math.min(satelliteBeforeYear, satelliteYear), Math.max(satelliteBeforeYear, satelliteYear));
+  }, [activeChangeMode, distinctYears, satelliteBeforeYear, satelliteYear]);
+  const scanOpticalChanges = distinctYears && (activeChangeMode === 'optical' || Boolean(changeReferenceYears));
+  const opticalStatus = !distinctYears
+    ? 'Choose different years to scan for changes.'
+    : scanOpticalChanges ? changeStatus : 'Choose a wider year range to check persistence, or select Optical changes.';
+
+  useEffect(() => {
+    if (!radarMode || radarExamples) return;
+    let cancelled = false;
+    setRadarLoadFailed(false);
+    import('./data/radarComparisons.json').then(({ default: scenes }) => {
+      if (!cancelled) setRadarExamples(scenes);
+    }).catch(() => {
+      if (!cancelled) setRadarLoadFailed(true);
+    });
+    return () => { cancelled = true; };
+  }, [radarMode, radarExamples]);
 
   useEffect(() => {
     const onResize = () => {
@@ -951,8 +985,12 @@ export default function App() {
               selectedObstructionId={selectedObstructionId}
               onSelectObstruction={handleSelectObstruction}
               basemap={basemap}
-              satelliteLeftYear={compareSatellite ? satelliteBeforeYear : satelliteYear}
-              satelliteRightYear={compareSatellite ? satelliteYear : null}
+              satelliteLeftYear={radarScene?.years[0] ?? (compareSatellite ? satelliteBeforeYear : satelliteYear)}
+              satelliteRightYear={radarScene?.years[1] ?? (compareSatellite ? satelliteYear : null)}
+              scanOpticalChanges={scanOpticalChanges}
+              changeReferenceYears={changeReferenceYears}
+              onChangeStatus={setChangeStatus}
+              radarScene={radarScene}
               showCorridorBuffer={showCorridorBuffer}
               showHotspots={showHotspots}
               showTerminals={showTerminals}
@@ -1039,29 +1077,31 @@ export default function App() {
               </button>
               {basemap === 'satellite' && (
                 <div className="basis-full">
-                  <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-auto">
-                    {compareSatellite && (
+                  <div className="inline-flex max-w-[min(100%,45rem)] flex-wrap items-center gap-2 rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-auto">
+                    {compareSatellite && !radarMode && (
                       <label className="flex items-center gap-1.5">
                         Left year
                         <select
                           value={satelliteBeforeYear}
                           onChange={(event) => setSatelliteBeforeYear(Number(event.target.value))}
-                          className="rounded border border-[#E2E0D8] px-1 py-0.5"
+                          className={MAP_CONTROL}
                         >
                           {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
                         </select>
                       </label>
                     )}
-                    <label className="flex items-center gap-1.5">
-                      {compareSatellite ? 'Right year' : 'Imagery year'}
-                      <select
-                        value={satelliteYear}
-                        onChange={(event) => setSatelliteYear(Number(event.target.value))}
-                        className="rounded border border-[#E2E0D8] px-1 py-0.5"
-                      >
-                        {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
-                      </select>
-                    </label>
+                    {!radarMode && (
+                      <label className="flex items-center gap-1.5">
+                        {compareSatellite ? 'Right year' : 'Imagery year'}
+                        <select
+                          value={satelliteYear}
+                          onChange={(event) => setSatelliteYear(Number(event.target.value))}
+                          className={MAP_CONTROL}
+                        >
+                          {SATELLITE_YEARS.map((year) => <option key={year}>{year}</option>)}
+                        </select>
+                      </label>
+                    )}
                     <button
                       type="button"
                       aria-pressed={compareSatellite}
@@ -1072,16 +1112,59 @@ export default function App() {
                     >
                       Compare years
                     </button>
-                    <span className="text-[#5A6472]">
-                      {compareSatellite && satelliteBeforeYear === satelliteYear ? 'Choose two years to compare' : 'Annual mosaics'}
-                    </span>
+                    {!radarMode && (
+                      <span className="text-[#5A6472]">
+                        {compareSatellite && !distinctYears ? 'Choose two years to compare' : 'Annual mosaics'}
+                      </span>
+                    )}
+                    {compareSatellite && (
+                      <label className="flex flex-wrap items-center gap-1.5">
+                        Change detection
+                        <select value={changeMode} onChange={(event) => setChangeMode(event.target.value)} className={MAP_CONTROL}>
+                          <option value="off">Off</option>
+                          <option value="construction">Construction-like changes</option>
+                          <option value="optical">Optical changes</option>
+                          <option value="radar">Narrow radar (test scenes)</option>
+                        </select>
+                      </label>
+                    )}
+                    {radarScene && (
+                      <div className="flex basis-full flex-wrap items-center gap-2 border-t border-[#E2E0D8] pt-1.5">
+                        <label className="flex max-w-full flex-wrap items-center gap-1.5">
+                          Radar scene
+                          <select value={radarScene.id} onChange={(event) => setRadarSceneId(event.target.value)} className={`${MAP_CONTROL} max-w-full`}>
+                            {radarExamples.map((scene) => <option key={scene.id} value={scene.id}>{scene.title}</option>)}
+                          </select>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => setFlyToTarget({ bounds: radarBounds(radarScene), maxZoom: 15 })}
+                          className="cursor-pointer rounded border border-[#E2E0D8] px-2 py-0.5 font-medium text-[#1D4ED8]"
+                        >
+                          Fit radar scene
+                        </button>
+                        <p className="text-[#5A6472]">
+                          <span className="mr-1.5 inline-block size-2 bg-[#FF3997]" aria-hidden="true" />
+                          Click a candidate for radar pass details.
+                          {radarScene.years[0] === radarScene.years[1] && ` ${radarScene.years[0]} optical backdrop.`}
+                        </p>
+                      </div>
+                    )}
+                    {radarMode && !radarScene && (
+                      <p role="status" className="basis-full text-[#5A6472]">
+                        {radarLoadFailed ? 'Radar scenes could not load.' : 'Loading radar test scenes…'}
+                      </p>
+                    )}
+                    {activeChangeMode !== 'off' && !radarMode && (
+                      <p role="status" className="basis-full border-t border-[#E2E0D8] pt-1.5 text-[#5A6472]">{opticalStatus}</p>
+                    )}
                   </div>
                 </div>
               )}
             </div>
 
             {/* Clean 4-Step Color Scale + Action Ring Legend */}
-            <div className="absolute bottom-4 left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm">
+            <div className={`absolute ${basemap === 'satellite' ? 'bottom-12' : 'bottom-4'} left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm`}>
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Critical
               </span>

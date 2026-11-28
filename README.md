@@ -24,7 +24,11 @@ Monitors statutory pipeline protection corridors (**300 m** each side for pre-20
 
 Select **Sentinel-2** on the map for an annual EOxCloudless mosaic. Available vintages are 2016 and 2018–2025. **Compare years** opens a swipe view with independently selectable left and right years. Drag the divider or focus it and use the arrow keys.
 
-The browser streams rendered optical tiles directly from EOX. The year identifies a mosaic vintage made from multiple observations. [EOxCloudless attribution and terms](https://cloudless.eox.at/license-non-commercial) list 2016 under CC BY 4.0 and the public 2018–2025 tiles under CC BY-NC-SA 4.0 for prototype use.
+The frontend serves rendered optical tiles from EOX through `/satellite-tiles/` so the browser can read the same pixels for the corridor scan. The year identifies a mosaic vintage made from multiple observations. [EOxCloudless attribution and terms](https://cloudless.eox.at/license-non-commercial) list 2016 under CC BY 4.0 and the public 2018–2025 tiles under CC BY-NC-SA 4.0 for prototype use.
+
+Under **Compare years**, choose **Change detection** and zoom in with **Corridor Buffer** enabled. **Construction-like changes** highlights new edges that recur in an additional vintage and filters out broad color shifts. **Optical changes** compares the two selected mosaics for localized differences. Pink pixels are review candidates. Small changes, shadows, and localized vegetation shifts can affect the results.
+
+**Narrow radar (test scenes)** replays eight precomputed Sentinel-1 comparisons at Církvice, Krupá, and Kobylí potok. The pink mask covers the chosen benchmark scene, including areas outside the pipeline buffers. Click a detection to see its estimated span and matching radar dates. The radar results use modified Copernicus Sentinel-1 data via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc) and remain independent of the demo alert workflow.
 
 ## Architecture
 

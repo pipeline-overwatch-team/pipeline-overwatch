@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes';
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
+import { watchOpticalChanges } from '../map/opticalChange';
+import { radarBounds, showRadarChanges } from '../map/radarChange';
 import SatelliteSwipe from './SatelliteSwipe';
 
 const BASEMAPS = {
@@ -136,6 +138,18 @@ function buildCorridorBufferPolygon(coords, radiusMeters) {
   return [...leftSide, ...rightSide.reverse()];
 }
 
+function corridorPolygons(pipeline) {
+  const geometry = pipeline.bufferGeometry;
+  if (geometry) {
+    const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
+    return polygons.map((polygon) => polygon.map((ring) => ring.map(([lng, lat]) => [lat, lng])));
+  }
+  return getPipelineSegments(pipeline)
+    .map((segment) => buildCorridorBufferPolygon(segment, pipeline.protectionRadiusMeters ?? 300))
+    .filter(Boolean)
+    .map((ring) => [ring]);
+}
+
 export default function PipelineMap({
   pipelines,
   terminals,
@@ -146,6 +160,10 @@ export default function PipelineMap({
   basemap,
   satelliteLeftYear,
   satelliteRightYear,
+  scanOpticalChanges,
+  changeReferenceYears,
+  onChangeStatus,
+  radarScene,
   showCorridorBuffer,
   showHotspots,
   showTerminals,
@@ -163,6 +181,10 @@ export default function PipelineMap({
   const [rightTileError, setRightTileError] = useState(false);
   const leftYear = basemap === 'satellite' ? satelliteLeftYear : null;
   const rightYear = leftYear && satelliteRightYear !== leftYear ? satelliteRightYear : null;
+  const corridors = useMemo(() => {
+    if (!showCorridorBuffer) return new Map();
+    return new Map(pipelines.filter((pipe) => !pipe.generalized).map((pipe) => [pipe.id, corridorPolygons(pipe)]));
+  }, [pipelines, showCorridorBuffer]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -179,6 +201,9 @@ export default function PipelineMap({
       element.style.zIndex = '200';
       element.style.pointerEvents = 'none';
     }
+    const changes = map.createPane('changeMask');
+    changes.style.zIndex = '350';
+    changes.style.pointerEvents = 'none';
 
     pipelineLayerRef.current = L.layerGroup().addTo(map);
     hotspotLayerRef.current = L.layerGroup().addTo(map);
@@ -234,10 +259,10 @@ export default function PipelineMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !leftYear) return;
-    const attribution = satelliteAttribution(rightYear ? [leftYear, rightYear] : [leftYear]);
+    const attribution = satelliteAttribution([leftYear, rightYear, ...(changeReferenceYears ?? [])].filter(Boolean));
     map.attributionControl.addAttribution(attribution);
     return () => map.attributionControl.removeAttribution(attribution);
-  }, [leftYear, rightYear]);
+  }, [leftYear, rightYear, changeReferenceYears]);
 
   const comparingSatellite = Boolean(rightYear);
   useEffect(() => {
@@ -254,6 +279,14 @@ export default function PipelineMap({
       rightPane.style.clip = '';
     };
   }, [comparingSatellite]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !scanOpticalChanges || !rightYear) return;
+    const years = [leftYear, rightYear].sort((a, b) => a - b);
+    const polygons = Array.from(corridors.values()).flat();
+    return watchOpticalChanges(map, polygons, years, changeReferenceYears, onChangeStatus);
+  }, [scanOpticalChanges, leftYear, rightYear, corridors, changeReferenceYears, onChangeStatus]);
 
   useEffect(() => {
     const group = pipelineLayerRef.current;
@@ -276,13 +309,8 @@ export default function PipelineMap({
           fillOpacity: 0.13,
           interactive: false,
         };
-        if (pipe.bufferGeometry) {
-          L.geoJSON(pipe.bufferGeometry, { interactive: false, style: bufferStyle }).addTo(group);
-        } else {
-          for (const segment of segments) {
-            const buffer = buildCorridorBufferPolygon(segment, pipe.protectionRadiusMeters ?? 300);
-            if (buffer) L.polygon(buffer, bufferStyle).addTo(group);
-          }
+        for (const polygon of corridors.get(pipe.id) ?? []) {
+          L.polygon(polygon, bufferStyle).addTo(group);
         }
 
         L.polyline(segments, {
@@ -327,7 +355,7 @@ export default function PipelineMap({
       tooltip.append(title, detail);
       line.bindTooltip(tooltip, { sticky: true, className: 'obstruction-tooltip' });
     });
-  }, [pipelines, showCorridorBuffer]);
+  }, [pipelines, showCorridorBuffer, corridors]);
 
   useEffect(() => {
     const group = hotspotLayerRef.current;
@@ -466,11 +494,18 @@ export default function PipelineMap({
     if (!map || !flyToTarget) return;
 
     if (flyToTarget.bounds) {
-      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: 12 });
+      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: flyToTarget.maxZoom ?? 12 });
     } else if (flyToTarget.center) {
       map.flyTo(flyToTarget.center, flyToTarget.zoom ?? 14, { duration: 0.8 });
     }
   }, [flyToTarget]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !radarScene) return;
+    map.fitBounds(radarBounds(radarScene), { padding: [24, 36], maxZoom: 15, animate: false });
+    return showRadarChanges(map, radarScene);
+  }, [radarScene]);
 
   const updatePosition = (value) => {
     const next = Math.max(0, Math.min(100, value));

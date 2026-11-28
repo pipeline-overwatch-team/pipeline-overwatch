@@ -125,6 +125,8 @@
 .satellite-swipe-year-right { right: 12px; }
 .satellite-tile-status { bottom: 126px; left: 12px; z-index: 11; }
 
+.change-mask { image-rendering: pixelated; }
+
 /* Sharp Cartographic Obstruction Markers */
 .obstruction-marker-wrapper {
   background: transparent;

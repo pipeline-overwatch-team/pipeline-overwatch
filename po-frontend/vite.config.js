@@ -4,4 +4,14 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      '^/satellite-tiles/s2cloudless(?:-20(?:1[89]|2[0-5]))?_3857/default/g/(?:[0-9]|1[0-4])/[0-9]{1,5}/[0-9]{1,5}\\.jpg$': {
+        target: 'https://tiles.maps.eox.at',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/satellite-tiles/', '/wmts/1.0.0/'),
+        proxyTimeout: 15000,
+      },
+    },
+  },
 });

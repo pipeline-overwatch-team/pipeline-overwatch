@@ -3,7 +3,7 @@ export const SATELLITE_NATIVE_ZOOM = 14;
 
 export function satelliteTileUrl(year) {
   const layer = year === 2016 ? 's2cloudless' : `s2cloudless-${year}`;
-  return `https://tiles.maps.eox.at/wmts/1.0.0/${layer}_3857/default/g/{z}/{y}/{x}.jpg`;
+  return `/satellite-tiles/${layer}_3857/default/g/{z}/{y}/{x}.jpg`;
 }
 
 export function satelliteAttribution(years) {
