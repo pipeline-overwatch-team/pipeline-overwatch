@@ -2,15 +2,17 @@
 
 **Pipeline Encroachment Intelligence** for Czech Republic crude oil corridors (**MERO ČR**: IKL & Družba).
 
-Monitors statutory pipeline protection corridors (**300 m** each side for pre-2013 lines; **150 m** each side for post-2013 lines under **§ 3 of Czech Act No. 189/1999 Sb.**) using open Copernicus Sentinel-2 (10 m optical) and Sentinel-1 SAR (5×20 m radar) change signals layered over ČÚZK 12.5 cm Ortofoto baselines, cross-referenced against Czech ČÚZK cadastral parcels and RÚIAN / Stavební úřad building permits.
+Pipeline Overwatch is a prototype for reviewing changes near mapped Czech pipeline corridors. It combines annual Sentinel-2 imagery, dated construction replays, shared pins, and a sample alert workflow.
+
+See the [technical guide](docs/technical-guide.md) for setup, architecture, data sources, detection methods, API contracts, and benchmark reproduction.
 
 ## Features
 
-- **Map & Triage:** Public IKL and Družba traces in Czechia with 300 m example buffers, plus a generalized ČEPRO refined-products layer that starts off. The terminal markers, hotspot zones and alerts are used in the demo workflow.
-- **Signal Deep Dive & Baseline Comparison:** Side-by-side baseline vs. Sentinel-2 (`10 m` `ΔNDVI` / `BSI` / `NDBI`) and Sentinel-1 SAR (`5×20 m` `Δγ` coherence) inspection, control-field seasonality comparison, multi-pass verification table, and explicit **Known vs. Unknown** data-limit boundaries.
-- **Full Alert-to-Closure Documentation:** 5-stage lifecycle stepper (`Detected → Dispatched → Patrol Check → Authority → Closed`), per-alert **Field Comms** log for dispatch/patrol notes, and **Close Alert** disposition & final findings capture.
-- **Alerts & Tiers Dashboard:** Zone-aligned notification routing (**Tier 1 Critical `≤ 30 m`**, **Tier 2 Elevated `30–150 m`**, **Tier 3 Outer `150–300 m` / Permitted**) with quick dispatch, patrol/Policie ČR escalation, and live audit trail.
-- **Corridor Onboarding & Audit Export:** GeoJSON corridor onboarding with `150 m / 300 m` statutory zone presets and documented violation dossier export (`Print / PDF`, `CSV`, `JSON`).
+- **Map & Triage** shows public IKL and Družba traces with 300 m example buffers and a generalized ČEPRO layer that starts off.
+- **Compare years** adds a swipe divider and scans the visible corridor for localized optical changes or persistent new edges.
+- **Historical replay** shows dated construction evidence from the Církvice and Krupá benchmark sites.
+- **Areas & pins** links to the benchmark sites and saves review locations in the shared database.
+- **Alerts & Tiers** demonstrates sample alert review, field communications, dispatch, and closure. **Import GIS** adds an in-session route and **Export Audit** exports the sample case records.
 
 > The frontend prototype bundles the public route overlays and uses sample alerts and workflow data from `po-frontend/src/data/czechPipelines.js`. The API persists shared pins and the analysis workers run as stubs.
 
@@ -115,7 +117,7 @@ pnpm install
 pnpm run dev
 ```
 
-Open `http://localhost:5173/` in your browser. The Vite dev server has no `/api` proxy yet; use the Compose stack to test the frontend against the API.
+Open `http://localhost:5173/` in your browser. Vite proxies `/api` to `http://127.0.0.1:8000`. Run the API through Compose or the host setup below to test shared pins.
 
 ### Python services
 
