@@ -3,9 +3,11 @@ import L from 'leaflet';
 import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes';
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
 import { STUDY_SITES } from '../data/studySites';
-import { watchOpticalChanges } from '../map/opticalChange';
+import { referenceYears, watchOpticalChanges } from '../map/opticalChange';
 import { addReplayLayers, replayDate } from '../map/historicalReplay';
 import SatelliteSwipe from './SatelliteSwipe';
+import CompareAreaSelection from './CompareAreaSelection';
+import AreaComparisonDialog from './AreaComparisonDialog';
 
 const BASEMAPS = {
   cartographic: {
@@ -181,6 +183,8 @@ export default function PipelineMap({
   scanOpticalChanges,
   changeReferenceYears,
   onChangeStatus,
+  selectingComparisonArea,
+  onEndComparisonSelection,
   replaySite,
   replay,
   replayWindow,
@@ -208,12 +212,12 @@ export default function PipelineMap({
   const applyComparisonClip = useRef(null);
   const [leftTileError, setLeftTileError] = useState(false);
   const [rightTileError, setRightTileError] = useState(false);
+  const [comparisonSelection, setComparisonSelection] = useState(null);
   const leftYear = basemap === 'satellite' ? satelliteLeftYear : null;
   const rightYear = leftYear && satelliteRightYear !== leftYear ? satelliteRightYear : null;
-  const corridors = useMemo(() => {
-    if (!showCorridorBuffer) return new Map();
-    return new Map(pipelines.filter((pipe) => !pipe.generalized).map((pipe) => [pipe.id, corridorPolygons(pipe)]));
-  }, [pipelines, showCorridorBuffer]);
+  const corridors = useMemo(() => new Map(
+    pipelines.filter((pipe) => !pipe.generalized).map((pipe) => [pipe.id, corridorPolygons(pipe)])
+  ), [pipelines]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -230,6 +234,9 @@ export default function PipelineMap({
       element.style.zIndex = '200';
       element.style.pointerEvents = 'none';
     }
+    const corridorPane = map.createPane('corridorBuffer');
+    corridorPane.style.zIndex = '340';
+    corridorPane.style.pointerEvents = 'none';
     const changes = map.createPane('changeMask');
     changes.style.zIndex = '350';
     changes.style.pointerEvents = 'none';
@@ -326,9 +333,9 @@ export default function PipelineMap({
     const map = mapRef.current;
     if (!map || !scanOpticalChanges || !rightYear) return;
     const years = [leftYear, rightYear].sort((a, b) => a - b);
-    const polygons = Array.from(corridors.values()).flat();
+    const polygons = showCorridorBuffer ? Array.from(corridors.values()).flat() : [];
     return watchOpticalChanges(map, polygons, years, changeReferenceYears, onChangeStatus);
-  }, [scanOpticalChanges, leftYear, rightYear, corridors, changeReferenceYears, onChangeStatus]);
+  }, [scanOpticalChanges, leftYear, rightYear, corridors, showCorridorBuffer, changeReferenceYears, onChangeStatus]);
 
   useEffect(() => {
     const group = pipelineLayerRef.current;
@@ -342,27 +349,15 @@ export default function PipelineMap({
       const dashArray = pipe.generalized || pipe.isImported ? '7 5' : undefined;
 
       if (showCorridorBuffer && !pipe.generalized) {
-        const bufferStyle = {
-          color,
-          weight: 1,
-          opacity: 0.45,
-          dashArray: '4 3',
-          fillColor: color,
-          fillOpacity: 0.13,
-          interactive: false,
-        };
         for (const polygon of corridors.get(pipe.id) ?? []) {
-          L.polygon(polygon, bufferStyle).addTo(group);
+          const boundary = { pane: 'corridorBuffer', interactive: false };
+          L.polygon(polygon, {
+            ...boundary, color: '#123748', weight: 5, opacity: 0.85, fill: false,
+          }).addTo(group);
+          L.polygon(polygon, {
+            ...boundary, color: '#67E8F9', weight: 2.4, fillColor: '#22D3EE', fillOpacity: 0.15,
+          }).addTo(group);
         }
-
-        L.polyline(segments, {
-          color,
-          weight: 12,
-          opacity: 0.1,
-          lineCap: 'round',
-          lineJoin: 'round',
-          interactive: false,
-        }).addTo(group);
       }
 
       // Crisp white halo for legibility on both light maps & orthophotos
@@ -595,6 +590,14 @@ export default function PipelineMap({
     applyComparisonClip.current?.();
   };
 
+  function selectComparisonArea({ left, top, width, height }) {
+    const map = mapRef.current;
+    const area = L.latLngBounds(map.containerPointToLatLng([left, top]), map.containerPointToLatLng([left + width, top + height]));
+    const years = [leftYear, rightYear].sort((a, b) => a - b);
+    setComparisonSelection({ map, area, corridors: Array.from(corridors.values()).flat(), years, references: referenceYears(...years) });
+    onEndComparisonSelection();
+  }
+
   return (
     <div className="relative h-full w-full">
       <div ref={containerRef} className="isolate h-full w-full" />
@@ -610,6 +613,10 @@ export default function PipelineMap({
       )}
       {leftYear && (leftTileError || (rightYear && rightTileError)) && (
         <p className="satellite-tile-status" role="status">Some Sentinel-2 tiles failed to load.</p>
+      )}
+      {selectingComparisonArea && <CompareAreaSelection onSelect={selectComparisonArea} onCancel={onEndComparisonSelection} />}
+      {comparisonSelection && (
+        <AreaComparisonDialog selection={comparisonSelection} onClose={() => setComparisonSelection(null)} />
       )}
     </div>
   );

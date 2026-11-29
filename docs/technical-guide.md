@@ -93,6 +93,7 @@ The application has three paths for reviewing changes. The browser computes annu
 | **Map & Triage** | Browse the published pipeline traces, display example corridor buffers, and inspect a sample alert. Map controls include basemap, route and context layers, and **Fit CZ Network**. |
 | **Areas & pins** | Jump to the Církvice or Krupá study site. **Drop pin** creates a shared location after naming and saving it. Click a pin or its list entry to rename or delete it. **Share browser pins** imports locations from older versions of the browser-local workflow. |
 | **Sentinel-2 → Compare years** | Compare annual optical mosaics with the swipe divider. Enable **Corridor Buffer**, choose a change mode and zoom to a corridor to request browser-side candidates. |
+| **Select area** | Draw a rectangle in the annual comparison, or press Enter to use the center of the map. The dialog shows matching Before, After, and Detected Changes crops, with the years and imagery credits visible for a screenshot. |
 | **Historical replay** | Review dated evidence on a fixed study site. Use the divider and milestone buttons or open **All windows and evidence** for the complete timeline. |
 | **Alerts & Tiers** | Exercise the sample triage workflow, including dispatch, field communications, escalation, and closure. The demo records these actions in frontend state. |
 | **Import GIS** | Import GeoJSON `Feature` or `FeatureCollection` data containing `LineString` or `MultiLineString` geometry. The browser creates in-session routes and applies the selected 150 m or 300 m buffer preset. The optional initial audit creates a sample alert. |
@@ -128,7 +129,9 @@ Both modes keep groups of at least six candidate pixels within a tile. [Pixel sc
 
 By default the comparison is 2018 versus 2025. The construction mode uses 2016 and 2024 as supporting vintages for that pair. The older reference is the nearest available earlier vintage, or the first vintage inside the interval if necessary. The newer reference is the first vintage after the selected end, or the last distinct vintage inside the interval. The interface asks for a wider comparison when it cannot supply two distinct supporting vintages. [Reference selection](../po-frontend/src/map/opticalChange.js) · [Pixel scoring](../po-frontend/src/map/opticalPixels.js)
 
-Pink pixels represent candidates for visual review. Local crop boundaries and shadows can survive the seasonal filter. Small buildings and narrow works can fall below the pixel threshold. When the newer supporting mosaic is from inside the selected interval, construction first visible in the final mosaic can fail the repeat check. The panel reports failed tile requests separately from a completed scan with no candidates. [Detector status and masks](../po-frontend/src/map/opticalChange.js)
+Pink outlines surround candidate pixels and keep the underlying imagery visible. The selected-area dialog applies the construction mode to the intersection of the selection and the active pipeline corridors, even with the map overlay off. The three crops share an extent and use zoom 14 imagery when the area fits within the tile budget. [Detector status, masks, and crops](../po-frontend/src/map/opticalChange.js)
+
+Local crop boundaries and shadows can survive the seasonal filter. Small buildings and narrow works can fall below the pixel threshold. When the newer supporting mosaic is from inside the selected interval, construction first visible in the final mosaic can fail the repeat check. The panel reports failed tile requests separately from a completed scan with no candidates.
 
 ## Historical replays and benchmarks
 

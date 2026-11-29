@@ -12,6 +12,7 @@ import {
   Map as MapIcon,
   MapPin,
   BellRing,
+  Scan,
 } from 'lucide-react';
 import PipelineMap from './components/PipelineMap';
 import ObstructionInspector from './components/ObstructionInspector';
@@ -56,6 +57,7 @@ export default function App() {
   const [satelliteYear, setSatelliteYear] = useState(2025);
   const [satelliteBeforeYear, setSatelliteBeforeYear] = useState(2018);
   const [compareSatellite, setCompareSatellite] = useState(false);
+  const [selectingComparisonArea, setSelectingComparisonArea] = useState(false);
   const [changeMode, setChangeMode] = useState('off');
   const [changeStatus, setChangeStatus] = useState('');
   const [replaySite, setReplaySite] = useState(null);
@@ -86,6 +88,7 @@ export default function App() {
   const placesButton = useRef(null);
   const dropPinButton = useRef(null);
   const replayButton = useRef(null);
+  const compareAreaButton = useRef(null);
   const droppingPin = placeView.kind === 'drop';
   const placesOpen = placeView.kind !== 'closed' && !droppingPin;
 
@@ -94,6 +97,15 @@ export default function App() {
   const replayPanelOpen = replaySite && !placesOpen && !droppingPin;
   const activeChangeMode = !replaySite && basemap === 'satellite' && compareSatellite ? changeMode : 'off';
   const distinctYears = satelliteBeforeYear !== satelliteYear;
+  const canSelectComparisonArea = activeView === 'map' && !replaySite && basemap === 'satellite' && compareSatellite && distinctYears && !droppingPin;
+  useEffect(() => {
+    if (!canSelectComparisonArea || placesOpen) setSelectingComparisonArea(false);
+  }, [canSelectComparisonArea, placesOpen]);
+
+  const endComparisonSelection = useCallback(() => {
+    setSelectingComparisonArea(false);
+    compareAreaButton.current?.focus({ preventScroll: true });
+  }, []);
   const changeReferenceYears = useMemo(() => {
     if (activeChangeMode !== 'construction' || !distinctYears) return null;
     return referenceYears(Math.min(satelliteBeforeYear, satelliteYear), Math.max(satelliteBeforeYear, satelliteYear));
@@ -1057,6 +1069,8 @@ export default function App() {
               scanOpticalChanges={scanOpticalChanges}
               changeReferenceYears={changeReferenceYears}
               onChangeStatus={setChangeStatus}
+              selectingComparisonArea={canSelectComparisonArea && selectingComparisonArea && !placesOpen}
+              onEndComparisonSelection={endComparisonSelection}
               replaySite={replaySite}
               replay={replay}
               replayWindow={replayWindow}
@@ -1110,6 +1124,8 @@ export default function App() {
               </button>
 
               <button
+                type="button"
+                aria-pressed={showCorridorBuffer}
                 onClick={() => setShowCorridorBuffer((v) => !v)}
                 className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
                   showCorridorBuffer
@@ -1217,6 +1233,23 @@ export default function App() {
                     <span className="text-[#5A6472]">
                       {compareSatellite && !distinctYears ? 'Choose two years to compare' : 'Annual mosaics'}
                     </span>
+                    {canSelectComparisonArea && (
+                      <button
+                        ref={compareAreaButton}
+                        type="button"
+                        aria-pressed={selectingComparisonArea}
+                        className={`inline-flex cursor-pointer items-center gap-1 rounded border px-2 py-0.5 font-medium ${
+                          selectingComparisonArea ? 'border-[#1D4ED8] bg-white text-[#1D4ED8]' : 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                        }`}
+                        onClick={() => {
+                          setPlaceView({ kind: 'closed' });
+                          setSelectingComparisonArea((active) => !active);
+                        }}
+                      >
+                        <Scan className="size-3.5" aria-hidden="true" />
+                        {selectingComparisonArea ? 'Cancel selection' : 'Select area'}
+                      </button>
+                    )}
                     {compareSatellite && (
                       <label className="flex flex-wrap items-center gap-1.5">
                         Change detection
@@ -1229,6 +1262,11 @@ export default function App() {
                     )}
                     {activeChangeMode !== 'off' && (
                       <p role="status" className="basis-full border-t border-[#E2E0D8] pt-1.5 text-[#5A6472]">{opticalStatus}</p>
+                    )}
+                    {selectingComparisonArea && (
+                      <p role="status" className="basis-full border-t border-[#E2E0D8] pt-1.5 text-[#1D4ED8]">
+                        Drag a rectangle on the map. Press Enter to use the center or Esc to cancel.
+                      </p>
                     )}
                   </div>
                 </div>

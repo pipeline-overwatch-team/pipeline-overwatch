@@ -116,3 +116,20 @@ export function paintChanges(before, after, tileMask, references) {
   }
   return rgb;
 }
+
+export function outlineChanges(mask) {
+  const outline = new ImageData(TILE_SIZE, TILE_SIZE);
+  const marked = (x, y) => x >= 0 && x < TILE_SIZE && y >= 0 && y < TILE_SIZE &&
+    mask.data[(y * TILE_SIZE + x) * 4 + 3] > 0;
+
+  for (let y = 0; y < TILE_SIZE; y++) {
+    for (let x = 0; x < TILE_SIZE; x++) {
+      if (marked(x, y)) continue;
+      if (marked(x - 1, y) || marked(x + 1, y) || marked(x, y - 1) || marked(x, y + 1) ||
+          marked(x - 1, y - 1) || marked(x - 1, y + 1) || marked(x + 1, y - 1) || marked(x + 1, y + 1)) {
+        outline.data.set([255, 76, 160, 248], (y * TILE_SIZE + x) * 4);
+      }
+    }
+  }
+  return outline;
+}

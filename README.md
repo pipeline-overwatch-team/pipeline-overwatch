@@ -28,7 +28,9 @@ Select **Sentinel-2** on the map for an annual EOxCloudless mosaic. Available vi
 
 The frontend serves rendered optical tiles from EOX through `/satellite-tiles/` so the browser can read the same pixels for the corridor scan. The year identifies a mosaic vintage made from multiple observations. [EOxCloudless attribution and terms](https://cloudless.eox.at/license-non-commercial) list 2016 under CC BY 4.0 and the public 2018–2025 tiles under CC BY-NC-SA 4.0 for prototype use.
 
-Under **Compare years**, choose **Change detection** and zoom in with **Corridor Buffer** enabled. **Construction-like changes** highlights new edges that recur in an additional vintage and filters out broad color shifts. **Optical changes** compares the two selected mosaics for localized differences. Pink pixels are review candidates. Small changes, shadows, and localized vegetation shifts can affect the results.
+Under **Compare years**, choose **Change detection** and zoom in with **Corridor Buffer** enabled. **Construction-like changes** outlines new edges that recur in an additional vintage and filters out broad color shifts. **Optical changes** compares the two selected mosaics for localized differences. Small changes, shadows, and localized vegetation shifts can affect the results.
+
+Choose **Select area** and drag a rectangle to open matching Before, After, and Detected Changes crops side by side. The third panel outlines construction-like candidates inside the mapped corridor. The panel includes the years and imagery credits for screenshots.
 
 ### Areas of interest and pins
 
