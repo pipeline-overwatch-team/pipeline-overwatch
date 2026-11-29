@@ -20,9 +20,12 @@ import AuditReportModal from './components/AuditReportModal';
 import AlertDeepDiveModal from './components/AlertDeepDiveModal';
 import WorkflowLogView from './components/WorkflowLogView';
 import MapPlacesPanel from './components/MapPlacesPanel';
+import HistoricalReplayPanel from './components/HistoricalReplayPanel';
 import { PIPELINE_CORRIDORS, getPipelineMapNote, getPipelineSegments } from './data/pipelineRoutes';
 import { SATELLITE_YEARS } from './data/satelliteImagery';
+import { STUDY_SITES } from './data/studySites';
 import { referenceYears } from './map/opticalChange';
+import useHistoricalReplay from './map/useHistoricalReplay';
 import useSavedPins from './map/useSavedPins';
 import {
   PIPELINE_TERMINALS,
@@ -55,6 +58,10 @@ export default function App() {
   const [compareSatellite, setCompareSatellite] = useState(false);
   const [changeMode, setChangeMode] = useState('off');
   const [changeStatus, setChangeStatus] = useState('');
+  const [replaySite, setReplaySite] = useState(null);
+  const [replayWindowDate, setReplayWindowDate] = useState(null);
+  const [replayMethod, setReplayMethod] = useState('confirmed');
+  const { replay, error: replayError, retry: retryReplay } = useHistoricalReplay(replaySite);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
   const [showTerminals, setShowTerminals] = useState(true);
@@ -77,10 +84,14 @@ export default function App() {
   const [placeView, setPlaceView] = useState({ kind: 'closed' });
   const placesButton = useRef(null);
   const dropPinButton = useRef(null);
+  const replayButton = useRef(null);
   const droppingPin = placeView.kind === 'drop';
   const placesOpen = placeView.kind !== 'closed' && !droppingPin;
 
-  const activeChangeMode = basemap === 'satellite' && compareSatellite ? changeMode : 'off';
+  const replayWindowIndex = replay?.windows.findIndex(({ date }) => date === (replayWindowDate ?? replay.defaultWindow)) ?? -1;
+  const replayWindow = replay?.windows[replayWindowIndex];
+  const replayPanelOpen = replaySite && !placesOpen && !droppingPin;
+  const activeChangeMode = !replaySite && basemap === 'satellite' && compareSatellite ? changeMode : 'off';
   const distinctYears = satelliteBeforeYear !== satelliteYear;
   const changeReferenceYears = useMemo(() => {
     if (activeChangeMode !== 'construction' || !distinctYears) return null;
@@ -121,6 +132,23 @@ export default function App() {
   function handleFocusPlace(place, kind) {
     handlePlaceSelect(kind, place.id);
     setFlyToTarget({ center: place.coordinates, zoom: 15 });
+  }
+
+  function fitReplay() {
+    if (replay) setFlyToTarget({ bounds: replay.bounds, maxZoom: 15 });
+  }
+
+  function openReplay(site) {
+    if (site === replaySite) fitReplay();
+    setReplaySite(site);
+    setReplayWindowDate(null);
+    setReplayMethod('confirmed');
+    setPlaceView({ kind: 'closed' });
+  }
+
+  function closeReplay() {
+    setReplaySite(null);
+    replayButton.current?.focus({ preventScroll: true });
   }
 
   async function handlePinSave(pin) {
@@ -224,6 +252,7 @@ export default function App() {
 
   const handleSelectObstruction = useCallback(
     (id) => {
+      setReplaySite(null);
       setSelectedObstructionId(id);
       setActiveView('map');
       if (typeof window !== 'undefined' && window.innerWidth < 1024) {
@@ -1014,7 +1043,7 @@ export default function App() {
               terminals={PIPELINE_TERMINALS}
               hotspots={HOTSPOT_ZONES}
               obstructions={
-                showClosedOnMap
+                replaySite ? [] : showClosedOnMap
                   ? filteredObstructions
                   : filteredObstructions.filter((o) => o.status !== 'cleared' && !o.closure)
               }
@@ -1022,10 +1051,14 @@ export default function App() {
               onSelectObstruction={handleSelectObstruction}
               basemap={basemap}
               satelliteLeftYear={compareSatellite ? satelliteBeforeYear : satelliteYear}
-              satelliteRightYear={compareSatellite ? satelliteYear : null}
+              satelliteRightYear={!replaySite && compareSatellite ? satelliteYear : null}
               scanOpticalChanges={scanOpticalChanges}
               changeReferenceYears={changeReferenceYears}
               onChangeStatus={setChangeStatus}
+              replaySite={replaySite}
+              replay={replay}
+              replayWindow={replayWindow}
+              replayResult={replayWindow?.[replayMethod]}
               pins={pins}
               droppingPin={droppingPin}
               onDropPin={handlePinDrop}
@@ -1115,6 +1148,15 @@ export default function App() {
                 Fit CZ Network
               </button>
               <button
+                ref={replayButton}
+                type="button"
+                aria-pressed={Boolean(replaySite)}
+                onClick={() => replaySite ? closeReplay() : openReplay(STUDY_SITES[0].id)}
+                className={`${PLACE_BUTTON} ${replaySite ? 'border-[#7C3AED] text-[#6D28D9]' : 'border-[#E2E0D8] text-[#5A6472]'}`}
+              >
+                Historical replay
+              </button>
+              <button
                 ref={placesButton}
                 type="button"
                 aria-expanded={placesOpen}
@@ -1134,7 +1176,7 @@ export default function App() {
                 <MapPin className="size-3.5" aria-hidden="true" />
                 {droppingPin ? 'Cancel pin' : 'Drop pin'}
               </button>
-              {basemap === 'satellite' && (
+              {basemap === 'satellite' && !replaySite && (
                 <div className="basis-full">
                   <div className="inline-flex max-w-[min(100%,45rem)] flex-wrap items-center gap-2 rounded-md border border-[#E2E0D8] bg-white px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-auto">
                     {compareSatellite && (
@@ -1208,15 +1250,33 @@ export default function App() {
                     onClose={closePlaces}
                     onBack={() => setPlaceView({ kind: 'list' })}
                     onFocusPlace={handleFocusPlace}
+                    onOpenReplay={openReplay}
                     onSavePin={handlePinSave}
                     onDeletePin={handlePinDelete}
+                  />
+                </div>
+              )}
+              {replayPanelOpen && (
+                <div className="min-w-0 basis-full">
+                  <HistoricalReplayPanel
+                    site={replaySite}
+                    onSiteChange={openReplay}
+                    replay={replay}
+                    windowIndex={replayWindowIndex}
+                    onWindowChange={setReplayWindowDate}
+                    method={replayMethod}
+                    onMethodChange={setReplayMethod}
+                    error={replayError}
+                    onRetry={retryReplay}
+                    onFit={fitReplay}
+                    onClose={closeReplay}
                   />
                 </div>
               )}
             </div>
 
             {/* Clean 4-Step Color Scale + Action Ring Legend */}
-            <div className={`absolute ${basemap === 'satellite' ? 'bottom-12' : 'bottom-4'} left-3 z-[400] hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm`}>
+            <div className={`absolute ${basemap === 'satellite' ? 'bottom-12' : 'bottom-4'} left-3 z-[400] hidden ${replaySite ? '' : 'sm:flex'} flex-wrap items-center gap-x-3 gap-y-1 max-w-[calc(100%-84px)] px-3 py-1.5 rounded-md bg-white/95 border border-[#E2E0D8] text-[11px] text-[#14181F] shadow-sm`}>
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Critical
               </span>
@@ -1243,7 +1303,7 @@ export default function App() {
           </main>
 
           {/* Right Obstruction Inspector */}
-          {selectedObstruction && (
+          {selectedObstruction && !replaySite && (
             <ObstructionInspector
               obstruction={selectedObstruction}
               onClose={() => setSelectedObstructionId(null)}

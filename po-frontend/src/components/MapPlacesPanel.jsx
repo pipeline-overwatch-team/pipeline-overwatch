@@ -82,6 +82,7 @@ export default function MapPlacesPanel({
   onClose,
   onBack,
   onFocusPlace,
+  onOpenReplay,
   onSavePin,
   onDeletePin,
 }) {
@@ -126,6 +127,9 @@ export default function MapPlacesPanel({
           <section className="space-y-2">
             <h3 className="font-semibold">{site.name}</h3>
             <p className="text-[#5A6472]">{site.description}</p>
+            <button type="button" className={PRIMARY_BUTTON} onClick={() => onOpenReplay(site.id)}>
+              Open historical replay
+            </button>
           </section>
         )}
         {pin && (

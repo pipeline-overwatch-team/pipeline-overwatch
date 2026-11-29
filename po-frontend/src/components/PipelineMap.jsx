@@ -4,6 +4,7 @@ import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes'
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
 import { STUDY_SITES } from '../data/studySites';
 import { watchOpticalChanges } from '../map/opticalChange';
+import { addReplayLayers } from '../map/historicalReplay';
 import SatelliteSwipe from './SatelliteSwipe';
 
 const BASEMAPS = {
@@ -179,6 +180,10 @@ export default function PipelineMap({
   scanOpticalChanges,
   changeReferenceYears,
   onChangeStatus,
+  replaySite,
+  replay,
+  replayWindow,
+  replayResult,
   pins,
   droppingPin,
   onDropPin,
@@ -223,6 +228,10 @@ export default function PipelineMap({
     const changes = map.createPane('changeMask');
     changes.style.zIndex = '350';
     changes.style.pointerEvents = 'none';
+    const replayImagery = map.createPane('replayImagery');
+    replayImagery.style.zIndex = '325';
+    replayImagery.style.pointerEvents = 'none';
+    map.createPane('replayCandidates').style.zIndex = '375';
 
     pipelineLayerRef.current = L.layerGroup().addTo(map);
     hotspotLayerRef.current = L.layerGroup().addTo(map);
@@ -513,11 +522,22 @@ export default function PipelineMap({
     if (!map || !flyToTarget) return;
 
     if (flyToTarget.bounds) {
-      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: 12 });
+      map.flyToBounds(flyToTarget.bounds, { padding: [60, 60], duration: 0.85, maxZoom: flyToTarget.maxZoom ?? 12 });
     } else if (flyToTarget.center) {
       map.flyTo(flyToTarget.center, flyToTarget.zoom ?? 14, { duration: 0.8 });
     }
   }, [flyToTarget]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map && replay) map.fitBounds(replay.bounds, { padding: [30, 32], maxZoom: 15, animate: false });
+  }, [replay]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !replayWindow) return;
+    return addReplayLayers(map, replaySite, replay, replayWindow, replayResult);
+  }, [replaySite, replay, replayWindow, replayResult]);
 
   useEffect(() => {
     const map = mapRef.current;

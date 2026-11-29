@@ -34,6 +34,12 @@ Teal markers show the Církvice and Krupá bypass sites inside the mapped 300 m 
 
 Select **Drop pin**, choose a spot, and name it. The API stores shared pins in SQLite, and everyone using the same Pipeline Overwatch instance can view, rename, and delete them. The map refreshes pins automatically. To move pins saved in an earlier version, open **Areas & pins** in the same browser and select **Share browser pins**.
 
+### Historical replay
+
+In **Map & Triage**, open **Historical replay** and select Církvice or Krupá. The dates are ends of 14-day replay steps. The panel lists the satellite acquisitions used for each window, the usable corridor coverage, and the evidence behind the clickable candidates. The dashed outline is the benchmark's documented roadworks footprint. Dates with insufficient observations remain selectable.
+
+The map loads precomputed Sentinel‑2 and Sentinel‑1 results, including repeat confirmation and radar-supported updates through cloud gaps. [Reproduce the exported masks and dated imagery](benchmarks/multisensor-followup/README.md#reproduce-from-the-repository).
+
 ## Architecture
 
 ![Pipeline Overwatch architecture](docs/architecture.png)

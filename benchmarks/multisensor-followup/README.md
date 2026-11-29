@@ -44,8 +44,11 @@ python replay.py cirkvice
 python replay.py krupa
 python audit.py
 python review.py
+python export_map_replays.py
 ```
 
 The audit checks the original Církvice scores, enforces that every gap mask uses earlier confirmation and a fresh radar observation, and verifies the saved pixels and label scores. [Církvice per-label window scores](cirkvice-windows.csv) · [Krupá per-label window scores](krupa-windows.csv)
 
 The raw crops and candidate maps stay in the ignored data caches. The review contains modified Copernicus Sentinel data via Microsoft Planetary Computer and Earth Search. [Copernicus Sentinel data terms](https://ewds.climate.copernicus.eu/licences/ec-sentinel)
+
+`export_map_replays.py` uses the cached masks to generate the two self-contained dashboard assets under `po-frontend/public/replays/`. It exports WGS84 candidate polygons and a dated Sentinel‑2 optical view per available acquisition, reprojected to Web Mercator. It retains every scheduled window and checks the exported mask counts against the replay scores.
