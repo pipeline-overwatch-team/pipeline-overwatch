@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { satelliteAttribution } from '../data/satelliteImagery';
 import { compareSelectedArea } from '../map/opticalChange';
+import { CORRIDOR_EDGE, PIPELINE_LINE } from '../map/pipelineOverlay';
 
 export default function AreaComparisonDialog({ selection, onClose }) {
   const dialog = useRef(null);
   const [result, setResult] = useState(null);
-  const { map, area, corridors, years, references } = selection;
+  const { map, area, routes, years, references } = selection;
 
   useEffect(() => {
     dialog.current.showModal();
@@ -14,7 +15,7 @@ export default function AreaComparisonDialog({ selection, onClose }) {
 
   useEffect(() => {
     const task = new AbortController();
-    compareSelectedArea(map, area, corridors, years, references, task.signal)
+    compareSelectedArea(map, area, routes, years, references, task.signal)
       .then((comparison) => {
         if (!task.signal.aborted) setResult(comparison);
       })
@@ -22,7 +23,7 @@ export default function AreaComparisonDialog({ selection, onClose }) {
         if (!task.signal.aborted) setResult({ error: 'The satellite comparison could not load. Close this panel and try selecting the area again.' });
       });
     return () => task.abort();
-  }, [map, area, corridors, years, references]);
+  }, [map, area, routes, years, references]);
 
   const center = area.getCenter();
   const panels = [
@@ -30,6 +31,7 @@ export default function AreaComparisonDialog({ selection, onClose }) {
     { title: 'After', year: years[1] },
     { title: 'Detected changes', year: years[1] },
   ];
+  const pipelineCredits = [...new Set(routes.map(({ attribution }) => attribution).filter(Boolean))];
 
   return (
     <dialog ref={dialog} className="area-comparison-dialog" aria-labelledby="area-comparison-title" onClose={onClose}>
@@ -66,14 +68,35 @@ export default function AreaComparisonDialog({ selection, onClose }) {
               </figure>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#E2E0D8] pt-3 text-xs text-[#5A6472]">
-            {result.highlighted && (
-              <p className="flex items-center gap-2 font-medium text-[#14181F]">
-                <span className="size-3 rounded-sm border-2 border-[#ff4ca0]" aria-hidden="true" />
-                Construction-like candidates inside the mapped corridor
-              </p>
+          <div className="mt-4 space-y-2 border-t border-[#E2E0D8] pt-3 text-xs text-[#5A6472]">
+            {(result.hasPipelineOverlay || result.highlighted) && (
+              <ul aria-label="Comparison legend" className="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium text-[#14181F]">
+                {result.hasPipelineOverlay && (
+                  <li className="flex items-center gap-2">
+                    <span className="w-4 border-t-2" style={{ borderColor: PIPELINE_LINE.color }} aria-hidden="true" />
+                    Pipeline centerline
+                  </li>
+                )}
+                {result.hasCorridor && (
+                  <li className="flex items-center gap-2">
+                    <span className="size-3 rounded-sm border-2" style={{ borderColor: CORRIDOR_EDGE.color }} aria-hidden="true" />
+                    Example corridor
+                  </li>
+                )}
+                {result.highlighted && (
+                  <li className="flex items-center gap-2">
+                    <span className="size-3 rounded-sm border-2 border-[#ff4ca0]" aria-hidden="true" />
+                    Construction-like candidates
+                  </li>
+                )}
+              </ul>
             )}
-            <p className="area-comparison-credit" dangerouslySetInnerHTML={{ __html: satelliteAttribution([...years, ...(references ?? [])]) }} />
+            <div className="area-comparison-credit flex flex-wrap gap-x-4 gap-y-1">
+              <p dangerouslySetInnerHTML={{ __html: satelliteAttribution([...years, ...(references ?? [])]) }} />
+              {result.hasPipelineOverlay && pipelineCredits.length > 0 && (
+                <p dangerouslySetInnerHTML={{ __html: pipelineCredits.join(' · ') }} />
+              )}
+            </div>
           </div>
           {result.notices.length > 0 && <p className="mt-2 text-xs text-[#5A6472]" role="status">{result.notices.join(' ')}</p>}
         </>

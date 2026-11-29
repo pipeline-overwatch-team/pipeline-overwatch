@@ -4,6 +4,7 @@ import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes'
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
 import { STUDY_SITES } from '../data/studySites';
 import { referenceYears, watchOpticalChanges } from '../map/opticalChange';
+import { CORRIDOR_CASING, CORRIDOR_EDGE, DASHED_PIPELINE, PIPELINE_CASING, PIPELINE_LINE } from '../map/pipelineOverlay';
 import { addReplayLayers, replayDate } from '../map/historicalReplay';
 import SatelliteSwipe from './SatelliteSwipe';
 import CompareAreaSelection from './CompareAreaSelection';
@@ -345,26 +346,19 @@ export default function PipelineMap({
     pipelines.forEach((pipe) => {
       const segments = getPipelineSegments(pipe).filter((line) => line?.length >= 2);
       if (!segments.length) return;
-      const color = pipe.color || '#1D4ED8';
-      const dashArray = pipe.generalized || pipe.isImported ? '7 5' : undefined;
+      const dashArray = pipe.generalized || pipe.isImported ? DASHED_PIPELINE.join(' ') : undefined;
 
       if (showCorridorBuffer && !pipe.generalized) {
         for (const polygon of corridors.get(pipe.id) ?? []) {
           const boundary = { pane: 'corridorBuffer', interactive: false };
-          L.polygon(polygon, {
-            ...boundary, color: '#123748', weight: 5, opacity: 0.85, fill: false,
-          }).addTo(group);
-          L.polygon(polygon, {
-            ...boundary, color: '#67E8F9', weight: 2.4, fillColor: '#22D3EE', fillOpacity: 0.15,
-          }).addTo(group);
+          L.polygon(polygon, { ...boundary, ...CORRIDOR_CASING, fill: false }).addTo(group);
+          L.polygon(polygon, { ...boundary, ...CORRIDOR_EDGE }).addTo(group);
         }
       }
 
       // Crisp white halo for legibility on both light maps & orthophotos
       L.polyline(segments, {
-        color: '#FFFFFF',
-        weight: 5,
-        opacity: 0.85,
+        ...PIPELINE_CASING,
         lineCap: 'round',
         lineJoin: 'round',
         dashArray: pipe.generalized ? dashArray : undefined,
@@ -372,9 +366,8 @@ export default function PipelineMap({
       }).addTo(group);
 
       const line = L.polyline(segments, {
-        color,
-        weight: 2.8,
-        opacity: 0.95,
+        ...PIPELINE_LINE,
+        color: pipe.color || PIPELINE_LINE.color,
         dashArray,
         attribution: pipe.attribution,
         lineCap: 'round',
@@ -594,7 +587,12 @@ export default function PipelineMap({
     const map = mapRef.current;
     const area = L.latLngBounds(map.containerPointToLatLng([left, top]), map.containerPointToLatLng([left + width, top + height]));
     const years = [leftYear, rightYear].sort((a, b) => a - b);
-    setComparisonSelection({ map, area, corridors: Array.from(corridors.values()).flat(), years, references: referenceYears(...years) });
+    const routes = pipelines.map((pipe) => ({
+      ...pipe,
+      segments: getPipelineSegments(pipe).filter((line) => line?.length >= 2),
+      corridors: corridors.get(pipe.id) ?? [],
+    }));
+    setComparisonSelection({ map, area, routes, years, references: referenceYears(...years) });
     onEndComparisonSelection();
   }
 

@@ -30,7 +30,7 @@ The frontend serves rendered optical tiles from EOX through `/satellite-tiles/` 
 
 Under **Compare years**, choose **Change detection** and zoom in with **Corridor Buffer** enabled. **Construction-like changes** outlines new edges that recur in an additional vintage and filters out broad color shifts. **Optical changes** compares the two selected mosaics for localized differences. Small changes, shadows, and localized vegetation shifts can affect the results.
 
-Choose **Select area** and drag a rectangle to open matching Before, After, and Detected Changes crops side by side. The third panel outlines construction-like candidates inside the mapped corridor. The panel includes the years and imagery credits for screenshots.
+Choose **Select area** and drag a rectangle to open matching Before, After, and Detected Changes crops side by side. Each crop shows the pipeline centerline and example corridor. The third panel also outlines construction-like candidates. The panel includes the years and source credits for screenshots.
 
 ### Areas of interest and pins
 

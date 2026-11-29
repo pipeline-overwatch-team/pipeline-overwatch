@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import { SATELLITE_NATIVE_ZOOM, SATELLITE_YEARS, satelliteTileUrl } from '../data/satelliteImagery';
 import { outlineChanges, paintChanges, TILE_SIZE } from './opticalPixels';
+import { drawPipelineOverlay } from './pipelineOverlay';
 
 const ANALYSIS_ZOOM = 13;
 const MIN_MAP_ZOOM = 12;
@@ -110,7 +111,7 @@ async function detectTile(tile, years, references, signal, loadPixels = tilePixe
   return { outline: mask && outlineChanges(mask) };
 }
 
-export async function compareSelectedArea(map, area, corridors, years, references, signal) {
+export async function compareSelectedArea(map, area, routes, years, references, signal) {
   const analysisBounds = projectBounds(map, area, ANALYSIS_ZOOM);
   const analysisGrid = tileGrid(analysisBounds).getSize();
   if (analysisGrid.x * analysisGrid.y > MAX_TILES) {
@@ -150,12 +151,34 @@ export async function compareSelectedArea(map, area, corridors, years, reference
     })));
   }
   signal.throwIfAborted();
-  const beforeAfter = contexts.map((ctx, index) => loaded[index] ? ctx.canvas.toDataURL('image/jpeg', 0.94) : null);
+  const displayScale = Math.max(1, 600 / Math.max(width, height));
+  const displayWidth = Math.ceil(width * displayScale);
+  const displayHeight = Math.ceil(height * displayScale);
+  const scaleX = displayWidth / width;
+  const scaleY = displayHeight / height;
+  const overlay = canvasContext(displayWidth, displayHeight);
+  drawPipelineOverlay(overlay, routes, (coordinate) => {
+    const { x, y } = map.project(coordinate, zoom).subtract(origin);
+    return { x: x * scaleX, y: y * scaleY };
+  });
+  const hasPipelineOverlay = overlay.getImageData(0, 0, displayWidth, displayHeight).data.some(
+    (value, index) => index % 4 === 3 && value > 0
+  );
+  const crops = contexts.map((source) => {
+    const crop = canvasContext(displayWidth, displayHeight);
+    crop.drawImage(source.canvas, 0, 0, displayWidth, displayHeight);
+    if (hasPipelineOverlay) crop.drawImage(overlay.canvas, 0, 0);
+    return crop;
+  });
+  const beforeAfter = crops.map((ctx, index) => loaded[index]
+    ? ctx.canvas.toDataURL(hasPipelineOverlay ? 'image/png' : 'image/jpeg', 0.94)
+    : null);
   const notices = [];
   if (loaded.some((count) => count < tiles.length)) notices.push('Some imagery is unavailable. Gray areas show missing tiles.');
 
+  const corridors = routes.flatMap((route) => route.corridors);
   const analysisTiles = corridorTiles(map, analysisBounds, projectCorridors(map, corridors));
-  const after = contexts[1];
+  const after = crops[1];
   const scale = 2 ** (zoom - ANALYSIS_ZOOM);
   let highlighted = 0;
   if (!analysisTiles.length) notices.push('The selected area does not intersect a mapped corridor.');
@@ -171,7 +194,7 @@ export async function compareSelectedArea(map, area, corridors, years, reference
       if (!result.outline) continue;
       tileImage.putImageData(result.outline, 0, 0);
       const { x, y } = L.point(tile.x, tile.y).multiplyBy(TILE_SIZE * scale).subtract(origin);
-      after.drawImage(tileImage.canvas, x, y, TILE_SIZE * scale, TILE_SIZE * scale);
+      after.drawImage(tileImage.canvas, x * scaleX, y * scaleY, TILE_SIZE * scale * scaleX, TILE_SIZE * scale * scaleY);
       highlighted++;
     }
     if (missing === analysisTiles.length) notices.push('Construction analysis is unavailable for this area.');
@@ -180,7 +203,15 @@ export async function compareSelectedArea(map, area, corridors, years, reference
   }
 
   const detected = highlighted ? after.canvas.toDataURL('image/png') : beforeAfter[1];
-  return { images: [...beforeAfter, detected], width, height, highlighted: highlighted > 0, notices };
+  return {
+    images: [...beforeAfter, detected],
+    width: displayWidth,
+    height: displayHeight,
+    hasPipelineOverlay,
+    hasCorridor: analysisTiles.length > 0,
+    highlighted: highlighted > 0,
+    notices,
+  };
 }
 
 export function watchOpticalChanges(map, corridors, years, references, onStatus) {
