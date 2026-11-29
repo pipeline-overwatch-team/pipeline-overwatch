@@ -1,0 +1,1780 @@
+{
+  "cirkvice": {
+    "site": "Církvice",
+    "extra_archive_scenes": 15,
+    "extra_monitoring_scenes": 19,
+    "scene": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-28",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.23696682464454977,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.14285714285714285,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-06-07",
+            "last_acquisition": "2021-06-07",
+            "optical_dates": [
+              "2021-04-28",
+              "2021-05-10",
+              "2021-06-02",
+              "2021-06-07"
+            ],
+            "radar_dates": [
+              "2021-05-03",
+              "2021-05-15",
+              "2021-05-27"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.18009478672985782,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.023809523809523808,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2021-04-26",
+            "last_acquisition": "2021-04-21",
+            "optical_dates": [
+              "2021-03-26",
+              "2021-03-31",
+              "2021-04-20"
+            ],
+            "radar_dates": [
+              "2021-03-16",
+              "2021-03-28",
+              "2021-04-09",
+              "2021-04-21"
+            ],
+            "extra_current_dates": [
+              "2021-04-20"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.2815533980582524,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8809523809523809,
+                "fraction": 0.0945945945945946,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-20",
+              "2021-04-28",
+              "2021-05-08",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [
+              "2021-04-20",
+              "2021-05-08"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.21844660194174756,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8809523809523809,
+                "fraction": 0.10810810810810811,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2021-04-26",
+            "last_acquisition": "2021-04-21",
+            "optical_dates": [
+              "2021-03-26",
+              "2021-03-31",
+              "2021-04-20"
+            ],
+            "radar_dates": [
+              "2021-03-16",
+              "2021-03-28",
+              "2021-04-09",
+              "2021-04-21"
+            ],
+            "extra_current_dates": [
+              "2021-04-20"
+            ],
+            "extra_archive_dates": [
+              "2019-05-19",
+              "2020-05-05",
+              "2020-05-30"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.2815533980582524,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8809523809523809,
+                "fraction": 0.0945945945945946,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-20",
+              "2021-04-28",
+              "2021-05-08",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [
+              "2021-04-20",
+              "2021-05-08"
+            ],
+            "extra_archive_dates": [
+              "2019-05-19",
+              "2020-05-05",
+              "2020-05-30"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.21359223300970873,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8809523809523809,
+                "fraction": 0.10810810810810811,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 18,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 4
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 15,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 11,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 18,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 7
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-05-10",
+            "quiet_confirmations": 17,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-05-10",
+            "quiet_confirmations": 13,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 19,
+            "pre_work_road_alerts": 1,
+            "construction_windows_with_field_alert": 7
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-05-10",
+            "quiet_confirmations": 16,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-05-10",
+            "quiet_confirmations": 13,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        }
+      }
+    },
+    "pixel": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-28",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.23696682464454977,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.14285714285714285,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-06-07",
+            "last_acquisition": "2021-06-07",
+            "optical_dates": [
+              "2021-04-28",
+              "2021-05-10",
+              "2021-06-02",
+              "2021-06-07"
+            ],
+            "radar_dates": [
+              "2021-05-03",
+              "2021-05-15",
+              "2021-05-27"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.18446601941747573,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.023809523809523808,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-20",
+              "2021-04-28",
+              "2021-05-08",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [
+              "2021-04-20",
+              "2021-05-08"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.24170616113744076,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.14285714285714285,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-07-05",
+            "last_acquisition": "2021-07-02",
+            "optical_dates": [
+              "2021-06-02",
+              "2021-06-07",
+              "2021-06-19",
+              "2021-06-27",
+              "2021-06-29"
+            ],
+            "radar_dates": [
+              "2021-05-27",
+              "2021-06-08",
+              "2021-06-20",
+              "2021-07-02"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.33495145631067963,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-20",
+              "2021-04-28",
+              "2021-05-08",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [
+              "2021-04-20",
+              "2021-05-08"
+            ],
+            "extra_archive_dates": [
+              "2019-05-19",
+              "2020-05-05",
+              "2020-05-30"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.23696682464454977,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.13095238095238096,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-07-05",
+            "last_acquisition": "2021-07-02",
+            "optical_dates": [
+              "2021-06-02",
+              "2021-06-07",
+              "2021-06-19",
+              "2021-06-27",
+              "2021-06-29"
+            ],
+            "radar_dates": [
+              "2021-05-27",
+              "2021-06-08",
+              "2021-06-20",
+              "2021-07-02"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [
+              "2019-08-14",
+              "2020-05-30",
+              "2020-06-27"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.33495145631067963,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 14,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 4
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 11,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 6
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 2,
+            "construction_windows_with_field_alert": 6
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        }
+      }
+    },
+    "context": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2021-05-10",
+            "last_acquisition": "2021-05-10",
+            "optical_dates": [
+              "2021-03-31",
+              "2021-04-28",
+              "2021-05-10"
+            ],
+            "radar_dates": [
+              "2021-04-09",
+              "2021-04-21",
+              "2021-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9952830188679245,
+                "fraction": 0.23696682464454977,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.14285714285714285,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-06-07",
+            "last_acquisition": "2021-06-07",
+            "optical_dates": [
+              "2021-04-28",
+              "2021-05-10",
+              "2021-06-02",
+              "2021-06-07"
+            ],
+            "radar_dates": [
+              "2021-05-03",
+              "2021-05-15",
+              "2021-05-27"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.1796116504854369,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.023809523809523808,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2021-04-26",
+            "last_acquisition": "2021-04-21",
+            "optical_dates": [
+              "2021-03-26",
+              "2021-03-31",
+              "2021-04-20"
+            ],
+            "radar_dates": [
+              "2021-03-16",
+              "2021-03-28",
+              "2021-04-09",
+              "2021-04-21"
+            ],
+            "extra_current_dates": [
+              "2021-04-20"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.8679245283018868,
+                "fraction": 0.21195652173913043,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 0.9690721649484536,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8452380952380952,
+                "fraction": 0.09859154929577464,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-07-05",
+            "last_acquisition": "2021-07-02",
+            "optical_dates": [
+              "2021-06-02",
+              "2021-06-07",
+              "2021-06-19",
+              "2021-06-27",
+              "2021-06-29"
+            ],
+            "radar_dates": [
+              "2021-05-27",
+              "2021-06-08",
+              "2021-06-20",
+              "2021-07-02"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.33495145631067963,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2021-04-26",
+            "last_acquisition": "2021-04-21",
+            "optical_dates": [
+              "2021-03-26",
+              "2021-03-31",
+              "2021-04-20"
+            ],
+            "radar_dates": [
+              "2021-03-16",
+              "2021-03-28",
+              "2021-04-09",
+              "2021-04-21"
+            ],
+            "extra_current_dates": [
+              "2021-04-20"
+            ],
+            "extra_archive_dates": [
+              "2019-05-19",
+              "2020-05-05",
+              "2020-05-30"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.8679245283018868,
+                "fraction": 0.20108695652173914,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 0.9690721649484536,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 0.8452380952380952,
+                "fraction": 0.09859154929577464,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2021-07-05",
+            "last_acquisition": "2021-07-02",
+            "optical_dates": [
+              "2021-06-02",
+              "2021-06-07",
+              "2021-06-19",
+              "2021-06-27",
+              "2021-06-29"
+            ],
+            "radar_dates": [
+              "2021-05-27",
+              "2021-06-08",
+              "2021-06-20",
+              "2021-07-02"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [
+              "2019-08-14",
+              "2020-05-30",
+              "2020-06-27"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 0.9716981132075472,
+                "fraction": 0.33495145631067963,
+                "alert": true
+              },
+              "arable_east": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              },
+              "arable_west": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 14,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 4
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-06-07",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 11,
+            "pre_work_road_alerts": 3,
+            "construction_windows_with_field_alert": 7
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 10,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 1,
+            "construction_windows_with_field_alert": 7
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 10,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 3
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 2
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2021-07-05",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 1
+          }
+        }
+      }
+    }
+  },
+  "krupa": {
+    "site": "Krupá",
+    "extra_archive_scenes": 16,
+    "extra_monitoring_scenes": 17,
+    "scene": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-06-20",
+            "last_acquisition": "2022-06-20",
+            "optical_dates": [
+              "2022-05-28",
+              "2022-06-02",
+              "2022-06-12",
+              "2022-06-17"
+            ],
+            "radar_dates": [
+              "2022-05-15",
+              "2022-05-27",
+              "2022-06-08",
+              "2022-06-20"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.2828282828282828,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.18181818181818182,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-05-23",
+            "last_acquisition": "2022-05-18",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03",
+              "2022-05-13",
+              "2022-05-18"
+            ],
+            "radar_dates": [
+              "2022-04-21",
+              "2022-05-03",
+              "2022-05-15"
+            ],
+            "extra_current_dates": [
+              "2022-04-28",
+              "2022-05-13",
+              "2022-05-18"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.2222222222222222,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.1919191919191919,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-06-06",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 3,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-05-23",
+            "quiet_confirmations": 11,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-05-23",
+            "quiet_confirmations": 10,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-06",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 13,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 12,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-05-23",
+            "quiet_confirmations": 10,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-06",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        }
+      }
+    },
+    "pixel": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-06-20",
+            "last_acquisition": "2022-06-20",
+            "optical_dates": [
+              "2022-05-28",
+              "2022-06-02",
+              "2022-06-12",
+              "2022-06-17"
+            ],
+            "radar_dates": [
+              "2022-05-15",
+              "2022-05-27",
+              "2022-06-08",
+              "2022-06-20"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.2828282828282828,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.18181818181818182,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-06-20",
+            "last_acquisition": "2022-06-20",
+            "optical_dates": [
+              "2022-05-13",
+              "2022-05-18",
+              "2022-05-28",
+              "2022-06-02",
+              "2022-06-12",
+              "2022-06-17"
+            ],
+            "radar_dates": [
+              "2022-05-15",
+              "2022-05-27",
+              "2022-06-08",
+              "2022-06-20"
+            ],
+            "extra_current_dates": [
+              "2022-05-13",
+              "2022-05-18"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.29292929292929293,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.1919191919191919,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-06-06",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 3,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 4,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        }
+      }
+    },
+    "context": {
+      "first": {
+        "original": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-06-20",
+            "last_acquisition": "2022-06-20",
+            "optical_dates": [
+              "2022-05-28",
+              "2022-06-02",
+              "2022-06-12",
+              "2022-06-17"
+            ],
+            "radar_dates": [
+              "2022-05-15",
+              "2022-05-27",
+              "2022-06-08",
+              "2022-06-20"
+            ],
+            "extra_current_dates": [],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.2828282828282828,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_current": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.18181818181818182,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-06-20",
+            "last_acquisition": "2022-06-20",
+            "optical_dates": [
+              "2022-05-13",
+              "2022-05-18",
+              "2022-05-28",
+              "2022-06-02",
+              "2022-06-12",
+              "2022-06-17"
+            ],
+            "radar_dates": [
+              "2022-05-15",
+              "2022-05-27",
+              "2022-06-08",
+              "2022-06-20"
+            ],
+            "extra_current_dates": [
+              "2022-05-13",
+              "2022-05-18"
+            ],
+            "extra_archive_dates": [],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.29292929292929293,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        },
+        "extra_archive": {
+          "fusion": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.1919191919191919,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          },
+          "repeat": {
+            "end": "2022-05-09",
+            "last_acquisition": "2022-05-03",
+            "optical_dates": [
+              "2022-04-23",
+              "2022-04-28",
+              "2022-05-03"
+            ],
+            "radar_dates": [
+              "2022-04-09",
+              "2022-04-21",
+              "2022-05-03"
+            ],
+            "extra_current_dates": [
+              "2022-04-28"
+            ],
+            "extra_archive_dates": [
+              "2020-05-08",
+              "2021-05-03"
+            ],
+            "labels": {
+              "roadworks": {
+                "coverage": 1.0,
+                "fraction": 0.15151515151515152,
+                "alert": true
+              },
+              "control": {
+                "coverage": 1.0,
+                "fraction": 0.0,
+                "alert": false
+              }
+            }
+          }
+        }
+      },
+      "sensitivity": {
+        "original": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-06-06",
+            "quiet_confirmations": 8,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 3,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_current": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 4,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        },
+        "extra_archive": {
+          "0.10": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 9,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.15": {
+            "first_quiet_confirmation": "2022-05-09",
+            "quiet_confirmations": 7,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.20": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 6,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          },
+          "0.25": {
+            "first_quiet_confirmation": "2022-06-20",
+            "quiet_confirmations": 5,
+            "pre_work_road_alerts": 0,
+            "construction_windows_with_field_alert": 0
+          }
+        }
+      }
+    }
+  }
+}

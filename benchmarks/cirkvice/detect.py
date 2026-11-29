@@ -196,8 +196,10 @@ def site_score(mask, valid, footprint):
     return {"coverage": float(coverage), "fraction": score, "alert": score >= HIT_SHARE}
 
 
-def score_row(optical_delta, radar_delta, optical_valid, radar_valid, corridor, label_masks):
+def score_row(optical_delta, radar_delta, optical_valid, radar_valid, corridor, label_masks, *, observation_gate=None):
     valid = optical_valid & radar_valid & corridor
+    if observation_gate is not None:
+        valid &= observation_gate
     ndvi, ndbi, bsi = optical_delta
     optical_raw = np.minimum(-ndvi / 0.15, np.maximum(ndbi, bsi) / 0.10)
     radar_raw = np.max(np.abs(radar_delta), axis=0)
