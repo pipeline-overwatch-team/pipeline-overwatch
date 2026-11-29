@@ -16,12 +16,18 @@ export function replayPercentage(value) {
   return `${Math.round(value * 100)}%`;
 }
 
-export function addReplayLayers(map, site, replay, window, result) {
+export function addReplayLayers(map, site, replay, window, result, beforeDate, showCandidates) {
   const layers = L.layerGroup().addTo(map);
   const attribution = 'Modified Copernicus Sentinel data via <a href="https://planetarycomputer.microsoft.com/">Microsoft Planetary Computer</a>' +
     (site === 'krupa' ? ' and <a href="https://earth-search.aws.element84.com/">Earth Search</a>' : '');
 
   const opticalDate = window.optical.at(-1);
+  if (beforeDate) {
+    L.imageOverlay(replay.images[beforeDate], replay.bounds, {
+      pane: 'replayBefore', alt: `Before work · ${replayDate(beforeDate)}`, attribution,
+    }).addTo(layers);
+  }
+
   const image = replay.images[opticalDate];
   if (image) {
     L.imageOverlay(image, replay.bounds, {
@@ -30,12 +36,12 @@ export function addReplayLayers(map, site, replay, window, result) {
   }
 
   L.geoJSON(replay.road, {
-    pane: 'replayCandidates', interactive: false,
+    pane: 'replayFootprint', interactive: false,
     style: { color: '#FACC15', weight: 2, dashArray: '5 4', fill: false },
     attribution: site === 'krupa' ? 'Roadworks footprint based on &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' : undefined,
   }).addTo(layers);
 
-  if (result?.geometry) {
+  if (showCandidates && result?.geometry) {
     const { label, color } = replayEvidence[result.evidence];
     const candidate = L.geoJSON(result.geometry, {
       pane: 'replayCandidates',

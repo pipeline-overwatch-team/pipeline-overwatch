@@ -8,7 +8,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from rasterio.features import shapes
+from rasterio.features import bounds as geometry_bounds, shapes
 from rasterio.transform import array_bounds
 from rasterio.warp import Resampling, calculate_default_transform, reproject, transform_bounds, transform_geom
 
@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 BENCHMARKS = HERE.parent
 OUTPUT = BENCHMARKS.parent / "po-frontend" / "public" / "replays"
 SITES = {"cirkvice": ("cirkvice", "bounds_epsg4326"), "krupa": ("krupa-sentinel", "bbox_epsg4326")}
+REFERENCE_DATES = {"cirkvice": "2020-07-14", "krupa": "2021-06-17"}
 WEB_CRS = "EPSG:3857"
 WGS84 = "EPSG:4326"
 
@@ -53,9 +54,13 @@ def result_for(window, method, evidence, masks, corridor, transform):
         polygons = [polygon["coordinates"] for polygon, _ in shapes(candidates.astype(np.uint8), mask=candidates,
                                                                      transform=transform)]
         geometry = transform_geom(CRS, WGS84, {"type": "MultiPolygon", "coordinates": polygons}, precision=6)
+    road = score["roadworks"]
+    controls = [value["alert"] for label, value in score.items() if label != "roadworks" and isinstance(value, dict)]
     return {
         "evidence": evidence, "observed": round(observed / int(corridor.sum()), 4), "cells": count,
-        "roadCoverage": round(score["roadworks"]["coverage"], 4), "geometry": geometry,
+        "roadCoverage": round(road["coverage"], 4), "roadFlagged": road["fraction"], "roadAlert": road["alert"],
+        "controls": {"total": len(controls), "scored": sum(flag is not None for flag in controls), "flagged": controls.count(True)},
+        "geometry": geometry,
     }
 
 
@@ -71,7 +76,6 @@ def export_site(site, folder, bounds_key):
                 if feature["properties"]["id"] == "roadworks")
 
     images, windows = {}, []
-    default_window = None
     with np.load(HERE / "data-cache" / f"{site}-masks.npz") as masks:
         corridor = masks["corridor"]
         if corridor.shape != (height, width):
@@ -91,15 +95,27 @@ def export_site(site, folder, bounds_key):
                 "date": date, "phase": window["phase"], "optical": optical, "radar": radar,
                 "anchors": window.get("anchors", []), "agreement": agreement, "confirmed": confirmed,
             })
-            repeat = scores.get("repeat")
-            if (default_window is None and window["phase"] == "during" and repeat and repeat["roadworks"]["alert"]
-                    and all(result["alert"] is False for label, result in repeat.items() if label != "roadworks" and isinstance(result, dict))):
-                default_window = date
 
-    if default_window is None:
-        raise ValueError(f"No documented construction example for {site}")
-    document = {"bounds": [[south, west], [north, east]], "road": road, "defaultWindow": default_window,
-                "windows": windows, "images": images}
+    def useful_windows(evidence):
+        for frame in windows:
+            result = frame["confirmed"]
+            if (frame["phase"] == "during" and result and result["evidence"] == evidence and result["roadAlert"]
+                    and result["controls"]["scored"] == result["controls"]["total"] and not result["controls"]["flagged"]):
+                yield frame
+
+    repeats = list(useful_windows("repeat"))
+    if not repeats or REFERENCE_DATES[site] not in images:
+        raise ValueError(f"Missing roadwork examples or pre-work imagery for {site}")
+    strongest = max(repeats, key=lambda frame: frame["confirmed"]["roadFlagged"])
+    cloud_gap = max(useful_windows("cloud-gap"), key=lambda frame: frame["confirmed"]["roadFlagged"], default=None)
+    road_west, road_south, road_east, road_north = geometry_bounds(road)
+    document = {
+        "bounds": [[south, west], [north, east]], "road": road,
+        "roadBounds": [[road_south, road_west], [road_north, road_east]],
+        "referenceDate": REFERENCE_DATES[site], "defaultWindow": strongest["date"],
+        "milestones": {"strongest": strongest["date"], "first": repeats[0]["date"], "cloudGap": cloud_gap["date"] if cloud_gap else None},
+        "windows": windows, "images": images,
+    }
     OUTPUT.mkdir(parents=True, exist_ok=True)
     path = OUTPUT / f"{site}.json"
     path.write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

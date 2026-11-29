@@ -61,6 +61,7 @@ export default function App() {
   const [replaySite, setReplaySite] = useState(null);
   const [replayWindowDate, setReplayWindowDate] = useState(null);
   const [replayMethod, setReplayMethod] = useState('confirmed');
+  const [showReplayCandidates, setShowReplayCandidates] = useState(true);
   const { replay, error: replayError, retry: retryReplay } = useHistoricalReplay(replaySite);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
@@ -135,7 +136,7 @@ export default function App() {
   }
 
   function fitReplay() {
-    if (replay) setFlyToTarget({ bounds: replay.bounds, maxZoom: 15 });
+    if (replay) setFlyToTarget({ bounds: replay.roadBounds, maxZoom: 16 });
   }
 
   function openReplay(site) {
@@ -143,6 +144,7 @@ export default function App() {
     setReplaySite(site);
     setReplayWindowDate(null);
     setReplayMethod('confirmed');
+    setShowReplayCandidates(true);
     setPlaceView({ kind: 'closed' });
   }
 
@@ -1059,6 +1061,7 @@ export default function App() {
               replay={replay}
               replayWindow={replayWindow}
               replayResult={replayWindow?.[replayMethod]}
+              showReplayCandidates={showReplayCandidates}
               pins={pins}
               droppingPin={droppingPin}
               onDropPin={handlePinDrop}
@@ -1266,6 +1269,8 @@ export default function App() {
                     onWindowChange={setReplayWindowDate}
                     method={replayMethod}
                     onMethodChange={setReplayMethod}
+                    showCandidates={showReplayCandidates}
+                    onShowCandidates={setShowReplayCandidates}
                     error={replayError}
                     onRetry={retryReplay}
                     onFit={fitReplay}

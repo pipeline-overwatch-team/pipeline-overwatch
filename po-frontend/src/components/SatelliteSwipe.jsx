@@ -10,7 +10,7 @@ const KEY_STEPS = {
   PageUp: 20,
 };
 
-export default function SatelliteSwipe({ leftYear, rightYear, position, onPositionChange }) {
+export default function SatelliteSwipe({ leftLabel, rightLabel, label = 'Satellite comparison divider', position, onPositionChange }) {
   const canvas = useRef(null);
   const drag = useRef(null);
 
@@ -51,17 +51,17 @@ export default function SatelliteSwipe({ leftYear, rightYear, position, onPositi
   return (
     <div ref={canvas} className="satellite-swipe" style={{ '--swipe-position': `${position}%` }}>
       <div className="satellite-swipe-line" />
-      {position >= 10 && <span className="satellite-swipe-year satellite-swipe-year-left">{leftYear}</span>}
-      {position <= 90 && <span className="satellite-swipe-year satellite-swipe-year-right">{rightYear}</span>}
+      {position >= 10 && <span className="satellite-swipe-year satellite-swipe-year-left">{leftLabel}</span>}
+      {position <= 90 && <span className="satellite-swipe-year satellite-swipe-year-right">{rightLabel}</span>}
       <div
         className="satellite-swipe-handle"
         role="slider"
         tabIndex={0}
-        aria-label="Satellite comparison divider"
+        aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
-        aria-valuetext={`${Math.round(position)}% ${leftYear} imagery`}
+        aria-valuetext={`${Math.round(position)}% left imagery · ${leftLabel}`}
         onPointerDown={startDrag}
         onPointerMove={moveDivider}
         onPointerUp={stopDrag}

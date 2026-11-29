@@ -4,7 +4,7 @@ import { getPipelineMapNote, getPipelineSegments } from '../data/pipelineRoutes'
 import { SATELLITE_NATIVE_ZOOM, satelliteAttribution, satelliteTileUrl } from '../data/satelliteImagery';
 import { STUDY_SITES } from '../data/studySites';
 import { watchOpticalChanges } from '../map/opticalChange';
-import { addReplayLayers } from '../map/historicalReplay';
+import { addReplayLayers, replayDate } from '../map/historicalReplay';
 import SatelliteSwipe from './SatelliteSwipe';
 
 const BASEMAPS = {
@@ -59,14 +59,15 @@ function addSatelliteLayer(map, year, pane, setTileError) {
   return layer.addTo(map);
 }
 
-function clipSatellitePanes(map, position) {
+function clipComparisonPanes(map, position, leftPane, rightPanes) {
   // Leaflet moves the panes during pans. The clip stays aligned to the viewport.
   const { x: left, y: top } = map.containerPointToLayerPoint([0, 0]);
   const { x: width, y: height } = map.getSize();
   const divider = left + width * position / 100;
   const bottom = top + height;
-  map.getPane(SATELLITE_LEFT_PANE).style.clip = `rect(${top}px, ${divider}px, ${bottom}px, ${left}px)`;
-  map.getPane(SATELLITE_RIGHT_PANE).style.clip = `rect(${top}px, ${left + width}px, ${bottom}px, ${divider}px)`;
+  leftPane.style.clip = `rect(${top}px, ${divider}px, ${bottom}px, ${left}px)`;
+  const rightClip = `rect(${top}px, ${left + width}px, ${bottom}px, ${divider}px)`;
+  for (const pane of rightPanes) pane.style.clip = rightClip;
 }
 
 function hasActionTaken(obs) {
@@ -184,6 +185,7 @@ export default function PipelineMap({
   replay,
   replayWindow,
   replayResult,
+  showReplayCandidates,
   pins,
   droppingPin,
   onDropPin,
@@ -201,6 +203,9 @@ export default function PipelineMap({
   const markerLayerRef = useRef(null);
   const [position, setPosition] = useState(50);
   const positionRef = useRef(50);
+  const [replayPosition, setReplayPosition] = useState(50);
+  const replayPositionRef = useRef(50);
+  const applyComparisonClip = useRef(null);
   const [leftTileError, setLeftTileError] = useState(false);
   const [rightTileError, setRightTileError] = useState(false);
   const leftYear = basemap === 'satellite' ? satelliteLeftYear : null;
@@ -228,9 +233,12 @@ export default function PipelineMap({
     const changes = map.createPane('changeMask');
     changes.style.zIndex = '350';
     changes.style.pointerEvents = 'none';
-    const replayImagery = map.createPane('replayImagery');
-    replayImagery.style.zIndex = '325';
-    replayImagery.style.pointerEvents = 'none';
+    for (const name of ['replayBefore', 'replayImagery']) {
+      const pane = map.createPane(name);
+      pane.style.zIndex = '325';
+      pane.style.pointerEvents = 'none';
+    }
+    map.createPane('replayFootprint').style.zIndex = '374';
     map.createPane('replayCandidates').style.zIndex = '375';
 
     pipelineLayerRef.current = L.layerGroup().addTo(map);
@@ -293,20 +301,26 @@ export default function PipelineMap({
   }, [leftYear, rightYear, changeReferenceYears]);
 
   const comparingSatellite = Boolean(rightYear);
+  const replayOpticalDate = replayWindow?.optical.at(-1);
+  const beforeReplayDate = replayWindow?.phase !== 'before' && replay?.referenceDate < replayOpticalDate ? replay.referenceDate : null;
+  const comparingReplay = Boolean(beforeReplayDate);
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !comparingSatellite) return;
-    const leftPane = map.getPane(SATELLITE_LEFT_PANE);
-    const rightPane = map.getPane(SATELLITE_RIGHT_PANE);
-    const update = () => clipSatellitePanes(map, positionRef.current);
+    if (!map || !(comparingSatellite || comparingReplay)) return;
+    const leftPane = map.getPane(comparingReplay ? 'replayBefore' : SATELLITE_LEFT_PANE);
+    const rightPanes = (comparingReplay ? ['replayImagery', 'replayCandidates'] : [SATELLITE_RIGHT_PANE])
+      .map((name) => map.getPane(name));
+    const update = () => clipComparisonPanes(map, (comparingReplay ? replayPositionRef : positionRef).current, leftPane, rightPanes);
+    applyComparisonClip.current = update;
     update();
     map.on('move zoom resize', update);
     return () => {
       map.off('move zoom resize', update);
       leftPane.style.clip = '';
-      rightPane.style.clip = '';
+      for (const pane of rightPanes) pane.style.clip = '';
+      applyComparisonClip.current = null;
     };
-  }, [comparingSatellite]);
+  }, [comparingSatellite, comparingReplay]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -530,14 +544,14 @@ export default function PipelineMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (map && replay) map.fitBounds(replay.bounds, { padding: [30, 32], maxZoom: 15, animate: false });
+    if (map && replay) map.fitBounds(replay.roadBounds, { padding: [48, 48], maxZoom: 16, animate: false });
   }, [replay]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !replayWindow) return;
-    return addReplayLayers(map, replaySite, replay, replayWindow, replayResult);
-  }, [replaySite, replay, replayWindow, replayResult]);
+    return addReplayLayers(map, replaySite, replay, replayWindow, replayResult, beforeReplayDate, showReplayCandidates);
+  }, [replaySite, replay, replayWindow, replayResult, beforeReplayDate, showReplayCandidates]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -571,19 +585,26 @@ export default function PipelineMap({
 
   const updatePosition = (value) => {
     const next = Math.max(0, Math.min(100, value));
-    positionRef.current = next;
-    setPosition(next);
-    clipSatellitePanes(mapRef.current, next);
+    if (comparingReplay) {
+      replayPositionRef.current = next;
+      setReplayPosition(next);
+    } else {
+      positionRef.current = next;
+      setPosition(next);
+    }
+    applyComparisonClip.current?.();
   };
 
   return (
     <div className="relative h-full w-full">
       <div ref={containerRef} className="isolate h-full w-full" />
-      {comparingSatellite && (
+      {(comparingSatellite || comparingReplay) && (
         <SatelliteSwipe
-          leftYear={leftYear}
-          rightYear={rightYear}
-          position={position}
+          key={comparingReplay ? 'replay' : 'annual'}
+          label={comparingReplay ? 'Historical comparison divider' : undefined}
+          leftLabel={comparingReplay ? `Before · ${replayDate(beforeReplayDate)}` : leftYear}
+          rightLabel={comparingReplay ? `Observed · ${replayDate(replayOpticalDate)}` : rightYear}
+          position={comparingReplay ? replayPosition : position}
           onPositionChange={updatePosition}
         />
       )}
