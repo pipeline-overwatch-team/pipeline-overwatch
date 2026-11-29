@@ -20,7 +20,8 @@ See the [technical guide](docs/technical-guide.md) for setup, architecture, data
 
 - IKL and Družba use [Global Energy Monitor's Global Oil Infrastructure Tracker](https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The traces were clipped to Natural Earth's Czech border and rounded. The bundled 300 m example buffers were calculated in S-JTSK around those traces.
 - ČEPRO uses generalized corridors traced from [ÚÚR sheet 12.4](https://www.uur.cz/media/vz5fkn1j/12-technicka-infrastruktura-aktualizace-2026.pdf#page=23), which credits © ČEPRO for the 2024 route data. Enable this regional overview with the **ČEPRO** button on the map.
-- The published traces are approximate. The example buffers show distances from those traces. Demo alert distances are part of the scenario data.
+- The published traces are approximate. The example buffers show distances from those traces.
+- Demo alerts and hotspots are placed inside the mapped IKL and Družba buffers. The cases and permit references are fictional.
 
 ### Satellite imagery
 

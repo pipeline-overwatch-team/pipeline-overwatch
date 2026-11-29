@@ -89,7 +89,7 @@ export default function ObstructionInspector({
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="font-mono text-xs font-semibold text-[#14181F]">
-              {obstruction.id}
+              Demo alert · {obstruction.id}
             </span>
             <span
               className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide border ${

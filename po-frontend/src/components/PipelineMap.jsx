@@ -173,7 +173,6 @@ function corridorPolygons(pipeline) {
 
 export default function PipelineMap({
   pipelines,
-  terminals,
   hotspots,
   obstructions,
   selectedObstructionId,
@@ -197,13 +196,11 @@ export default function PipelineMap({
   onSelectPlace,
   showCorridorBuffer,
   showHotspots,
-  showTerminals,
   flyToTarget,
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const pipelineLayerRef = useRef(null);
-  const terminalLayerRef = useRef(null);
   const hotspotLayerRef = useRef(null);
   const markerLayerRef = useRef(null);
   const [position, setPosition] = useState(50);
@@ -251,7 +248,6 @@ export default function PipelineMap({
 
     pipelineLayerRef.current = L.layerGroup().addTo(map);
     hotspotLayerRef.current = L.layerGroup().addTo(map);
-    terminalLayerRef.current = L.layerGroup().addTo(map);
     markerLayerRef.current = L.layerGroup().addTo(map);
 
     mapRef.current = map;
@@ -394,7 +390,9 @@ export default function PipelineMap({
 
     if (!showHotspots) return;
 
-    hotspots.forEach((zone) => {
+    const visiblePipelineIds = new Set(pipelines.map(({ id }) => id));
+    for (const zone of hotspots) {
+      if (!visiblePipelineIds.has(zone.pipelineId)) continue;
       const circle = L.circle(zone.center, {
         radius: zone.radiusMeters,
         color: '#B45309',
@@ -406,40 +404,12 @@ export default function PipelineMap({
 
       circle.bindTooltip(
         `<div class="text-xs max-w-[220px]">
-          <div class="font-semibold text-amber-300">Hotspot Focus: ${zone.name}</div>
-          <div class="text-slate-200 mt-0.5">${zone.reason}</div>
-          <div class="text-amber-200/80 mt-1 font-mono text-[10px]">${zone.historicalIncidents} past incidents</div>
+          <div class="font-semibold text-amber-300">Demo hotspot · ${zone.name}</div>
         </div>`,
         { sticky: true, className: 'obstruction-tooltip' }
       );
-    });
-  }, [hotspots, showHotspots]);
-
-  useEffect(() => {
-    const group = terminalLayerRef.current;
-    if (!group) return;
-    group.clearLayers();
-
-    if (!showTerminals || !terminals?.length) return;
-
-    terminals.forEach((term) => {
-      const marker = L.circleMarker(term.coordinates, {
-        radius: 4.5,
-        color: '#14181F',
-        weight: 1.5,
-        fillColor: '#FFFFFF',
-        fillOpacity: 1,
-      }).addTo(group);
-
-      marker.bindTooltip(
-        `<div class="text-xs">
-          <div class="font-semibold text-white">${term.name}</div>
-          <div class="text-slate-300 text-[11px]">${term.operator}</div>
-        </div>`,
-        { direction: 'top', offset: [0, -6], className: 'obstruction-tooltip' }
-      );
-    });
-  }, [terminals, showTerminals]);
+    }
+  }, [hotspots, pipelines, showHotspots]);
 
   useEffect(() => {
     const group = markerLayerRef.current;
@@ -487,11 +457,12 @@ export default function PipelineMap({
         icon,
         zIndexOffset: isSelected ? 1000 : theme.closed ? 20 : 200,
       }).addTo(group);
+      marker.getElement().setAttribute('aria-label', `Demo alert ${obs.id}`);
 
       marker.bindTooltip(
         `<div class="text-xs">
           <div class="flex items-center gap-1.5 font-semibold text-white">
-            <span>${obs.id}</span>
+            <span>Demo alert ${obs.id}</span>
             <span class="text-slate-400">·</span>
             <span class="uppercase text-[10px] tracking-wider ${
               theme.closed

@@ -29,7 +29,6 @@ import { referenceYears } from './map/opticalChange';
 import useHistoricalReplay from './map/useHistoricalReplay';
 import useSavedPins from './map/useSavedPins';
 import {
-  PIPELINE_TERMINALS,
   HOTSPOT_ZONES,
   INITIAL_OBSTRUCTIONS,
   INITIAL_DISPATCH_LOG,
@@ -67,7 +66,6 @@ export default function App() {
   const { replay, error: replayError, retry: retryReplay } = useHistoricalReplay(replaySite);
   const [showCorridorBuffer, setShowCorridorBuffer] = useState(true);
   const [showHotspots, setShowHotspots] = useState(true);
-  const [showTerminals, setShowTerminals] = useState(true);
   const [showCepro, setShowCepro] = useState(false);
   const [showClosedOnMap, setShowClosedOnMap] = useState(true);
   const [activeFamilies, setActiveFamilies] = useState(['ikl', 'druzba']);
@@ -212,9 +210,8 @@ export default function App() {
   const filteredObstructions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return obstructions.filter((obs) => {
-      // The demo Paramo alert still follows its Družba family filter.
-      if (!visiblePipelineIds.has(obs.pipelineId) && !activeFamilies.includes(obs.lineFamily)) return false;
-      if (hotspotsOnly && !obs.isHotspot) return false;
+      if (!visiblePipelineIds.has(obs.pipelineId)) return false;
+      if (hotspotsOnly && !obs.hotspotId) return false;
       if (statusFilter === 'action') {
         if (obs.status !== 'pending' && obs.status !== 'reviewing') return false;
       } else if (statusFilter === 'dispatched') {
@@ -228,7 +225,7 @@ export default function App() {
       }
       return true;
     });
-  }, [obstructions, visiblePipelineIds, activeFamilies, hotspotsOnly, statusFilter, searchQuery]);
+  }, [obstructions, visiblePipelineIds, hotspotsOnly, statusFilter, searchQuery]);
 
   const selectedObstruction = useMemo(
     () => obstructions.find((o) => o.id === selectedObstructionId) || null,
@@ -580,7 +577,6 @@ export default function App() {
             pipelineName: `${first.name.split('(')[0].trim()} · ${first.diameter || 'DN 500'}`,
             operator: first.operator,
             hotspotId: null,
-            isHotspot: false,
             severity: 'warning',
             category: 'Ground Disturbance',
             status: 'pending',
@@ -787,6 +783,7 @@ export default function App() {
           {sidebarOpen && (
             <aside className="absolute md:static left-0 top-0 bottom-0 w-[300px] xl:w-[335px] max-w-[86vw] shrink-0 h-full bg-[#F7F6F2] border-r border-[#E2E0D8] flex flex-col z-20 shadow-xl md:shadow-none">
               <div className="p-3.5 border-b border-[#E2E0D8] space-y-2.5 bg-white">
+                <h2 className="text-xs font-semibold text-[#5A6472]">Demo alerts</h2>
                 {/* Crude Network Filter Pills */}
                 <div className="flex items-center gap-1.5">
                   <button
@@ -1054,7 +1051,6 @@ export default function App() {
           <main className="flex-1 relative min-w-0 h-full isolate z-0 overflow-hidden">
             <PipelineMap
               pipelines={visiblePipelines}
-              terminals={PIPELINE_TERMINALS}
               hotspots={HOTSPOT_ZONES}
               obstructions={
                 replaySite ? [] : showClosedOnMap
@@ -1081,8 +1077,7 @@ export default function App() {
               onDropPin={handlePinDrop}
               onSelectPlace={handlePlaceSelect}
               showCorridorBuffer={showCorridorBuffer}
-              showHotspots={showHotspots}
-              showTerminals={showTerminals}
+              showHotspots={showHotspots && !replaySite}
               flyToTarget={flyToTarget}
             />
 
@@ -1137,28 +1132,21 @@ export default function App() {
                 <span>Corridor Buffer</span>
               </button>
 
-              <button
-                onClick={() => setShowHotspots((v) => !v)}
-                className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
-                  showHotspots
-                    ? 'border-[#B45309] bg-white text-[#B45309]'
-                    : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
-                }`}
-              >
-                <Flame className="w-3.5 h-3.5" />
-                <span>Hotspots</span>
-              </button>
-
-              <button
-                onClick={() => setShowTerminals((v) => !v)}
-                className={`pointer-events-auto px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
-                  showTerminals
-                    ? 'border-[#14181F] bg-white text-[#14181F]'
-                    : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
-                }`}
-              >
-                Terminals
-              </button>
+              {!replaySite && (
+                <button
+                  type="button"
+                  aria-pressed={showHotspots}
+                  onClick={() => setShowHotspots((v) => !v)}
+                  className={`pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11px] font-medium shadow-sm transition cursor-pointer ${
+                    showHotspots
+                      ? 'border-[#B45309] bg-white text-[#B45309]'
+                      : 'border-[#E2E0D8] bg-white/95 text-[#5A6472]'
+                  }`}
+                >
+                  <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                  Demo hotspots
+                </button>
+              )}
 
               <button
                 onClick={handleResetView}

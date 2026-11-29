@@ -209,10 +209,10 @@ export default function WorkflowLogView({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-bold text-[#14181F]">
-              Alerts & Notification Tiers Dashboard
+              Demo alerts and notification tiers
             </h2>
             <p className="text-xs text-[#5A6472] mt-0.5">
-              Route Sentinel-2 & SAR corridor anomalies by proximity and permit status—preventing alert fatigue while escalating real risks fast.
+              Practice triage and dispatch using sample cases and permit scenarios.
             </p>
           </div>
 
